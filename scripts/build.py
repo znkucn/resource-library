@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,6 +50,19 @@ def date_part(value) -> str:
     return str(value)[:10]
 
 
+def format_updated(value) -> str:
+    if not value:
+        return "尚未刷新"
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone(timedelta(hours=8)))
+        dt = dt.astimezone(timezone(timedelta(hours=8)))
+        return dt.strftime("%Y-%m-%d %H:%M") + "（北京时间）"
+    except ValueError:
+        return str(value)
+
+
 def link(label: str, url: str | None) -> str:
     if not url:
         return ""
@@ -75,7 +89,7 @@ def mirrors_text(res: dict) -> str:
     parts = []
     for item in links.get("mirrors") or []:
         if isinstance(item, str):
-            parts.append(link("备用", item))
+            parts.append(link("备用源", item))
         elif isinstance(item, dict) and item.get("url"):
             note = item.get("note")
             label = "镜像" + (f"（{note}）" if note else "")
@@ -89,11 +103,11 @@ def resource_links(res: dict) -> str:
     if links.get("homepage"):
         parts.append(link("官网", links["homepage"]))
     if links.get("upstream"):
-        parts.append(link("来源/更新源", links["upstream"]))
+        parts.append(link("项目地址", links["upstream"]))
     if links.get("releases"):
-        parts.append(link("版本/下载", links["releases"]))
+        parts.append(link("版本下载", links["releases"]))
     if links.get("download"):
-        parts.append(link("下载", links["download"]))
+        parts.append(link("下载地址", links["download"]))
     if links.get("original"):
         parts.append(link("原始来源", links["original"]))
     if links.get("note"):
@@ -105,9 +119,7 @@ def resource_links(res: dict) -> str:
 
 
 def license_text(res: dict) -> str:
-    lic = res.get("license") or "未标注"
-    note = res.get("license_note")
-    return f"{lic}<br><small>{note}</small>" if note else lic
+    return res.get("license") or "未标注"
 
 
 def upstream_update(res: dict) -> str:
@@ -137,26 +149,19 @@ def subcategories(items: list[dict]):
 
 def resource_table(items: list[dict]) -> list[str]:
     lines = [
-        "| 资源 | 干什么用 | 链接 | 许可 | 同步 | 收录 | 更新 |",
-        "|---|---|---|---|---|---|---|",
+        "| 资源 | 用途 | 来源链接 | 许可 | 收录时间 | 更新时间 |",
+        "|---|---|---|---|---|---|",
     ]
     for res in items:
-        gh = res.get("github") or {}
-        stars = fmt_num(gh.get("stars")) if gh.get("stars") is not None else "—"
-        pushed = date_part(gh.get("pushed_at")) if gh.get("pushed_at") else None
-        update = date_part(res.get("updated_at"))
-        if pushed and pushed != update:
-            update = f"{update}<br><small>上游 {pushed}</small>"
         purpose = res.get("purpose") or res.get("description") or "—"
         lines.append(
-            "| **{name}** | {purpose} | {links} | {lic} | {sync} | {collected} | {updated} |".format(
+            "| **{name}** | {purpose} | {links} | {lic} | {collected} | {updated} |".format(
                 name=cell(res.get("name")),
                 purpose=cell(purpose),
                 links=resource_links(res),
                 lic=license_text(res),
-                sync=SYNC_LABELS.get(res.get("sync"), res.get("sync") or "—"),
                 collected=date_part(res.get("collected_at")),
-                updated=update,
+                updated=date_part(res.get("updated_at")),
             )
         )
     return lines
@@ -165,8 +170,6 @@ def resource_table(items: list[dict]) -> list[str]:
 def section_summary(data: dict) -> list[str]:
     resources = data.get("resources", [])
     lines = [
-        "## 栏目总览",
-        "",
         "| 栏目 | 内容 | 条目数 | 详细页 |",
         "|---|---|---:|---|",
     ]
@@ -181,16 +184,26 @@ def section_summary(data: dict) -> list[str]:
 
 def build_readme(data: dict, dawnui: dict | None) -> str:
     resources = data.get("resources", [])
-    lines = [
-        "# 公共资源库",
-        "",
-        f"> {data.get('description', '')}",
-        "",
-        f"- 最后刷新：**{data.get('updated_at') or '尚未刷新'}**",
-        f"- 资源数：**{len(resources)}** · 一级栏目：**{len(data.get('sections', []))}**",
-        "- 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)",
-        "- 抖音视频总结笔记 / 个人收录笔记：[notes/douyin/README.md](notes/douyin/README.md)",
-    ]
+    section_names = "、".join(s.get("name", "") for s in data.get("sections", []))
+    lines = ["# 公共资源库", ""]
+    description = str(data.get("description") or "").strip()
+    if description:
+        for para in re.split(r"\n\s*\n", description):
+            para = para.strip()
+            if para:
+                lines.extend([para, ""])
+    lines.extend(
+        [
+            "## 资源目录",
+            "",
+            f"本库按「{section_names}」四个栏目整理，当前共收录 {len(resources)} 条资源。每条记录尽量注明资源用途、来源链接、许可、收录时间与更新时间；完整说明见各分类页面及 `resources.json`。",
+            "",
+            f"- 最新更新时间：**{format_updated(data.get('updated_at'))}**",
+            f"- 资源数：**{len(resources)}** · 一级栏目：**{len(data.get('sections', []))}**",
+            "- 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)",
+            "- 抖音视频总结笔记 / 个人收录笔记：[notes/douyin/README.md](notes/douyin/README.md)",
+        ]
+    )
     if dawnui:
         reg = dawnui["registry"]
         lines.append(

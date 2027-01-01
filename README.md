@@ -1,14 +1,16 @@
 # 公共资源库
 
-> ZNKU 的公共资源库：按软件工具、设计资源、教程笔记、公共知识四个栏目分类；每个条目提供用途、官网、更新源、下载入口、备用源与机器可读数据。
+本库是一个个人维护的公开资源收藏目录：收录内容均来自互联网公开渠道，由个人筛选、整理并归档，供个人使用，也分享给有需要的人。库内仅提供资源索引、说明与引用链接，不替代原项目官网；相关版权与许可归原作者或原项目所有，具体以原项目官网说明为准。使用本库收录或引用的软件、工具及资源时，务必先查看其官方网站的许可说明，确认授权范围，并按照官网要求合规、合理使用，以免造成侵权或不必要的损失。
 
-- 最后刷新：**2027-01-01T16:26:18+08:00**
+## 资源目录
+
+本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 16 条资源。每条记录尽量注明资源用途、来源链接、许可、收录时间与更新时间；完整说明见各分类页面及 `resources.json`。
+
+- 最新更新时间：**2027-01-01 17:00（北京时间）**
 - 资源数：**16** · 一级栏目：**4**
 - 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)
 - 抖音视频总结笔记 / 个人收录笔记：[notes/douyin/README.md](notes/douyin/README.md)
 - DawnUI 专题：[详细索引](dawnui/README.md) · [全部 495 个组件](dawnui/components.md)
-
-## 栏目总览
 
 | 栏目 | 内容 | 条目数 | 详细页 |
 |---|---|---:|---|
@@ -25,25 +27,25 @@
 
 ### AI 与 Agent（4）
 
-| 资源 | 干什么用 | 链接 | 许可 | 同步 | 收录 | 更新 |
-|---|---|---|---|---|---|---|
-| **agent-desktop** | 通过系统无障碍树让 AI 后台操作桌面应用，不抢鼠标、不依赖截图，自带 MCP。 | [来源/更新源](https://github.com/vercel-labs/agent-desktop) · [版本/下载](https://github.com/vercel-labs/agent-desktop/releases) | Apache-2.0 | 跟踪更新 | 2026-12-27 | 2027-01-01<br><small>上游 2026-12-30</small> |
-| **OpenClaw** | 自托管个人 AI 助理网关，可接入 20+ 聊天渠道并执行命令、开浏览器、读写文件。 | [来源/更新源](https://github.com/openclaw/openclaw) · [版本/下载](https://github.com/openclaw/openclaw/releases) | MIT | 跟踪更新 | 2026-12-27 | 2027-01-01 |
-| **Orca** | 多 Agent 编排 / agent IDE：每个 bot 有独立角色、职责、记忆、技能与权限，可并发运行并支持手机端批复。 | [官网](https://orca.dev) · [来源/更新源](https://github.com/stablyai/orca) · [版本/下载](https://github.com/stablyai/orca/releases) | MIT | 跟踪更新 | 2026-12-28 | 2027-01-01 |
-| **FreeHand** | 微软极简 agent harness：约 200 词运行环境 + 1 个 bash 工具，支持长上下文自管理。 | [来源/更新源](https://github.com/microsoft/FreeHand) · [版本/下载](https://github.com/microsoft/FreeHand/releases) | MIT | 跟踪更新 | 2026-12-28 | 2027-01-01 |
+| 资源 | 用途 | 来源链接 | 许可 | 收录时间 | 更新时间 |
+|---|---|---|---|---|---|
+| **agent-desktop** | 通过系统无障碍树让 AI 后台操作桌面应用，不抢鼠标、不依赖截图，自带 MCP。 | [项目地址](https://github.com/vercel-labs/agent-desktop) · [版本下载](https://github.com/vercel-labs/agent-desktop/releases) | Apache-2.0 | 2026-12-27 | 2027-01-01 |
+| **OpenClaw** | 自托管个人 AI 助理网关，可接入 20+ 聊天渠道并执行命令、开浏览器、读写文件。 | [项目地址](https://github.com/openclaw/openclaw) · [版本下载](https://github.com/openclaw/openclaw/releases) | MIT | 2026-12-27 | 2027-01-01 |
+| **Orca** | 多 Agent 编排 / agent IDE：每个 bot 有独立角色、职责、记忆、技能与权限，可并发运行并支持手机端批复。 | [官网](https://orca.dev) · [项目地址](https://github.com/stablyai/orca) · [版本下载](https://github.com/stablyai/orca/releases) | MIT | 2026-12-28 | 2027-01-01 |
+| **FreeHand** | 微软极简 agent harness：约 200 词运行环境 + 1 个 bash 工具，支持长上下文自管理。 | [项目地址](https://github.com/microsoft/FreeHand) · [版本下载](https://github.com/microsoft/FreeHand/releases) | MIT | 2026-12-28 | 2027-01-01 |
 
 ### 影音媒体（2）
 
-| 资源 | 干什么用 | 链接 | 许可 | 同步 | 收录 | 更新 |
-|---|---|---|---|---|---|---|
-| **Hyperframes** | 用 HTML/CSS/JS 确定性渲染 MP4，让 Agent 直接生成或修改视频画面。 | [来源/更新源](https://github.com/heygen-com/hyperframes) · [版本/下载](https://github.com/heygen-com/hyperframes/releases) | Apache-2.0 | 跟踪更新 | 2026-12-27 | 2027-01-01 |
-| **AutoClip** | 本地优先的长视频自动切片工具，输出竖屏重构、字幕、封面与剪映/PR/达芬奇等工程。 | [官网](https://autoclip.tv) · [来源/更新源](https://github.com/zhouxiaoka/autoclip) · [版本/下载](https://github.com/zhouxiaoka/autoclip/releases) | MIT | 跟踪更新 | 2026-12-28 | 2027-01-01<br><small>上游 2026-12-31</small> |
+| 资源 | 用途 | 来源链接 | 许可 | 收录时间 | 更新时间 |
+|---|---|---|---|---|---|
+| **Hyperframes** | 用 HTML/CSS/JS 确定性渲染 MP4，让 Agent 直接生成或修改视频画面。 | [项目地址](https://github.com/heygen-com/hyperframes) · [版本下载](https://github.com/heygen-com/hyperframes/releases) | Apache-2.0 | 2026-12-27 | 2027-01-01 |
+| **AutoClip** | 本地优先的长视频自动切片工具，输出竖屏重构、字幕、封面与剪映/PR/达芬奇等工程。 | [官网](https://autoclip.tv) · [项目地址](https://github.com/zhouxiaoka/autoclip) · [版本下载](https://github.com/zhouxiaoka/autoclip/releases) | MIT | 2026-12-28 | 2027-01-01 |
 
 ### 远程工具（1）
 
-| 资源 | 干什么用 | 链接 | 许可 | 同步 | 收录 | 更新 |
-|---|---|---|---|---|---|---|
-| **CrossDesk** | 轻量跨平台远程桌面，支持 Windows/macOS/Linux/iOS/Android 与 Web/CLI，带 MCP 可让 AI 操作远程设备。 | [官网](https://crossdesk.cn) · [来源/更新源](https://github.com/kunkundi/crossdesk) · [版本/下载](https://github.com/kunkundi/crossdesk/releases) | GPL-3.0 | 跟踪更新 | 2026-12-28 | 2027-01-01<br><small>上游 2026-12-30</small> |
+| 资源 | 用途 | 来源链接 | 许可 | 收录时间 | 更新时间 |
+|---|---|---|---|---|---|
+| **CrossDesk** | 轻量跨平台远程桌面，支持 Windows/macOS/Linux/iOS/Android 与 Web/CLI，带 MCP 可让 AI 操作远程设备。 | [官网](https://crossdesk.cn) · [项目地址](https://github.com/kunkundi/crossdesk) · [版本下载](https://github.com/kunkundi/crossdesk/releases) | GPL-3.0 | 2026-12-28 | 2027-01-01 |
 
 ## 设计资源（9）
 
@@ -53,37 +55,37 @@
 
 ### 动效资源（2）
 
-| 资源 | 干什么用 | 链接 | 许可 | 同步 | 收录 | 更新 |
-|---|---|---|---|---|---|---|
-| **DawnUI** | 495 个可直接复用的 UI 微交互与动效组件，9 个完整应用界面，2 个创意网站；适合快速找交互参考或直接拿走单个组件 HTML。 | [官网](https://dawnui.csuyincs.dpdns.org/) · [来源/更新源](https://github.com/csuyincs-creator/dawnui) · [版本/下载](https://github.com/csuyincs-creator/dawnui/releases) · [镜像（公开 fork，每日自动同步上游）](https://github.com/znkucn/dawnui) | MIT | 镜像同步 | 2027-01-01 | 2027-01-01<br><small>上游 2026-12-31</small> |
-| **xiaxia-motion-library** | 300+ 独立 UI 动效组件源码，支持在线试玩、复制提示词、按件下载。 | [官网](https://xiaxia-motion.github.io/xiaxia-motion-library/) · [来源/更新源](https://github.com/xiaxia-motion/xiaxia-motion-library) · [版本/下载](https://github.com/xiaxia-motion/xiaxia-motion-library/releases) · [镜像（已有公开 fork，备用）](https://github.com/znkucn/xiaxia-motion-library) | MIT | 跟踪更新 | 2027-01-01 | 2027-01-01<br><small>上游 2026-12-30</small> |
+| 资源 | 用途 | 来源链接 | 许可 | 收录时间 | 更新时间 |
+|---|---|---|---|---|---|
+| **DawnUI** | 495 个可直接复用的 UI 微交互与动效组件，9 个完整应用界面，2 个创意网站；适合快速找交互参考或直接拿走单个组件 HTML。 | [官网](https://dawnui.csuyincs.dpdns.org/) · [项目地址](https://github.com/csuyincs-creator/dawnui) · [版本下载](https://github.com/csuyincs-creator/dawnui/releases) · [镜像（公开 fork，每日自动同步上游）](https://github.com/znkucn/dawnui) | MIT | 2027-01-01 | 2027-01-01 |
+| **xiaxia-motion-library** | 300+ 独立 UI 动效组件源码，支持在线试玩、复制提示词、按件下载。 | [官网](https://xiaxia-motion.github.io/xiaxia-motion-library/) · [项目地址](https://github.com/xiaxia-motion/xiaxia-motion-library) · [版本下载](https://github.com/xiaxia-motion/xiaxia-motion-library/releases) · [镜像（已有公开 fork，备用）](https://github.com/znkucn/xiaxia-motion-library) | MIT | 2027-01-01 | 2027-01-01 |
 
 ### 设计工具（1）
 
-| 资源 | 干什么用 | 链接 | 许可 | 同步 | 收录 | 更新 |
-|---|---|---|---|---|---|---|
-| **xiaxia-design-skill** | 4020 种设计组合生成器，输出单文件离线 HTML（40 种风格 × 50 类组件，含 60 个特写与 3 个完整应用）。 | [来源/更新源](https://github.com/xiaxia-motion/xiaxia-design-skill) · [版本/下载](https://github.com/xiaxia-motion/xiaxia-design-skill/releases) | MIT | 跟踪更新 | 2027-01-01 | 2027-01-01<br><small>上游 2026-12-18</small> |
+| 资源 | 用途 | 来源链接 | 许可 | 收录时间 | 更新时间 |
+|---|---|---|---|---|---|
+| **xiaxia-design-skill** | 4020 种设计组合生成器，输出单文件离线 HTML（40 种风格 × 50 类组件，含 60 个特写与 3 个完整应用）。 | [项目地址](https://github.com/xiaxia-motion/xiaxia-design-skill) · [版本下载](https://github.com/xiaxia-motion/xiaxia-design-skill/releases) | MIT | 2027-01-01 | 2027-01-01 |
 
 ### 设计规范（1）
 
-| 资源 | 干什么用 | 链接 | 许可 | 同步 | 收录 | 更新 |
-|---|---|---|---|---|---|---|
-| **UI UX Pro Max** | 给 AI 或设计流程用的设计规范库：行业推理规则、配色方案、UI 风格与字体搭配。 | [来源/更新源](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · [版本/下载](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases) | MIT | 跟踪更新 | 2026-12-27 | 2027-01-01<br><small>上游 2026-12-29</small> |
+| 资源 | 用途 | 来源链接 | 许可 | 收录时间 | 更新时间 |
+|---|---|---|---|---|---|
+| **UI UX Pro Max** | 给 AI 或设计流程用的设计规范库：行业推理规则、配色方案、UI 风格与字体搭配。 | [项目地址](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) · [版本下载](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases) | MIT | 2026-12-27 | 2027-01-01 |
 
 ### UI 组件（1）
 
-| 资源 | 干什么用 | 链接 | 许可 | 同步 | 收录 | 更新 |
-|---|---|---|---|---|---|---|
-| **OpenUI** | 生成式 UI 开放标准与组件库：模型输出组件流而非纯文本，可流式渲染到前端。 | [官网](https://www.openui.com) · [来源/更新源](https://github.com/thesysdev/openui) · [版本/下载](https://github.com/thesysdev/openui/releases) | MIT | 跟踪更新 | 2026-12-28 | 2027-01-01<br><small>上游 2026-12-28</small> |
+| 资源 | 用途 | 来源链接 | 许可 | 收录时间 | 更新时间 |
+|---|---|---|---|---|---|
+| **OpenUI** | 生成式 UI 开放标准与组件库：模型输出组件流而非纯文本，可流式渲染到前端。 | [官网](https://www.openui.com) · [项目地址](https://github.com/thesysdev/openui) · [版本下载](https://github.com/thesysdev/openui/releases) | MIT | 2026-12-28 | 2027-01-01 |
 
 ### 3D 与素材（4）
 
-| 资源 | 干什么用 | 链接 | 许可 | 同步 | 收录 | 更新 |
-|---|---|---|---|---|---|---|
-| **holo-card-studio** | 生成可交互的 Three.js 3D 全息收藏卡与 Blender 工程，支持镭射光栅与双形态翻卡。 | [来源/更新源](https://github.com/EverettFish/holo-card-studio) · [版本/下载](https://github.com/EverettFish/holo-card-studio/releases) | MIT | 跟踪更新 | 2026-12-28 | 2027-01-01<br><small>上游 2026-09-22</small> |
-| **3D Model Anything** | 用带 LiDAR 的 iPhone/iPad 扫描房间并补拍照片，重建可编辑的 Three.js 3D 场景。 | [来源/更新源](https://github.com/wesbos/3d-model-anything) · [版本/下载](https://github.com/wesbos/3d-model-anything/releases) | MIT | 跟踪更新 | 2026-12-28 | 2027-01-01<br><small>上游 2026-12-14</small> |
-| **loong-model** | 438 个住宅 GLB 白模（249 个带可动部件，1,084 项开合操作）、离线看板、Three.js 与 Agent Skill。 | [来源/更新源](https://github.com/Wangtielong/loong-model) · [版本/下载](https://github.com/Wangtielong/loong-model/releases) | 非商用（个人本地免费）<br><small>商用及任何 SaaS / 托管 / API 集成需作者书面授权。</small> | 跟踪更新 | 2026-12-30 | 2027-01-01<br><small>上游 2026-12-29</small> |
-| **cad-to-3d** | 把 PDF/DXF/DWG 建筑平面图转成可交互 Three.js 3D 白模的 AI Agent Skill，带 CAD 叠图与自动校验。 | [来源/更新源](https://github.com/Wangtielong/cad-to-3d) · [版本/下载](https://github.com/Wangtielong/cad-to-3d/releases) | PolyForm Noncommercial 1.0.0<br><small>禁止商业使用及企业内部集成，商用需联系作者授权。</small> | 跟踪更新 | 2026-12-30 | 2027-01-01<br><small>上游 2026-12-11</small> |
+| 资源 | 用途 | 来源链接 | 许可 | 收录时间 | 更新时间 |
+|---|---|---|---|---|---|
+| **holo-card-studio** | 生成可交互的 Three.js 3D 全息收藏卡与 Blender 工程，支持镭射光栅与双形态翻卡。 | [项目地址](https://github.com/EverettFish/holo-card-studio) · [版本下载](https://github.com/EverettFish/holo-card-studio/releases) | MIT | 2026-12-28 | 2027-01-01 |
+| **3D Model Anything** | 用带 LiDAR 的 iPhone/iPad 扫描房间并补拍照片，重建可编辑的 Three.js 3D 场景。 | [项目地址](https://github.com/wesbos/3d-model-anything) · [版本下载](https://github.com/wesbos/3d-model-anything/releases) | MIT | 2026-12-28 | 2027-01-01 |
+| **loong-model** | 438 个住宅 GLB 白模（249 个带可动部件，1,084 项开合操作）、离线看板、Three.js 与 Agent Skill。 | [项目地址](https://github.com/Wangtielong/loong-model) · [版本下载](https://github.com/Wangtielong/loong-model/releases) | 非商用（个人本地免费） | 2026-12-30 | 2027-01-01 |
+| **cad-to-3d** | 把 PDF/DXF/DWG 建筑平面图转成可交互 Three.js 3D 白模的 AI Agent Skill，带 CAD 叠图与自动校验。 | [项目地址](https://github.com/Wangtielong/cad-to-3d) · [版本下载](https://github.com/Wangtielong/cad-to-3d/releases) | PolyForm Noncommercial 1.0.0 | 2026-12-30 | 2027-01-01 |
 
 ## 教程笔记（0）
 
