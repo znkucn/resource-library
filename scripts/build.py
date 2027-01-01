@@ -182,7 +182,7 @@ def section_summary(data: dict) -> list[str]:
 def build_readme(data: dict, dawnui: dict | None) -> str:
     resources = data.get("resources", [])
     lines = [
-        "# 公开资源收藏目录",
+        "# 公共资源库",
         "",
         f"> {data.get('description', '')}",
         "",

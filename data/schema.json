@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/znkucn/resource-library/main/data/schema.json",
-  "title": "公开资源收藏目录（resources.json）",
+  "title": "公共资源库（resources.json）",
   "description": "面向人和机器的公开资源目录。机器可读取 links.homepage / links.upstream / links.releases / github.latest_release.assets 等字段，找到官方入口、原始来源与下载地址。",
   "type": "object",
   "required": ["schema", "name", "sections", "resources"],
