@@ -6,6 +6,20 @@
 
 共 **7** 个资源。
 
+## 资源速览
+
+| 资源名称 | 更新时间 | 许可类型 | 资源介绍 | 原始来源 |
+|---|---|---|---|---|
+| **agent-desktop** | 2027-01-01 | Apache-2.0 | 通过系统无障碍树让 AI 后台操作桌面应用，不抢鼠标、不依赖截图，自带 MCP。 | [项目地址](https://github.com/vercel-labs/agent-desktop) |
+| **OpenClaw** | 2027-01-01 | MIT | 自托管个人 AI 助理网关，可接入 20+ 聊天渠道并执行命令、开浏览器、读写文件。 | [项目地址](https://github.com/openclaw/openclaw) |
+| **Orca** | 2027-01-01 | MIT | 多 Agent 编排 / agent IDE：每个 bot 有独立角色、职责、记忆、技能与权限，可并发运行并支持手机端批复。 | [官网](https://orca.dev) |
+| **FreeHand** | 2027-01-01 | MIT | 微软极简 agent harness：约 200 词运行环境 + 1 个 bash 工具，支持长上下文自管理。 | [项目地址](https://github.com/microsoft/FreeHand) |
+| **Hyperframes** | 2027-01-01 | Apache-2.0 | 用 HTML/CSS/JS 确定性渲染 MP4，让 Agent 直接生成或修改视频画面。 | [项目地址](https://github.com/heygen-com/hyperframes) |
+| **AutoClip** | 2027-01-01 | MIT | 本地优先的长视频自动切片工具，输出竖屏重构、字幕、封面与剪映/PR/达芬奇等工程。 | [官网](https://autoclip.tv) |
+| **CrossDesk** | 2027-01-01 | GPL-3.0 | 轻量跨平台远程桌面，支持 Windows/macOS/Linux/iOS/Android 与 Web/CLI，带 MCP 可让 AI 操作远程设备。 | [官网](https://crossdesk.cn) |
+
+## 详细说明
+
 ## AI 与 Agent（4）
 
 ### agent-desktop

@@ -6,6 +6,22 @@
 
 共 **9** 个资源。
 
+## 资源速览
+
+| 资源名称 | 更新时间 | 许可类型 | 资源介绍 | 原始来源 |
+|---|---|---|---|---|
+| **DawnUI** | 2027-01-01 | MIT | 495 个可直接复用的 UI 微交互与动效组件，9 个完整应用界面，2 个创意网站；适合快速找交互参考或直接拿走单个组件 HTML。 | [官网](https://dawnui.csuyincs.dpdns.org/) |
+| **xiaxia-motion-library** | 2027-01-01 | MIT | 300+ 独立 UI 动效组件源码，支持在线试玩、复制提示词、按件下载。 | [官网](https://xiaxia-motion.github.io/xiaxia-motion-library/) |
+| **xiaxia-design-skill** | 2027-01-01 | MIT | 4020 种设计组合生成器，输出单文件离线 HTML（40 种风格 × 50 类组件，含 60 个特写与 3 个完整应用）。 | [项目地址](https://github.com/xiaxia-motion/xiaxia-design-skill) |
+| **UI UX Pro Max** | 2027-01-01 | MIT | 给 AI 或设计流程用的设计规范库：行业推理规则、配色方案、UI 风格与字体搭配。 | [项目地址](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| **OpenUI** | 2027-01-01 | MIT | 生成式 UI 开放标准与组件库：模型输出组件流而非纯文本，可流式渲染到前端。 | [官网](https://www.openui.com) |
+| **holo-card-studio** | 2027-01-01 | MIT | 生成可交互的 Three.js 3D 全息收藏卡与 Blender 工程，支持镭射光栅与双形态翻卡。 | [项目地址](https://github.com/EverettFish/holo-card-studio) |
+| **3D Model Anything** | 2027-01-01 | MIT | 用带 LiDAR 的 iPhone/iPad 扫描房间并补拍照片，重建可编辑的 Three.js 3D 场景。 | [项目地址](https://github.com/wesbos/3d-model-anything) |
+| **loong-model** | 2027-01-01 | 非商用（个人本地免费） | 438 个住宅 GLB 白模（249 个带可动部件，1,084 项开合操作）、离线看板、Three.js 与 Agent Skill。 | [项目地址](https://github.com/Wangtielong/loong-model) |
+| **cad-to-3d** | 2027-01-01 | PolyForm Noncommercial 1.0.0 | 把 PDF/DXF/DWG 建筑平面图转成可交互 Three.js 3D 白模的 AI Agent Skill，带 CAD 叠图与自动校验。 | [项目地址](https://github.com/Wangtielong/cad-to-3d) |
+
+## 详细说明
+
 ## 动效资源（2）
 
 ### DawnUI

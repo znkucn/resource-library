@@ -147,21 +147,37 @@ def subcategories(items: list[dict]):
     return groups.items()
 
 
+def primary_source_link(res: dict) -> str:
+    links = get_links(res)
+    if links.get("homepage"):
+        return link("官网", links["homepage"])
+    if links.get("upstream"):
+        return link("项目地址", links["upstream"])
+    if links.get("original"):
+        return link("原始来源", links["original"])
+    if links.get("releases"):
+        return link("版本下载", links["releases"])
+    if links.get("download"):
+        return link("下载地址", links["download"])
+    if links.get("note"):
+        return link("笔记", links["note"])
+    return "—"
+
+
 def resource_table(items: list[dict]) -> list[str]:
     lines = [
-        "| 资源 | 用途 | 来源链接 | 许可 | 收录时间 | 更新时间 |",
-        "|---|---|---|---|---|---|",
+        "| 资源名称 | 更新时间 | 许可类型 | 资源介绍 | 原始来源 |",
+        "|---|---|---|---|---|",
     ]
     for res in items:
         purpose = res.get("purpose") or res.get("description") or "—"
         lines.append(
-            "| **{name}** | {purpose} | {links} | {lic} | {collected} | {updated} |".format(
+            "| **{name}** | {updated} | {lic} | {purpose} | {source} |".format(
                 name=cell(res.get("name")),
-                purpose=cell(purpose),
-                links=resource_links(res),
-                lic=license_text(res),
-                collected=date_part(res.get("collected_at")),
                 updated=date_part(res.get("updated_at")),
+                lic=license_text(res),
+                purpose=cell(purpose),
+                source=primary_source_link(res),
             )
         )
     return lines
@@ -177,7 +193,7 @@ def section_summary(data: dict) -> list[str]:
         items = [r for r in resources if r.get("section") == section["id"]]
         lines.append(
             f"| **{cell(section['name'])}** | {cell(section.get('description'))} | {len(items)} | "
-            f"[{section['id']}.md](catalog/{section['id']}.md) |"
+            f"[查看](catalog/{section['id']}.md) |"
         )
     return lines
 
@@ -192,16 +208,18 @@ def build_readme(data: dict, dawnui: dict | None) -> str:
             para = para.strip()
             if para:
                 lines.extend([para, ""])
+
     lines.extend(
         [
-            "## 资源目录",
+            "## 目录",
             "",
-            f"本库按「{section_names}」四个栏目整理，当前共收录 {len(resources)} 条资源。每条记录尽量注明资源用途、来源链接、许可、收录时间与更新时间；完整说明见各分类页面及 `resources.json`。",
+            f"本库按「{section_names}」四个栏目整理，当前共收录 {len(resources)} 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。",
             "",
             f"- 最新更新时间：**{format_updated(data.get('updated_at'))}**",
             f"- 资源数：**{len(resources)}** · 一级栏目：**{len(data.get('sections', []))}**",
             "- 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)",
             "- 抖音视频总结笔记 / 个人收录笔记：[notes/douyin/README.md](notes/douyin/README.md)",
+            "- 维护说明：[MAINTENANCE.md](MAINTENANCE.md)",
         ]
     )
     if dawnui:
@@ -209,66 +227,24 @@ def build_readme(data: dict, dawnui: dict | None) -> str:
         lines.append(
             f"- DawnUI 专题：[详细索引](dawnui/README.md) · [全部 {len(reg.get('components', []))} 个组件](dawnui/components.md)"
         )
-    lines.extend([""] + section_summary(data) + [""])
 
+    lines.extend(["", "### 分类导航", ""])
     for section in data.get("sections", []):
         items = [r for r in resources if r.get("section") == section["id"]]
-        lines.extend(
-            [
-                f"## {section['name']}（{len(items)}）",
-                "",
-                section.get("description", ""),
-                "",
-                f"详细页：[catalog/{section['id']}.md](catalog/{section['id']}.md)",
-                "",
-            ]
+        section_url = f"catalog/{section['id']}.md"
+        lines.append(
+            f"- **[{section['name']}（{len(items)}）]({section_url})**"
         )
-        if not items:
-            lines.extend(["暂无收录；后续按收藏内容补充子分类与条目。", ""])
-            continue
-        for sub, group in subcategories(items):
-            lines.extend([f"### {sub}（{len(group)}）", ""])
-            lines.extend(resource_table(group))
-            lines.append("")
-
-    if dawnui:
-        reg = dawnui["registry"]
-        collections = reg.get("collections", [])
-        examples = reg.get("examples", [])
-        apps = [e for e in examples if e.get("kind") == "apps"]
-        creative = [e for e in examples if e.get("kind") == "creative"]
-        interactions = {"hands": 0, "auto": 0}
-        for c in reg.get("components", []):
-            interactions[c.get("interaction", "auto")] = interactions.get(c.get("interaction", "auto"), 0) + 1
-        lines.extend(
-            [
-                "## DawnUI 专题索引",
-                "",
-                f"DawnUI 当前快照包含 **{len(reg.get('components', []))} 个组件**、"
-                f"**{len(collections)} 个合集**、**{len(apps)} 个应用界面**、**{len(creative)} 个创意网站**；"
-                f"其中可操作 {interactions.get('hands', 0)} 个、自动演示 {interactions.get('auto', 0)} 个。",
-                "",
-                "- [DawnUI 详细索引（合集 / 应用 / 许可）](dawnui/README.md)",
-                "- [全部组件清单（按合集分组）](dawnui/components.md)",
-                "- [DawnUI 机器可读索引](data/dawnui.json)",
-                "- [GitHub 源码镜像](https://github.com/znkucn/dawnui) · [上游仓库](https://github.com/csuyincs-creator/dawnui) · [在线站点](https://dawnui.csuyincs.dpdns.org/)",
-                "",
-            ]
-        )
-
-    lines.extend(
-        [
-            "## 维护方式",
-            "",
-            "- 目录源数据：`resources.json`；字段说明见 `data/schema.json`。每条资源记录用途、怎么用、适合/不适合场景、来源、官网、更新源、版本/下载入口、备用源、许可、收录与更新时间。",
-            "- 自动更新：GitHub Actions 每天 UTC 20:30（北京时间 04:30）运行 `scripts/update.py`，刷新 GitHub 元数据、最新 Release 与 DawnUI 组件索引；也支持在 Actions 页手动触发。",
-            "- DawnUI 源码同步：`znkucn/dawnui` 的 `Sync upstream` 工作流每天 UTC 19:30（北京时间 03:30）调用 `merge-upstream`，把上游更新合并进 fork；随后 04:30 的索引任务刷新组件清单。",
-            "- 新增资源：在 `resources.json` 的 `resources` 数组加入条目并推送；下一次运行会自动补齐仓库星标、最近提交、最新 Release 与许可信息。",
-            "- 收录日期：`collected_at` 首次收录时间；`updated_at` 条目说明/笔记最后修改时间；GitHub 条目另显示上游最近推送日期，便于判断资源是否还活跃。",
-            "- 许可提醒：本仓库以目录和元数据为主，不复制第三方源码到本仓库；各资源适用各自许可（尤其 `loong-model`、`cad-to-3d` 有非商用限制，`CrossDesk` 为 GPL-3.0）。",
-            "",
-        ]
-    )
+        groups = list(subcategories(items))
+        if groups:
+            for sub, group in groups:
+                sub_anchor = anchor(f"{sub}（{len(group)}）")
+                lines.append(
+                    f"  - [{sub}（{len(group)}）]({section_url}#{sub_anchor})"
+                )
+        else:
+            lines.append("  - 暂无收录")
+    lines.append("")
     return "\n".join(lines)
 
 
@@ -286,6 +262,10 @@ def build_section_page(section: dict, items: list[dict]) -> str:
     if not items:
         lines.extend(["暂无收录；后续按收藏内容补充子分类与条目。", ""])
         return "\n".join(lines)
+
+    lines.extend(["## 资源速览", ""])
+    lines.extend(resource_table(items))
+    lines.extend(["", "## 详细说明", ""])
 
     for sub, group in subcategories(items):
         lines.extend([f"## {sub}（{len(group)}）", ""])
