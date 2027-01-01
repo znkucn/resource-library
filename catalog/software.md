@@ -18,8 +18,9 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/vercel-labs/agent-desktop
 - **版本 / 下载入口**：https://github.com/vercel-labs/agent-desktop/releases
+- **最新 Release**：`v1.4.1`（2026-12-09），资产：agent-desktop-ffi-v1.4.1-aarch64-apple-darwin.tar.gz、agent-desktop-ffi-v1.4.1-aarch64-pc-windows-msvc.zip、agent-desktop-ffi-v1.4.1-aarch64-unknown-linux-gnu.tar.gz、agent-desktop-ffi-v1.4.1-x86_64-apple-darwin.tar.gz、agent-desktop-ffi-v1.4.1-x86_64-pc-windows-msvc.zip、agent-desktop-ffi-v1.4.1-x86_64-unknown-linux-gnu.tar.gz 等 13 个文件
 - **许可**：Apache-2.0
-- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 —
+- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 2027-01-01
 - **标签**：桌面自动化、MCP、无障碍树
 
 ### OpenClaw
@@ -32,8 +33,9 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/openclaw/openclaw
 - **版本 / 下载入口**：https://github.com/openclaw/openclaw/releases
+- **最新 Release**：`v2026.12.26`（2027-01-01），资产：latest.json、OpenClaw-2026.12.26-amd64.AppImage、OpenClaw-2026.12.26-amd64.deb、OpenClaw-2026.12.26-arm64.dmg、OpenClaw-2026.12.26-arm64.dSYM.zip、OpenClaw-2026.12.26-arm64.zip 等 21 个文件
 - **许可**：MIT
-- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 —
+- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
 - **标签**：个人助理、Gateway、多渠道路由
 
 ### Orca
@@ -47,8 +49,9 @@
 - **官网 / 首页**：https://orca.dev
 - **来源 / 更新源**：https://github.com/stablyai/orca
 - **版本 / 下载入口**：https://github.com/stablyai/orca/releases
+- **最新 Release**：`v1.4.329`（2026-12-31），资产：install-orca-server.sh、latest-arm64.yml、latest-linux-arm64.yml、latest-linux.yml、latest-mac.yml、latest.yml 等 54 个文件
 - **许可**：MIT
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 —
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
 - **标签**：多 Agent、编排、Agent IDE
 
 ### FreeHand
@@ -62,7 +65,7 @@
 - **来源 / 更新源**：https://github.com/microsoft/FreeHand
 - **版本 / 下载入口**：https://github.com/microsoft/FreeHand/releases
 - **许可**：MIT
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 —
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
 - **标签**：Agent Harness、LLM、命令行
 
 ## 影音媒体（2）
@@ -77,8 +80,9 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/heygen-com/hyperframes
 - **版本 / 下载入口**：https://github.com/heygen-com/hyperframes/releases
+- **最新 Release**：`v0.10.85`（2026-12-31），资产：hyperframes-agent-plugin.json、hyperframes-agent-plugin.sha256、hyperframes-agent-plugin.zip、hyperframes-lambda-handler.sha256、hyperframes-lambda-handler.zip、hyperframes-lambda-video-arm64.oci.tar 等 7 个文件
 - **许可**：Apache-2.0
-- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 —
+- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
 - **标签**：视频生成、HTML、渲染
 
 ### AutoClip
@@ -92,8 +96,9 @@
 - **官网 / 首页**：https://autoclip.tv
 - **来源 / 更新源**：https://github.com/zhouxiaoka/autoclip
 - **版本 / 下载入口**：https://github.com/zhouxiaoka/autoclip/releases
+- **最新 Release**：`v1.8.5`（2026-12-31），资产：autoclip-1.8.5-cli-mcp.zip、AutoClip.Desktop_1.8.5_aarch64.app.tar.gz、AutoClip.Desktop_1.8.5_aarch64.app.tar.gz.sig、AutoClip.Desktop_1.8.5_aarch64.dmg、AutoClip.Desktop_1.8.5_x64-setup.exe、AutoClip.Desktop_1.8.5_x64-setup.exe.sig 等 10 个文件
 - **许可**：MIT
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-31 · 最后检查 —
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-31 · 最后检查 2027-01-01
 - **标签**：视频切片、字幕、本地优先
 
 ## 远程工具（1）
@@ -109,6 +114,7 @@
 - **官网 / 首页**：https://crossdesk.cn
 - **来源 / 更新源**：https://github.com/kunkundi/crossdesk
 - **版本 / 下载入口**：https://github.com/kunkundi/crossdesk/releases
+- **最新 Release**：`v1.7.14-1-20261228`（2026-12-28），资产：crossdesk-android-arm64-v1.7.14-1-20261228.apk、crossdesk-ios-arm64-unsigned-v1.7.14-1-20261228.ipa、crossdesk-ios-arm64-unsigned-v1.7.14-1-20261228.zip、crossdesk-linux-amd64-v1.7.14-1-20261228.deb、crossdesk-linux-arm64-v1.7.14-1-20261228.deb、crossdesk-macos-arm64-v1.7.14-1-20261228.pkg 等 13 个文件
 - **许可**：GPL-3.0
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 —
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 2027-01-01
 - **标签**：远程桌面、跨平台、MCP

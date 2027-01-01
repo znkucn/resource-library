@@ -21,7 +21,7 @@
 - **版本 / 下载入口**：https://github.com/csuyincs-creator/dawnui/releases
 - **备用 / 镜像源**：[镜像（公开 fork，每日自动同步上游）](https://github.com/znkucn/dawnui)
 - **许可**：MIT
-- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2026-12-31 · 最后检查 —
+- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2026-12-31 · 最后检查 2027-01-01
 - **标签**：组件库、动效、HTML、CSS、JS、AI 工作台
 - **专题索引**：[DawnUI 组件与应用索引](../dawnui/README.md)
 
@@ -38,7 +38,7 @@
 - **版本 / 下载入口**：https://github.com/xiaxia-motion/xiaxia-motion-library/releases
 - **备用 / 镜像源**：[镜像（已有公开 fork，备用）](https://github.com/znkucn/xiaxia-motion-library)
 - **许可**：MIT
-- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 —
+- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 2027-01-01
 - **标签**：动效、组件库、CSS、JS
 
 ## 设计工具（1）
@@ -53,8 +53,9 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/xiaxia-motion/xiaxia-design-skill
 - **版本 / 下载入口**：https://github.com/xiaxia-motion/xiaxia-design-skill/releases
+- **最新 Release**：`v4.0.0`（2026-12-18），资产：SHA256SUMS、xiaxia-design.zip、xiaxia-sites.html
 - **许可**：MIT
-- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2026-12-18 · 最后检查 —
+- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2026-12-18 · 最后检查 2027-01-01
 - **标签**：设计生成器、HTML、单文件
 
 ## 设计规范（1）
@@ -69,8 +70,9 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 - **版本 / 下载入口**：https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases
+- **最新 Release**：`v2.15.0`（2026-08-13）
 - **许可**：MIT
-- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2026-12-29 · 最后检查 —
+- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2026-12-29 · 最后检查 2027-01-01
 - **标签**：设计规范、配色、字体、Skill
 
 ## UI 组件（1）
@@ -86,8 +88,9 @@
 - **官网 / 首页**：https://www.openui.com
 - **来源 / 更新源**：https://github.com/thesysdev/openui
 - **版本 / 下载入口**：https://github.com/thesysdev/openui/releases
+- **最新 Release**：`@openuidev/intelligent-ui-library@0.0.8`（2026-12-28）
 - **许可**：MIT
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-28 · 最后检查 —
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-28 · 最后检查 2027-01-01
 - **标签**：生成式 UI、组件流、LLM
 
 ## 3D 与素材（4）
@@ -103,7 +106,7 @@
 - **来源 / 更新源**：https://github.com/EverettFish/holo-card-studio
 - **版本 / 下载入口**：https://github.com/EverettFish/holo-card-studio/releases
 - **许可**：MIT
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-09-22 · 最后检查 —
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-09-22 · 最后检查 2027-01-01
 - **标签**：Three.js、3D、全息卡片、Blender
 
 ### 3D Model Anything
@@ -117,7 +120,7 @@
 - **来源 / 更新源**：https://github.com/wesbos/3d-model-anything
 - **版本 / 下载入口**：https://github.com/wesbos/3d-model-anything/releases
 - **许可**：MIT
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-14 · 最后检查 —
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-14 · 最后检查 2027-01-01
 - **标签**：LiDAR、3D 扫描、Three.js
 
 ### loong-model
@@ -130,9 +133,10 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/Wangtielong/loong-model
 - **版本 / 下载入口**：https://github.com/Wangtielong/loong-model/releases
+- **最新 Release**：`v1.1.1`（2026-12-29），资产：loong-model-viewer.zip、loong-model.png、loong-model.zip、SHA256SUMS.txt
 - **许可**：非商用（个人本地免费）
 - **许可说明**：商用及任何 SaaS / 托管 / API 集成需作者书面授权。
-- **时间**：收录 2026-12-30 · 条目更新 2027-01-01 · 上游更新 2026-12-29 · 最后检查 —
+- **时间**：收录 2026-12-30 · 条目更新 2027-01-01 · 上游更新 2026-12-29 · 最后检查 2027-01-01
 - **标签**：3D 白模、住宅、GLB、Three.js
 
 ### cad-to-3d
@@ -147,5 +151,5 @@
 - **版本 / 下载入口**：https://github.com/Wangtielong/cad-to-3d/releases
 - **许可**：PolyForm Noncommercial 1.0.0
 - **许可说明**：禁止商业使用及企业内部集成，商用需联系作者授权。
-- **时间**：收录 2026-12-30 · 条目更新 2027-01-01 · 上游更新 2026-12-11 · 最后检查 —
+- **时间**：收录 2026-12-30 · 条目更新 2027-01-01 · 上游更新 2026-12-11 · 最后检查 2027-01-01
 - **标签**：CAD、户型、3D 白模、Agent Skill

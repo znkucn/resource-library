@@ -3,7 +3,7 @@
 > 本页由 `scripts/update.py` 自动生成；源码镜像保存在 [znkucn/dawnui](https://github.com/znkucn/dawnui)，每天北京时间 03:30 自动合并上游更新，不占用本地空间。
 
 - 返回 [总目录](../README.md) · [设计资源](../catalog/design.md)
-- 索引刷新：2027-01-01T13:51:13+08:00
+- 索引刷新：2027-01-01T16:26:18+08:00
 - 上游仓库：[csuyincs-creator/dawnui](https://github.com/csuyincs-creator/dawnui)
 - 在线站点：[dawnui.csuyincs.dpdns.org](https://dawnui.csuyincs.dpdns.org/)
 - 全部组件：[components.md](components.md)

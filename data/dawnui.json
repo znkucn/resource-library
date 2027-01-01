@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2027-01-01T13:51:13+08:00",
+  "fetched_at": "2027-01-01T16:26:18+08:00",
   "source_url": "https://raw.githubusercontent.com/znkucn/dawnui/main/registry/index.json",
   "component_count": 495,
   "collection_count": 14,
@@ -10,9 +10,9 @@
     "message": "Release three round collections and adopt MIT for DawnUI Free"
   },
   "mirror_commit": {
-    "sha": "8fd35e2f2f5aabe669dff3bb50e35258b23e8105",
-    "date": "2026-12-31T15:32:48Z",
-    "message": "Release three round collections and adopt MIT for DawnUI Free"
+    "sha": "5aad423b6aa5c225626ed51add4d7805697c6b05",
+    "date": "2027-01-01T08:04:54Z",
+    "message": "chore: move upstream sync to 03:30 Asia/Shanghai"
   },
   "registry": {
     "version": 1,
