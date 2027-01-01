@@ -201,12 +201,18 @@ def section_summary(data: dict) -> list[str]:
 def build_readme(data: dict, dawnui: dict | None) -> str:
     resources = data.get("resources", [])
     section_names = "、".join(s.get("name", "") for s in data.get("sections", []))
-    lines = ["# 公共资源库", ""]
+    lines = ["# 资源收藏库", ""]
     description = str(data.get("description") or "").strip()
-    if description:
-        for para in re.split(r"\n\s*\n", description):
-            para = para.strip()
-            if para:
+    paragraphs = [
+        para.strip()
+        for para in re.split(r"\n\s*\n", description)
+        if para.strip()
+    ]
+    if paragraphs:
+        lines.extend(["## 建库初衷", "", paragraphs[0], ""])
+        if len(paragraphs) > 1:
+            lines.extend(["## 使用说明及免责提醒", ""])
+            for para in paragraphs[1:]:
                 lines.extend([para, ""])
 
     lines.extend(
