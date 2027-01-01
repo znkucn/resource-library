@@ -1,0 +1,635 @@
+{
+  "schema": 1,
+  "name": "公开资源索引",
+  "description": "ZNKU 的公开资源库：按分类收录值得收藏的开源组件、设计/前端 Skill、AI 工具、视频与 3D 工具，并定时刷新索引。",
+  "updated_at": "2027-01-01T13:49:18+08:00",
+  "categories": [
+    {
+      "id": "ui",
+      "name": "UI 组件与动效",
+      "description": "现成组件、微交互与页面生成器，拿来就能跑或作为设计参考。"
+    },
+    {
+      "id": "design",
+      "name": "设计 / 前端 Skill",
+      "description": "给 AI 或设计流程用的规范、生成式 UI 标准与提示工具。"
+    },
+    {
+      "id": "ai",
+      "name": "AI 桌面与 Agent",
+      "description": "桌面自动化、个人助理、多 Agent 编排与 Agent 运行框架。"
+    },
+    {
+      "id": "media",
+      "name": "视频 / 3D / 图形",
+      "description": "视频再剪辑、HTML 渲染视频、3D 白模、全息卡片与交互图形。"
+    },
+    {
+      "id": "remote",
+      "name": "远程与效率",
+      "description": "跨平台远程桌面与连接工具。"
+    }
+  ],
+  "resources": [
+    {
+      "id": "dawnui",
+      "name": "DawnUI",
+      "category": "ui",
+      "description": "495 个即拷即用的微交互组件、9 个完整应用界面、2 个创意网站；原生 HTML/CSS/JS，零依赖，可单件导出 HTML。",
+      "repo": "https://github.com/csuyincs-creator/dawnui",
+      "mirror": "https://github.com/znkucn/dawnui",
+      "homepage": "https://dawnui.csuyincs.dpdns.org/",
+      "license": "MIT",
+      "tags": [
+        "组件库",
+        "动效",
+        "HTML",
+        "CSS",
+        "JS",
+        "AI 工作台"
+      ],
+      "status": "active",
+      "verified_at": "2027-01-01",
+      "registry_url": "https://raw.githubusercontent.com/znkucn/dawnui/main/registry/index.json",
+      "fallback_registry_url": "https://raw.githubusercontent.com/csuyincs-creator/dawnui/main/registry/index.json",
+      "preview_base": "https://dawnui.csuyincs.dpdns.org",
+      "source_base_mirror": "https://github.com/znkucn/dawnui/blob/main",
+      "github": {
+        "full_name": "csuyincs-creator/dawnui",
+        "html_url": "https://github.com/csuyincs-creator/dawnui",
+        "description": null,
+        "stars": 732,
+        "forks": 88,
+        "open_issues": 0,
+        "pushed_at": "2026-12-31T15:33:06Z",
+        "updated_at": "2027-01-01T02:22:25Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "HTML",
+        "latest_commit": {
+          "sha": "8fd35e2f2f5aabe669dff3bb50e35258b23e8105",
+          "date": "2026-12-31T15:32:48Z",
+          "message": "Release three round collections and adopt MIT for DawnUI Free"
+        }
+      },
+      "mirror_github": {
+        "full_name": "znkucn/dawnui",
+        "html_url": "https://github.com/znkucn/dawnui",
+        "fork": true,
+        "default_branch": "main",
+        "pushed_at": "2026-12-31T15:33:06Z",
+        "latest_commit": {
+          "sha": "8fd35e2f2f5aabe669dff3bb50e35258b23e8105",
+          "date": "2026-12-31T15:32:48Z",
+          "message": "Release three round collections and adopt MIT for DawnUI Free"
+        }
+      }
+    },
+    {
+      "id": "xiaxia-motion-library",
+      "name": "xiaxia-motion-library",
+      "category": "ui",
+      "description": "300+ 独立 UI 动效组件源码（IIFE，可挂 canvas），在线可试玩、复制提示词、按件下载。",
+      "repo": "https://github.com/xiaxia-motion/xiaxia-motion-library",
+      "mirror": "https://github.com/znkucn/xiaxia-motion-library",
+      "homepage": "https://xiaxia-motion.github.io/xiaxia-motion-library/",
+      "license": "MIT",
+      "tags": [
+        "动效",
+        "组件库",
+        "CSS",
+        "JS"
+      ],
+      "status": "active",
+      "verified_at": "2027-01-01",
+      "github": {
+        "full_name": "xiaxia-motion/xiaxia-motion-library",
+        "html_url": "https://github.com/xiaxia-motion/xiaxia-motion-library",
+        "description": "夏夏的AI灵感开源动效库｜按主题找 UI 动效，在线试玩、复制提示词、下载独立源码包。",
+        "stars": 262,
+        "forks": 35,
+        "open_issues": 0,
+        "pushed_at": "2026-12-30T11:51:12Z",
+        "updated_at": "2027-01-01T04:41:15Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "JavaScript",
+        "latest_commit": {
+          "sha": "4ada2fa739f9acbecfd5eeab1efd61d9849e9bbb",
+          "date": "2026-12-30T11:51:04Z",
+          "message": "接通第 41 期悬浮按钮整套与十款单独试玩"
+        }
+      },
+      "mirror_github": {
+        "full_name": "znkucn/xiaxia-motion-library",
+        "html_url": "https://github.com/znkucn/xiaxia-motion-library",
+        "fork": true,
+        "default_branch": "main",
+        "pushed_at": "2026-12-23T12:14:51Z",
+        "latest_commit": {
+          "sha": "b48ffa28cf57fb52c5e71c54cf9dc0ebd898e125",
+          "date": "2026-12-23T12:14:44Z",
+          "message": "接通下拉刷新十款试玩、分期页和首页入口"
+        }
+      }
+    },
+    {
+      "id": "xiaxia-design-skill",
+      "name": "xiaxia-design-skill",
+      "category": "ui",
+      "description": "4020 种设计组合生成器，输出单文件离线 HTML（40 种风格 × 50 类组件，含 60 个特写与 3 个完整应用）。",
+      "repo": "https://github.com/xiaxia-motion/xiaxia-design-skill",
+      "homepage": null,
+      "license": "MIT",
+      "tags": [
+        "设计生成器",
+        "HTML",
+        "单文件"
+      ],
+      "status": "active",
+      "verified_at": "2027-01-01",
+      "github": {
+        "full_name": "xiaxia-motion/xiaxia-design-skill",
+        "html_url": "https://github.com/xiaxia-motion/xiaxia-design-skill",
+        "description": "夏夏设计工坊 · 中文指令调用 4,020 种设计组合，交互网页、PPT、海报和动态背景。内含落日邮局音乐播放器。",
+        "stars": 18,
+        "forks": 5,
+        "open_issues": 0,
+        "pushed_at": "2026-12-18T00:02:25Z",
+        "updated_at": "2026-12-31T00:33:45Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "HTML",
+        "latest_commit": {
+          "sha": "d7555ee9de56027b9a0f7fd6623d1a398f992ab3",
+          "date": "2026-12-18T00:01:01Z",
+          "message": "发布夏夏设计工坊 v4，支持已有产品换肤、补齐交互并保留原视频指令"
+        }
+      }
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "name": "UI UX Pro Max",
+      "category": "design",
+      "description": "给 Agent 用的设计规范库：行业推理规则、配色方案、UI 风格与字体搭配，先定方向再写页面。",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "homepage": null,
+      "license": "MIT",
+      "tags": [
+        "设计规范",
+        "配色",
+        "字体",
+        "Skill"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-27",
+      "github": {
+        "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "html_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+        "stars": 177472,
+        "forks": 18319,
+        "open_issues": 308,
+        "pushed_at": "2026-12-29T04:06:52Z",
+        "updated_at": "2027-01-01T05:47:35Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Python",
+        "latest_commit": {
+          "sha": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6",
+          "date": "2026-12-29T04:06:52Z",
+          "message": "docs(stack): correct stale tech stack count in STACK.md (#882)"
+        }
+      }
+    },
+    {
+      "id": "openui",
+      "name": "OpenUI",
+      "category": "design",
+      "description": "生成式 UI 开放标准与组件库：模型输出组件流而非纯文本，可流式渲染到 React、Vue、Svelte 等前端。",
+      "repo": "https://github.com/thesysdev/openui",
+      "homepage": "https://www.openui.com",
+      "license": "MIT",
+      "tags": [
+        "生成式 UI",
+        "组件流",
+        "LLM"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-28",
+      "github": {
+        "full_name": "thesysdev/openui",
+        "html_url": "https://github.com/thesysdev/openui",
+        "description": "The Open Standard for Generative UI",
+        "stars": 29233,
+        "forks": 1881,
+        "open_issues": 343,
+        "pushed_at": "2026-12-28T21:05:42Z",
+        "updated_at": "2027-01-01T05:48:00Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "TypeScript",
+        "latest_commit": {
+          "sha": "bc6ce32001122192aefd327786685fc941cc9ad5",
+          "date": "2026-12-28T20:47:52Z",
+          "message": "chore: remove Burn The Chat banner from README and website (#2120)"
+        }
+      }
+    },
+    {
+      "id": "agent-desktop",
+      "name": "agent-desktop",
+      "category": "ai",
+      "description": "通过系统无障碍树让 AI 后台操作桌面应用，不抢鼠标、不依赖截图，自带 MCP。",
+      "repo": "https://github.com/vercel-labs/agent-desktop",
+      "homepage": null,
+      "license": "Apache-2.0",
+      "tags": [
+        "桌面自动化",
+        "MCP",
+        "无障碍树"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-27",
+      "github": {
+        "full_name": "vercel-labs/agent-desktop",
+        "html_url": "https://github.com/vercel-labs/agent-desktop",
+        "description": "Computer use CLI for AI agents",
+        "stars": 29806,
+        "forks": 2243,
+        "open_issues": 124,
+        "pushed_at": "2026-12-30T21:10:47Z",
+        "updated_at": "2027-01-01T05:39:32Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "Rust",
+        "latest_commit": {
+          "sha": "8b256fa03b012b605d99cb41831a88fcafebfe5f",
+          "date": "2026-12-30T21:10:43Z",
+          "message": "feat(linux): read text styles through AT-SPI attribute runs (#1069)"
+        }
+      }
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "category": "ai",
+      "description": "自托管个人 AI 助理网关，可接入 20+ 聊天渠道并执行命令、开浏览器、读写文件；注意 shell 权限边界。",
+      "repo": "https://github.com/openclaw/openclaw",
+      "homepage": null,
+      "license": "MIT",
+      "tags": [
+        "个人助理",
+        "Gateway",
+        "多渠道路由"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-27",
+      "github": {
+        "full_name": "openclaw/openclaw",
+        "html_url": "https://github.com/openclaw/openclaw",
+        "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+        "stars": 397222,
+        "forks": 83350,
+        "open_issues": 10181,
+        "pushed_at": "2027-01-01T05:48:40Z",
+        "updated_at": "2027-01-01T05:47:43Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "TypeScript",
+        "latest_commit": {
+          "sha": "c27ce5ab2eb63cf5dc4fd8c8086fc2076f6fdda0",
+          "date": "2027-01-01T05:44:54Z",
+          "message": "fix: build OpenClaw first when a test request also needs it (#238246)"
+        }
+      }
+    },
+    {
+      "id": "orca",
+      "name": "Orca",
+      "category": "ai",
+      "description": "多 Agent 编排 / agent IDE：每个 bot 有独立角色、职责、记忆、技能与权限，可并发运行并支持手机端批复。",
+      "repo": "https://github.com/stablyai/orca",
+      "homepage": "https://orca.dev",
+      "license": "MIT",
+      "tags": [
+        "多 Agent",
+        "编排",
+        "Agent IDE"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-28",
+      "github": {
+        "full_name": "stablyai/orca",
+        "html_url": "https://github.com/stablyai/orca",
+        "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+        "stars": 228612,
+        "forks": 14963,
+        "open_issues": 15209,
+        "pushed_at": "2027-01-01T05:49:37Z",
+        "updated_at": "2027-01-01T05:49:40Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "TypeScript",
+        "latest_commit": {
+          "sha": "c53e8b27080ac5fbd5ab39653381ee740da75160",
+          "date": "2027-01-01T05:49:26Z",
+          "message": "feat(bots): what has to happen before a bot in Teams takes files is said in one sentence (#100666)"
+        }
+      }
+    },
+    {
+      "id": "freehand",
+      "name": "FreeHand",
+      "category": "ai",
+      "description": "微软极简 agent harness：约 200 词运行环境 + 1 个 bash 工具，支持长上下文自管理；Alpha 且无沙箱，谨慎授权。",
+      "repo": "https://github.com/microsoft/FreeHand",
+      "homepage": null,
+      "license": "MIT",
+      "tags": [
+        "Agent Harness",
+        "LLM",
+        "命令行"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-28",
+      "github": {
+        "full_name": "microsoft/FreeHand",
+        "html_url": "https://github.com/microsoft/FreeHand",
+        "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
+        "stars": 15552,
+        "forks": 1353,
+        "open_issues": 706,
+        "pushed_at": "2027-01-01T04:25:56Z",
+        "updated_at": "2027-01-01T05:26:55Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Python",
+        "latest_commit": {
+          "sha": "d99e89f386375084ed0730e6e27992e6f3c260c5",
+          "date": "2026-12-31T19:34:30Z",
+          "message": "Keep answers from services that send empty events or odd usage (#1488)"
+        }
+      }
+    },
+    {
+      "id": "hyperframes",
+      "name": "Hyperframes",
+      "category": "media",
+      "description": "用 HTML/CSS/JS 确定性渲染 MP4，让 Agent 直接生成或修改视频画面。",
+      "repo": "https://github.com/heygen-com/hyperframes",
+      "homepage": null,
+      "license": "Apache-2.0",
+      "tags": [
+        "视频生成",
+        "HTML",
+        "渲染"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-27",
+      "github": {
+        "full_name": "heygen-com/hyperframes",
+        "html_url": "https://github.com/heygen-com/hyperframes",
+        "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
+        "stars": 117719,
+        "forks": 11530,
+        "open_issues": 262,
+        "pushed_at": "2027-01-01T05:14:46Z",
+        "updated_at": "2027-01-01T05:49:41Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "TypeScript",
+        "latest_commit": {
+          "sha": "010bcf21d60a6ec30d92c62e7f8438060615e582",
+          "date": "2027-01-01T04:59:26Z",
+          "message": "fix(lint): allow scripts to compare currentTime and muted (#11069)"
+        }
+      }
+    },
+    {
+      "id": "autoclip",
+      "name": "AutoClip",
+      "category": "media",
+      "description": "本地优先的长视频自动切片工具，输出竖屏重构、字幕、封面与剪映/PR/达芬奇等工程。",
+      "repo": "https://github.com/zhouxiaoka/autoclip",
+      "homepage": "https://autoclip.tv",
+      "license": "MIT",
+      "tags": [
+        "视频切片",
+        "字幕",
+        "本地优先"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-28",
+      "github": {
+        "full_name": "zhouxiaoka/autoclip",
+        "html_url": "https://github.com/zhouxiaoka/autoclip",
+        "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+        "stars": 25812,
+        "forks": 3185,
+        "open_issues": 28,
+        "pushed_at": "2026-12-31T08:34:10Z",
+        "updated_at": "2027-01-01T05:00:22Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "Python",
+        "latest_commit": {
+          "sha": "3cb261fb96c9547e4e0778becb1bddadae48e54b",
+          "date": "2026-12-30T18:22:40Z",
+          "message": "fix(automotion): eliminate phantom pre-keyframe copy segment and add strict DTS demux check in smart_splice (#1518)"
+        }
+      }
+    },
+    {
+      "id": "holo-card-studio",
+      "name": "holo-card-studio",
+      "category": "media",
+      "description": "生成可交互的 Three.js 3D 全息收藏卡与 Blender 工程，支持镭射光栅与双形态翻卡。",
+      "repo": "https://github.com/EverettFish/holo-card-studio",
+      "homepage": null,
+      "license": "MIT",
+      "tags": [
+        "Three.js",
+        "3D",
+        "全息卡片",
+        "Blender"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-28",
+      "github": {
+        "full_name": "EverettFish/holo-card-studio",
+        "html_url": "https://github.com/EverettFish/holo-card-studio",
+        "description": "Turn the user's description or uploaded reference into a finished, editable Blender card and an interactive Three.js page. Preserve the requested subject, style, typography and destination. This skill contains code and text only; generated artwork belongs in the user's output project.",
+        "stars": 2253,
+        "forks": 280,
+        "open_issues": 5,
+        "pushed_at": "2026-09-22T06:51:32Z",
+        "updated_at": "2026-12-31T12:47:14Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "NOASSERTION",
+        "language": "Python",
+        "latest_commit": {
+          "sha": "cce97187874f8aac53ab8374ed1d4decaa6c0116",
+          "date": "2026-09-22T06:51:34Z",
+          "message": "Redesign holographic card viewer"
+        }
+      }
+    },
+    {
+      "id": "3d-model-anything",
+      "name": "3D Model Anything",
+      "category": "media",
+      "description": "用带 LiDAR 的 iPhone/iPad 扫描房间与补拍照片，重建可编辑的 Three.js 3D 场景；需要 LiDAR 设备。",
+      "repo": "https://github.com/wesbos/3d-model-anything",
+      "homepage": null,
+      "license": "MIT",
+      "tags": [
+        "LiDAR",
+        "3D 扫描",
+        "Three.js"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-28",
+      "github": {
+        "full_name": "wesbos/3d-model-anything",
+        "html_url": "https://github.com/wesbos/3d-model-anything",
+        "description": "Capture iPhone LiDAR and photos, reconstruct editable Three.js rooms, and explore them in a browser.",
+        "stars": 3838,
+        "forks": 547,
+        "open_issues": 29,
+        "pushed_at": "2026-12-14T16:48:18Z",
+        "updated_at": "2026-12-31T23:14:48Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "NOASSERTION",
+        "language": "Swift",
+        "latest_commit": {
+          "sha": "b83e6dcb7275cccc20fbc954085884c76ef6cc3f",
+          "date": "2026-12-14T16:48:18Z",
+          "message": "Add App Store download links across project docs and viewer (#11)"
+        }
+      }
+    },
+    {
+      "id": "loong-model",
+      "name": "loong-model",
+      "category": "media",
+      "description": "438 个住宅 GLB 白模（249 个带可动部件，1,084 项开合操作）、离线看板、Three.js 与 Agent Skill。",
+      "repo": "https://github.com/Wangtielong/loong-model",
+      "homepage": null,
+      "license": "非商用（个人本地免费）",
+      "license_note": "商用及任何 SaaS / 托管 / API 集成需作者书面授权。",
+      "tags": [
+        "3D 白模",
+        "住宅",
+        "GLB",
+        "Three.js"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-30",
+      "github": {
+        "full_name": "Wangtielong/loong-model",
+        "html_url": "https://github.com/Wangtielong/loong-model",
+        "description": "loong-model · 住宅交互白模库｜438 个 GLB，柜体组合与 1,084 项开合操作。离线看板、Three.js 与 Agent Skill。个人非商用免费，商用及 SaaS 需书面授权。",
+        "stars": 74,
+        "forks": 21,
+        "open_issues": 1,
+        "pushed_at": "2026-12-29T01:27:55Z",
+        "updated_at": "2027-01-01T05:20:34Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "NOASSERTION",
+        "language": "JavaScript",
+        "latest_commit": {
+          "sha": "df2f0ae00b9ed536c823f5d7a329391a59a46af3",
+          "date": "2026-12-29T01:27:47Z",
+          "message": "Use a GitHub icon and repository name on all share cards"
+        }
+      }
+    },
+    {
+      "id": "cad-to-3d",
+      "name": "cad-to-3d",
+      "category": "media",
+      "description": "把 PDF/DXF/DWG 建筑平面图转成可交互 Three.js 3D 白模的 AI Agent Skill，带 CAD 叠图与自动校验。",
+      "repo": "https://github.com/Wangtielong/cad-to-3d",
+      "homepage": null,
+      "license": "PolyForm Noncommercial 1.0.0",
+      "license_note": "禁止商业使用及企业内部集成，商用需联系作者授权。",
+      "tags": [
+        "CAD",
+        "户型",
+        "3D 白模",
+        "Agent Skill"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-30",
+      "github": {
+        "full_name": "Wangtielong/cad-to-3d",
+        "html_url": "https://github.com/Wangtielong/cad-to-3d",
+        "description": "CAD 平面图直出可交互 3D 建筑白模的 AI Agent Skill（支持平层 / 跃层 / 别墅 · 浏览器直开 · 原图 1:1 核对 · 自动截图验收）",
+        "stars": 206,
+        "forks": 36,
+        "open_issues": 0,
+        "pushed_at": "2026-12-11T04:32:31Z",
+        "updated_at": "2026-12-31T18:33:13Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "NOASSERTION",
+        "language": "JavaScript",
+        "latest_commit": {
+          "sha": "3bea70d6818e6b4a67922ddab09f420b5a440cda",
+          "date": "2026-12-11T04:32:27Z",
+          "message": "Switch license to PolyForm Noncommercial 1.0.0 and update README notices"
+        }
+      }
+    },
+    {
+      "id": "crossdesk",
+      "name": "CrossDesk",
+      "category": "remote",
+      "description": "轻量跨平台远程桌面，支持 Windows/macOS/Linux/iOS/Android 与 Web/CLI，带 MCP 可让 AI 操作远程设备。",
+      "repo": "https://github.com/kunkundi/crossdesk",
+      "homepage": "https://crossdesk.cn",
+      "license": "GPL-3.0",
+      "tags": [
+        "远程桌面",
+        "跨平台",
+        "MCP"
+      ],
+      "status": "active",
+      "verified_at": "2026-12-28",
+      "github": {
+        "full_name": "kunkundi/crossdesk",
+        "html_url": "https://github.com/kunkundi/crossdesk",
+        "description": "A lightweight, cross-platform remote desktop software with support for Web Client access",
+        "stars": 15178,
+        "forks": 1653,
+        "open_issues": 286,
+        "pushed_at": "2026-12-30T19:44:00Z",
+        "updated_at": "2027-01-01T05:07:39Z",
+        "archived": false,
+        "default_branch": "dev",
+        "license": "GPL-3.0",
+        "language": "C++",
+        "latest_commit": {
+          "sha": "5b49f8cc29e729c07c89e295232dc4b4d7e1283a",
+          "date": "2026-12-30T19:43:53Z",
+          "message": "[docs] fix sponsor logo sizing in localized READMEs"
+        }
+      }
+    }
+  ]
+}
