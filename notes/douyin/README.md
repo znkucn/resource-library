@@ -13,6 +13,15 @@
 
 教程条目的 `source_type` 仍使用 `douyin_note`、`sync` 使用 `none`；没有独立笔记时可以不填 `links.note`，但应保留 `links.original`。
 
+## 可视化预览约定
+
+纯文字步骤不够直观时，优先补一层“不用点开也能看懂”的预览：
+
+1. 能做成交互 Demo 的内容，在 `demos/` 放原创单文件 HTML，并在笔记开头放 Demo 链接。
+2. 用 Demo 自动操作生成 5–15 秒 GIF，放到 `assets/demos/`，在笔记中用相对路径嵌入；GIF 只展示关键操作，不使用原视频文件或大段原始截帧。
+3. 需要亲手体验时再引导读者打开 HTML。GitHub Markdown 不能直接运行页面脚本，因此不能只依赖 iframe；GIF/截图 + 在线 Demo 链接更稳。
+4. 若开启 GitHub Pages，在线地址形如 `https://<用户名>.github.io/<仓库名>/demos/<文件>.html`；未开启 Pages 时，仓库里的 HTML 链接主要用于查看源码，不能保证直接运行。
+
 ## 写法模板
 
 文件名建议：`YYYY-MM-DD-作者-主题.md`
