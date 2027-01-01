@@ -15,12 +15,26 @@
 
 ## 可视化预览约定
 
-纯文字步骤不够直观时，优先补一层“不用点开也能看懂”的预览：
+带效果演示的教程质量高于纯文字记录。尤其是 UI 动效、界面操作、交互流程、参数变化类内容，不能只写抽象描述；应按成本选择以下至少一种可视化形式：
 
-1. 能做成交互 Demo 的内容，在 `demos/` 放原创单文件 HTML，并在笔记开头放 Demo 链接。
-2. 用 Demo 自动操作生成 5–15 秒 GIF，放到 `assets/demos/`，在笔记中用相对路径嵌入；GIF 只展示关键操作，不使用原视频文件或大段原始截帧。
-3. 需要亲手体验时再引导读者打开 HTML。GitHub Markdown 不能直接运行页面脚本，因此不能只依赖 iframe；GIF/截图 + 在线 Demo 链接更稳。
-4. 若开启 GitHub Pages，在线地址形如 `https://<用户名>.github.io/<仓库名>/demos/<文件>.html`；未开启 Pages 时，仓库里的 HTML 链接主要用于查看源码，不能保证直接运行。
+1. **GIF 自动操作预览**：适合展示连续动效和操作路径，建议 5–15 秒、宽度约 360–480px，放到 `assets/demos/`。
+2. **关键截图或前后对比图**：适合参数面板、状态差异、配置步骤；图片必须是自行重绘、自行操作生成或已获授权的素材。
+3. **可交互 Demo**：适合需要点击、滚动、输入或拖动才能理解的机制，在 `demos/` 放原创单文件 HTML，并通过 GitHub Pages 提供可直接运行的地址。
+
+笔记开头先给在线 Demo（如有）和 GIF/截图，再进入文字规律。GIF 只展示关键操作，不使用原视频文件或大段原始截帧。GitHub Markdown 不能直接运行页面脚本，因此不能只依赖 iframe；GIF/截图 + 在线 Demo 链接更稳。
+
+资源条目可通过 `links.preview` 登记 GIF/截图、通过 `links.demo` 登记在线 Demo：
+
+```json
+"links": {
+  "original": "https://v.douyin.com/...",
+  "note": "notes/douyin/YYYY-MM-DD-作者-主题.md",
+  "demo": "https://znkucn.github.io/resource-library/demos/xxx.html",
+  "preview": "assets/demos/xxx-preview.gif"
+}
+```
+
+GitHub Pages 地址形如 `https://<用户名>.github.io/<仓库名>/demos/<文件>.html`；未开启 Pages 时，仓库里的 HTML 链接主要用于查看源码，不能保证直接运行。概念、观点、清单类教程不强制做 Demo，但应在笔记中说明为什么不需要可视化。
 
 ## 写法模板
 

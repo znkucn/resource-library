@@ -28,7 +28,10 @@
 - **来源类型**：抖音视频总结笔记
 - **原始来源地址**：https://v.douyin.com/S7dQy8FIF9Q/
 - **笔记文件**：[notes/douyin/2027-01-01-beiyu-top-nav-motion.md](../notes/douyin/2027-01-01-beiyu-top-nav-motion.md)
-- **交互演示**：[打开 Demo](../demos/top-nav-motion.html)
+- **交互演示**：[打开 Demo](https://znkucn.github.io/resource-library/demos/top-nav-motion.html)
+
+[![效果预览](../assets/demos/top-nav-motion-preview.gif)](https://znkucn.github.io/resource-library/demos/top-nav-motion.html)
+
 - **许可**：未标注
 - **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 — · 最后检查 —
 - **标签**：UI动效、顶部导航、交互设计、设计教程

@@ -126,6 +126,10 @@
               "type": ["string", "null"],
               "description": "可交互演示页面路径（如 demos/xxx.html）或外部 Demo 地址。"
             },
+            "preview": {
+              "type": ["string", "null"],
+              "description": "教程效果预览图或 GIF 路径（如 assets/demos/xxx.gif），也可填外部图片地址。"
+            },
             "mirrors": {
               "type": "array",
               "description": "备用 / 镜像源；没有核实过的镜像不要写。",

@@ -80,9 +80,14 @@ def validate_resources(data: dict) -> None:
 
         links = item.get("links")
         if isinstance(links, dict):
-            note = links.get("note")
-            if note and not (ROOT / str(note)).exists():
-                fail(f"{resource_id} 的 links.note 指向不存在的文件：{note}")
+            for link_field in ("note", "demo", "preview"):
+                local_path = links.get(link_field)
+                if (
+                    local_path
+                    and not str(local_path).startswith(("http://", "https://"))
+                    and not (ROOT / str(local_path)).exists()
+                ):
+                    fail(f"{resource_id} 的 links.{link_field} 指向不存在的文件：{local_path}")
         elif "links" in item:
             fail(f"{resource_id} 的 links 必须是对象")
 

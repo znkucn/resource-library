@@ -1856,7 +1856,8 @@
       "links": {
         "original": "https://v.douyin.com/S7dQy8FIF9Q/",
         "note": "notes/douyin/2027-01-01-beiyu-top-nav-motion.md",
-        "demo": "demos/top-nav-motion.html"
+        "demo": "https://znkucn.github.io/resource-library/demos/top-nav-motion.html",
+        "preview": "assets/demos/top-nav-motion-preview.gif"
       },
       "collected_at": "2027-01-01",
       "updated_at": "2027-01-01",

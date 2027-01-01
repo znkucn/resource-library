@@ -11,11 +11,14 @@
 
 ## 交互演示
 
-已把六种模式重绘为可点击、可滚动、可输入的原创代码 Demo：[打开顶部导航动效实验室](../../demos/top-nav-motion.html)。
+已把六种模式重绘为可点击、可滚动、可输入的原创代码 Demo：
 
-![六种顶部导航动效的自动操作预览：弹性下划线、边缘渐隐、标题收缩、玻璃顶栏、搜索变形和封面取色](../../assets/demos/top-nav-motion-preview.gif)
+- **在线体验**：<https://znkucn.github.io/resource-library/demos/top-nav-motion.html>
+- **HTML 源码**：[`demos/top-nav-motion.html`](../../demos/top-nav-motion.html)
 
-上图是根据原创 Demo 自动操作生成的 GIF 预览；需要亲手拖动、滚动或输入时，点击上方 Demo 链接。Demo 不使用原视频截帧，只保留可复用的交互结构与实现思路。
+[![六种顶部导航动效的自动操作预览：弹性下划线、边缘渐隐、标题收缩、玻璃顶栏、搜索变形和封面取色](../../assets/demos/top-nav-motion-preview.gif)](https://znkucn.github.io/resource-library/demos/top-nav-motion.html)
+
+上图是根据原创 Demo 自动操作生成的 GIF 预览；需要亲手拖动、滚动或输入时，点击 GIF 或在线体验链接。Demo 不使用原视频截帧，只保留可复用的交互结构与实现思路。
 
 ## 一句话总结
 
