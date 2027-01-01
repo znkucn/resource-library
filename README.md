@@ -12,18 +12,19 @@
 
 ## 目录
 
-本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 16 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。
+本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 17 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。
 
-- 最近同步时间：**2027-01-01 18:13（北京时间）**
-- 资源数：**16** · 一级栏目：**4**
+- 最近同步时间：**2027-01-01 19:38（北京时间）**
+- 资源数：**17** · 一级栏目：**4**
 - 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)
 
 ### 分类导航
 
-- **[软件工具（7）](catalog/software.md)**
+- **[软件工具（8）](catalog/software.md)**
   - [AI 与 Agent（4）](catalog/software.md#ai-与-agent4)
   - [影音媒体（2）](catalog/software.md#影音媒体2)
   - [远程工具（1）](catalog/software.md#远程工具1)
+  - [应用管理（1）](catalog/software.md#应用管理1)
 - **[设计资源（9）](catalog/design.md)**
   - [动效资源（2）](catalog/design.md#动效资源2)
   - [设计工具（1）](catalog/design.md#设计工具1)

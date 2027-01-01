@@ -4,7 +4,7 @@
 
 [← 返回总目录](../README.md)
 
-共 **7** 个资源。
+共 **8** 个资源。
 
 ## 资源速览
 
@@ -17,6 +17,7 @@
 | **Hyperframes** | 2027-01-01 | Apache-2.0 | 用 HTML/CSS/JS 确定性渲染 MP4，让 Agent 直接生成或修改视频画面。 | [项目地址](https://github.com/heygen-com/hyperframes) |
 | **AutoClip** | 2027-01-01 | MIT | 本地优先的长视频自动切片工具，输出竖屏重构、字幕、封面与剪映/PR/达芬奇等工程。 | [官网](https://autoclip.tv) |
 | **CrossDesk** | 2027-01-01 | GPL-3.0 | 轻量跨平台远程桌面，支持 Windows/macOS/Linux/iOS/Android 与 Web/CLI，带 MCP 可让 AI 操作远程设备。 | [官网](https://crossdesk.cn) |
+| **Komi Store** | 2027-01-01 | Apache-2.0 | 把分散在多个代码托管平台 Releases 中的安装包整理成应用商店形态，帮助用户快速找到对应系统的安装文件并跟踪更新。 | [官网](https://www.komistore.app) |
 
 ## 详细说明
 
@@ -132,3 +133,22 @@
 - **许可**：GPL-3.0
 - **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 2027-01-01
 - **标签**：远程桌面、跨平台、MCP
+
+## 应用管理（1）
+
+### Komi Store
+
+- **一句话**：免费开源的跨平台应用商店，聚合 GitHub、Codeberg、Forgejo、Gitea 等平台 Releases 中的安装包，自动匹配系统与架构并支持下载、安装和更新追踪。
+- **能做什么 / 干什么用**：把分散在多个代码托管平台 Releases 中的安装包整理成应用商店形态，帮助用户快速找到对应系统的安装文件并跟踪更新。
+- **怎么用**：在官网或 GitHub Releases 下载对应平台安装包；Windows 也可使用 winget，macOS 可使用 Homebrew。安装后按应用内分类、搜索和更新提示使用。
+- **适合场景**：经常从 GitHub Releases 下载开源软件、需要自动匹配安装包、希望统一管理更新或改善下载速度的用户。
+- **不适合场景**：不能替代软件官网的安全核验，也不提供 iOS App Store 应用；安装前仍需核对原项目、发布者、签名与许可。
+- **来源类型**：GitHub 项目
+- **官网 / 首页**：https://www.komistore.app
+- **来源 / 更新源**：https://github.com/komi-store/komi-store
+- **版本 / 下载入口**：https://github.com/komi-store/komi-store/releases
+- **原始来源地址**：https://v.douyin.com/B6MKdMACYu4/
+- **最新 Release**：`v1.9.4`（2026-10-24）
+- **许可**：Apache-2.0
+- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
+- **标签**：应用商店、GitHub Releases、包管理、跨平台

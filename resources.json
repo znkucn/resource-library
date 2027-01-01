@@ -2,7 +2,7 @@
   "schema": 2,
   "name": "公共资源库",
   "description": "本人此前通过多种渠道收藏了大量优质互联网资源，但因收藏方式较为分散，真正需要时查找不便、难以充分利用。为此建立本库，集中整理收藏，便于随时索引取用；同时发扬开放共享的精神，将目录分享给有需要的朋友。\n\n本库资源由本人日常收藏整理，均来源于互联网公开渠道；本库仅提供索引、说明与引用链接，不构成授权或背书。使用前请自行核实来源及安全性，务必遵守原项目官网许可与相关法律法规；因下载、安装或使用第三方资源产生的风险、损失和索赔，由使用者自行承担，本人在法律允许范围内不承担责任。\n\n资源版权及许可归原作者或原项目所有。本库为个人非商业整理，不从中获利；如认为收录不当，或权利人不希望被收录，可通过 [GitHub Issues](https://github.com/znkucn/resource-library/issues) 联系本人移除。",
-  "updated_at": "2027-01-01T18:13:35+08:00",
+  "updated_at": "2027-01-01T19:38:08+08:00",
   "sections": [
     {
       "id": "software",
@@ -1786,6 +1786,58 @@
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-win-x86-v1.7.14-1-20261228.exe"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "komi-store",
+      "name": "Komi Store",
+      "section": "software",
+      "subcategory": "应用管理",
+      "description": "免费开源的跨平台应用商店，聚合 GitHub、Codeberg、Forgejo、Gitea 等平台 Releases 中的安装包，自动匹配系统与架构并支持下载、安装和更新追踪。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "homepage": "https://www.komistore.app",
+        "upstream": "https://github.com/komi-store/komi-store",
+        "releases": "https://github.com/komi-store/komi-store/releases",
+        "original": "https://v.douyin.com/B6MKdMACYu4/"
+      },
+      "source_note": "2027-01-01 根据抖音「咪咻」分享视频收录；项目身份与最新 Release 已通过 GitHub API 核实。",
+      "purpose": "把分散在多个代码托管平台 Releases 中的安装包整理成应用商店形态，帮助用户快速找到对应系统的安装文件并跟踪更新。",
+      "how_to_use": "在官网或 GitHub Releases 下载对应平台安装包；Windows 也可使用 winget，macOS 可使用 Homebrew。安装后按应用内分类、搜索和更新提示使用。",
+      "suitable_for": "经常从 GitHub Releases 下载开源软件、需要自动匹配安装包、希望统一管理更新或改善下载速度的用户。",
+      "not_suitable_for": "不能替代软件官网的安全核验，也不提供 iOS App Store 应用；安装前仍需核对原项目、发布者、签名与许可。",
+      "collected_at": "2027-01-01",
+      "updated_at": "2027-01-01",
+      "last_checked": "2027-01-01T19:38:08+08:00",
+      "license": "Apache-2.0",
+      "tags": [
+        "应用商店",
+        "GitHub Releases",
+        "包管理",
+        "跨平台"
+      ],
+      "status": "active",
+      "verified_at": "2027-01-01",
+      "github": {
+        "full_name": "komi-store/komi-store",
+        "html_url": "https://github.com/komi-store/komi-store",
+        "description": "Free, open-source app store for releases on GitHub, Codeberg, Forgejo and Gitea.",
+        "stars": 28943,
+        "forks": 1055,
+        "open_issues": 86,
+        "pushed_at": "2027-01-01T10:28:05Z",
+        "updated_at": "2027-01-01T11:30:57Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "Apache-2.0",
+        "language": "Kotlin",
+        "latest_release": {
+          "tag_name": "v1.9.4",
+          "name": "Komi Store 1.9.4",
+          "published_at": "2026-10-24T06:23:03Z",
+          "html_url": "https://github.com/komi-store/komi-store/releases/tag/v1.9.4"
         }
       }
     }
