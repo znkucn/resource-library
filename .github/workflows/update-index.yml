@@ -2,7 +2,7 @@ name: Update resource index
 
 on:
   schedule:
-    - cron: "23 4 * * *" # 12:23 Asia/Shanghai
+    - cron: "30 20 * * *" # 04:30 Asia/Shanghai
   workflow_dispatch:
 
 permissions:
