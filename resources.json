@@ -1,44 +1,58 @@
 {
-  "schema": 1,
-  "name": "公开资源索引",
-  "description": "ZNKU 的公开资源库：按分类收录值得收藏的开源组件、设计/前端 Skill、AI 工具、视频与 3D 工具，并定时刷新索引。",
+  "schema": 2,
+  "name": "公开资源收藏目录",
+  "description": "ZNKU 的公开资源收藏目录：按软件工具、设计资源、教程笔记、公共知识四个栏目分类；每个条目提供用途、官网、更新源、下载入口、备用源与机器可读数据。",
   "updated_at": "2027-01-01T13:51:13+08:00",
-  "categories": [
+  "sections": [
     {
-      "id": "ui",
-      "name": "UI 组件与动效",
-      "description": "现成组件、微交互与页面生成器，拿来就能跑或作为设计参考。"
+      "id": "software",
+      "name": "软件工具",
+      "description": "系统软件、开源工具、AI/远程/影音工具；按功能分类，记录官网、更新源、下载入口与备用源。"
     },
     {
       "id": "design",
-      "name": "设计 / 前端 Skill",
-      "description": "给 AI 或设计流程用的规范、生成式 UI 标准与提示工具。"
+      "name": "设计资源",
+      "description": "动效、交互、配色、UI 组件、设计规范与 3D 素材。"
     },
     {
-      "id": "ai",
-      "name": "AI 桌面与 Agent",
-      "description": "桌面自动化、个人助理、多 Agent 编排与 Agent 运行框架。"
+      "id": "tutorials",
+      "name": "教程笔记",
+      "description": "软件使用教程、设计/动效教程与视频提炼；后续按收藏内容补充。"
     },
     {
-      "id": "media",
-      "name": "视频 / 3D / 图形",
-      "description": "视频再剪辑、HTML 渲染视频、3D 白模、全息卡片与交互图形。"
-    },
-    {
-      "id": "remote",
-      "name": "远程与效率",
-      "description": "跨平台远程桌面与连接工具。"
+      "id": "knowledge",
+      "name": "公共知识",
+      "description": "经典文本、方法论、术语速查与使用心得；后续按收藏内容补充。"
     }
   ],
   "resources": [
     {
       "id": "dawnui",
       "name": "DawnUI",
-      "category": "ui",
+      "section": "design",
+      "subcategory": "动效资源",
       "description": "495 个即拷即用的微交互组件、9 个完整应用界面、2 个创意网站；原生 HTML/CSS/JS，零依赖，可单件导出 HTML。",
-      "repo": "https://github.com/csuyincs-creator/dawnui",
-      "mirror": "https://github.com/znkucn/dawnui",
-      "homepage": "https://dawnui.csuyincs.dpdns.org/",
+      "source_type": "github",
+      "sync": "mirror",
+      "links": {
+        "homepage": "https://dawnui.csuyincs.dpdns.org/",
+        "upstream": "https://github.com/csuyincs-creator/dawnui",
+        "releases": "https://github.com/csuyincs-creator/dawnui/releases",
+        "mirrors": [
+          {
+            "url": "https://github.com/znkucn/dawnui",
+            "type": "git-fork",
+            "note": "公开 fork，每日自动同步上游"
+          }
+        ]
+      },
+      "purpose": "495 个可直接复用的 UI 微交互与动效组件，9 个完整应用界面，2 个创意网站；适合快速找交互参考或直接拿走单个组件 HTML。",
+      "how_to_use": "在官网按合集/类型筛选并试玩；单个组件可复制完整 HTML 或导出独立 .html；也可克隆 GitHub 镜像后本地起静态服务浏览。",
+      "suitable_for": "后台、工具站、官网需要落地动效或高保真交互原型；需要按组件快速取用。",
+      "not_suitable_for": "只需要极轻量页面、想避免动画开销，或需要现成后端业务逻辑的项目。",
+      "collected_at": "2027-01-01",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "组件库",
@@ -89,11 +103,30 @@
     {
       "id": "xiaxia-motion-library",
       "name": "xiaxia-motion-library",
-      "category": "ui",
+      "section": "design",
+      "subcategory": "动效资源",
       "description": "300+ 独立 UI 动效组件源码（IIFE，可挂 canvas），在线可试玩、复制提示词、按件下载。",
-      "repo": "https://github.com/xiaxia-motion/xiaxia-motion-library",
-      "mirror": "https://github.com/znkucn/xiaxia-motion-library",
-      "homepage": "https://xiaxia-motion.github.io/xiaxia-motion-library/",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "homepage": "https://xiaxia-motion.github.io/xiaxia-motion-library/",
+        "upstream": "https://github.com/xiaxia-motion/xiaxia-motion-library",
+        "releases": "https://github.com/xiaxia-motion/xiaxia-motion-library/releases",
+        "mirrors": [
+          {
+            "url": "https://github.com/znkucn/xiaxia-motion-library",
+            "type": "git-fork",
+            "note": "已有公开 fork，备用"
+          }
+        ]
+      },
+      "purpose": "300+ 独立 UI 动效组件源码，支持在线试玩、复制提示词、按件下载。",
+      "how_to_use": "打开在线站浏览并选择组件，复制提示词或源码；将 IIFE 脚本/CSS 接入页面，可挂 canvas 渲染。",
+      "suitable_for": "需要现成动效素材、快速试验视觉效果与交互；前端与设计灵感收集。",
+      "not_suitable_for": "需要完整业务组件库，或强依赖后端交互的项目。",
+      "collected_at": "2027-01-01",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "动效",
@@ -138,10 +171,22 @@
     {
       "id": "xiaxia-design-skill",
       "name": "xiaxia-design-skill",
-      "category": "ui",
+      "section": "design",
+      "subcategory": "设计工具",
       "description": "4020 种设计组合生成器，输出单文件离线 HTML（40 种风格 × 50 类组件，含 60 个特写与 3 个完整应用）。",
-      "repo": "https://github.com/xiaxia-motion/xiaxia-design-skill",
-      "homepage": null,
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/xiaxia-motion/xiaxia-design-skill",
+        "releases": "https://github.com/xiaxia-motion/xiaxia-design-skill/releases"
+      },
+      "purpose": "4020 种设计组合生成器，输出单文件离线 HTML（40 种风格 × 50 类组件，含 60 个特写与 3 个完整应用）。",
+      "how_to_use": "打开生成器选择风格与组件组合，导出单文件 HTML，离线打开即可使用或作为设计参考。",
+      "suitable_for": "快速做风格探索稿、离线展示页、确定页面设计方向。",
+      "not_suitable_for": "直接作为生产级可维护工程或团队协作代码库。",
+      "collected_at": "2027-01-01",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "设计生成器",
@@ -173,10 +218,22 @@
     {
       "id": "ui-ux-pro-max",
       "name": "UI UX Pro Max",
-      "category": "design",
+      "section": "design",
+      "subcategory": "设计规范",
       "description": "给 Agent 用的设计规范库：行业推理规则、配色方案、UI 风格与字体搭配，先定方向再写页面。",
-      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "homepage": null,
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "releases": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/releases"
+      },
+      "purpose": "给 AI 或设计流程用的设计规范库：行业推理规则、配色方案、UI 风格与字体搭配。",
+      "how_to_use": "按项目类型查询风格、配色、字体建议；作为 Agent Skill 接入时，先读规范再让模型写页面。",
+      "suitable_for": "做页面前定视觉方向、配色和字体；把设计规范喂给 AI 助手。",
+      "not_suitable_for": "把它当成现成组件库或完整可交付设计系统。",
+      "collected_at": "2026-12-27",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "设计规范",
@@ -209,10 +266,23 @@
     {
       "id": "openui",
       "name": "OpenUI",
-      "category": "design",
+      "section": "design",
+      "subcategory": "UI 组件",
       "description": "生成式 UI 开放标准与组件库：模型输出组件流而非纯文本，可流式渲染到 React、Vue、Svelte 等前端。",
-      "repo": "https://github.com/thesysdev/openui",
-      "homepage": "https://www.openui.com",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "homepage": "https://www.openui.com",
+        "upstream": "https://github.com/thesysdev/openui",
+        "releases": "https://github.com/thesysdev/openui/releases"
+      },
+      "purpose": "生成式 UI 开放标准与组件库：模型输出组件流而非纯文本，可流式渲染到前端。",
+      "how_to_use": "在 React、Vue、Svelte 等前端接入 OpenUI 组件流与运行时，由模型生成界面描述后渲染。",
+      "suitable_for": "要做 LLM 驱动的生成式界面、聊天式应用搭建。",
+      "not_suitable_for": "传统静态页面，或不想引入生成式 UI 运行时的项目。",
+      "collected_at": "2026-12-28",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "生成式 UI",
@@ -244,10 +314,22 @@
     {
       "id": "agent-desktop",
       "name": "agent-desktop",
-      "category": "ai",
+      "section": "software",
+      "subcategory": "AI 与 Agent",
       "description": "通过系统无障碍树让 AI 后台操作桌面应用，不抢鼠标、不依赖截图，自带 MCP。",
-      "repo": "https://github.com/vercel-labs/agent-desktop",
-      "homepage": null,
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/vercel-labs/agent-desktop",
+        "releases": "https://github.com/vercel-labs/agent-desktop/releases"
+      },
+      "purpose": "通过系统无障碍树让 AI 后台操作桌面应用，不抢鼠标、不依赖截图，自带 MCP。",
+      "how_to_use": "按仓库说明接入 MCP 并运行服务，让 Agent 读取无障碍树后执行桌面操作。",
+      "suitable_for": "桌面自动化、RPA、让 AI 操作本地软件。",
+      "not_suitable_for": "纯网页自动化，或完全不能授予桌面操作权限的环境。",
+      "collected_at": "2026-12-27",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "Apache-2.0",
       "tags": [
         "桌面自动化",
@@ -279,10 +361,22 @@
     {
       "id": "openclaw",
       "name": "OpenClaw",
-      "category": "ai",
+      "section": "software",
+      "subcategory": "AI 与 Agent",
       "description": "自托管个人 AI 助理网关，可接入 20+ 聊天渠道并执行命令、开浏览器、读写文件；注意 shell 权限边界。",
-      "repo": "https://github.com/openclaw/openclaw",
-      "homepage": null,
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/openclaw/openclaw",
+        "releases": "https://github.com/openclaw/openclaw/releases"
+      },
+      "purpose": "自托管个人 AI 助理网关，可接入 20+ 聊天渠道并执行命令、开浏览器、读写文件。",
+      "how_to_use": "按项目文档自托管部署，配置模型与聊天渠道；务必限制 shell 权限和可访问范围。",
+      "suitable_for": "想把个人 AI 助理接到多个聊天工具、统一入口执行任务。",
+      "not_suitable_for": "不想维护服务端，或无法接受命令执行安全风险的环境。",
+      "collected_at": "2026-12-27",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "个人助理",
@@ -314,10 +408,23 @@
     {
       "id": "orca",
       "name": "Orca",
-      "category": "ai",
+      "section": "software",
+      "subcategory": "AI 与 Agent",
       "description": "多 Agent 编排 / agent IDE：每个 bot 有独立角色、职责、记忆、技能与权限，可并发运行并支持手机端批复。",
-      "repo": "https://github.com/stablyai/orca",
-      "homepage": "https://orca.dev",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "homepage": "https://orca.dev",
+        "upstream": "https://github.com/stablyai/orca",
+        "releases": "https://github.com/stablyai/orca/releases"
+      },
+      "purpose": "多 Agent 编排 / agent IDE：每个 bot 有独立角色、职责、记忆、技能与权限，可并发运行并支持手机端批复。",
+      "how_to_use": "安装 Orca 后配置多个 bot、任务与权限，并发运行，在手机端或桌面端审批结果。",
+      "suitable_for": "多 Agent 协作、并行处理开发/运营任务、需要人工审批的流程。",
+      "not_suitable_for": "只需单次简单对话，或不想管理多 Agent 权限与任务状态。",
+      "collected_at": "2026-12-28",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "多 Agent",
@@ -349,10 +456,22 @@
     {
       "id": "freehand",
       "name": "FreeHand",
-      "category": "ai",
+      "section": "software",
+      "subcategory": "AI 与 Agent",
       "description": "微软极简 agent harness：约 200 词运行环境 + 1 个 bash 工具，支持长上下文自管理；Alpha 且无沙箱，谨慎授权。",
-      "repo": "https://github.com/microsoft/FreeHand",
-      "homepage": null,
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/microsoft/FreeHand",
+        "releases": "https://github.com/microsoft/FreeHand/releases"
+      },
+      "purpose": "微软极简 agent harness：约 200 词运行环境 + 1 个 bash 工具，支持长上下文自管理。",
+      "how_to_use": "按仓库说明配置模型与 bash 环境，用最小工具循环执行任务。",
+      "suitable_for": "实验或研究轻量 Agent 运行框架、学习 harness 设计。",
+      "not_suitable_for": "生产环境或无沙箱高权限使用（Alpha 且无沙箱，需谨慎授权）。",
+      "collected_at": "2026-12-28",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "Agent Harness",
@@ -384,10 +503,22 @@
     {
       "id": "hyperframes",
       "name": "Hyperframes",
-      "category": "media",
+      "section": "software",
+      "subcategory": "影音媒体",
       "description": "用 HTML/CSS/JS 确定性渲染 MP4，让 Agent 直接生成或修改视频画面。",
-      "repo": "https://github.com/heygen-com/hyperframes",
-      "homepage": null,
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/heygen-com/hyperframes",
+        "releases": "https://github.com/heygen-com/hyperframes/releases"
+      },
+      "purpose": "用 HTML/CSS/JS 确定性渲染 MP4，让 Agent 直接生成或修改视频画面。",
+      "how_to_use": "按项目文档编写 HTML/CSS/JS 动画，使用其命令行/渲染管线输出 MP4。",
+      "suitable_for": "程序化视频、数据可视化动画、Agent 生成视频片段。",
+      "not_suitable_for": "需要复杂剪辑交互或实拍素材处理的传统剪辑流程。",
+      "collected_at": "2026-12-27",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "Apache-2.0",
       "tags": [
         "视频生成",
@@ -419,10 +550,23 @@
     {
       "id": "autoclip",
       "name": "AutoClip",
-      "category": "media",
+      "section": "software",
+      "subcategory": "影音媒体",
       "description": "本地优先的长视频自动切片工具，输出竖屏重构、字幕、封面与剪映/PR/达芬奇等工程。",
-      "repo": "https://github.com/zhouxiaoka/autoclip",
-      "homepage": "https://autoclip.tv",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "homepage": "https://autoclip.tv",
+        "upstream": "https://github.com/zhouxiaoka/autoclip",
+        "releases": "https://github.com/zhouxiaoka/autoclip/releases"
+      },
+      "purpose": "本地优先的长视频自动切片工具，输出竖屏重构、字幕、封面与剪映/PR/达芬奇等工程。",
+      "how_to_use": "按项目文档在本地运行处理流程，导入长视频生成切片、字幕与剪辑工程文件。",
+      "suitable_for": "口播或长视频批量切片、短视频二次分发。",
+      "not_suitable_for": "不需要切片，或要求全云端批量处理的大规模商业流水线。",
+      "collected_at": "2026-12-28",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "视频切片",
@@ -454,10 +598,22 @@
     {
       "id": "holo-card-studio",
       "name": "holo-card-studio",
-      "category": "media",
+      "section": "design",
+      "subcategory": "3D 与素材",
       "description": "生成可交互的 Three.js 3D 全息收藏卡与 Blender 工程，支持镭射光栅与双形态翻卡。",
-      "repo": "https://github.com/EverettFish/holo-card-studio",
-      "homepage": null,
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/EverettFish/holo-card-studio",
+        "releases": "https://github.com/EverettFish/holo-card-studio/releases"
+      },
+      "purpose": "生成可交互的 Three.js 3D 全息收藏卡与 Blender 工程，支持镭射光栅与双形态翻卡。",
+      "how_to_use": "按项目说明准备素材并运行生成流程，得到 Three.js 页面与 Blender 工程，在浏览器查看交互效果。",
+      "suitable_for": "数字收藏卡、活动卡片、3D 展示页原型。",
+      "not_suitable_for": "需要复杂后端交易系统，或纯平面设计交付。",
+      "collected_at": "2026-12-28",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "Three.js",
@@ -490,10 +646,22 @@
     {
       "id": "3d-model-anything",
       "name": "3D Model Anything",
-      "category": "media",
+      "section": "design",
+      "subcategory": "3D 与素材",
       "description": "用带 LiDAR 的 iPhone/iPad 扫描房间与补拍照片，重建可编辑的 Three.js 3D 场景；需要 LiDAR 设备。",
-      "repo": "https://github.com/wesbos/3d-model-anything",
-      "homepage": null,
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/wesbos/3d-model-anything",
+        "releases": "https://github.com/wesbos/3d-model-anything/releases"
+      },
+      "purpose": "用带 LiDAR 的 iPhone/iPad 扫描房间并补拍照片，重建可编辑的 Three.js 3D 场景。",
+      "how_to_use": "使用 LiDAR 设备采集房间与补拍照片，按项目流程生成并编辑 Three.js 场景。",
+      "suitable_for": "室内空间扫描、户型或房间的 3D 展示原型。",
+      "not_suitable_for": "没有 LiDAR 设备，或需要高精度工业建模的场景。",
+      "collected_at": "2026-12-28",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "MIT",
       "tags": [
         "LiDAR",
@@ -525,10 +693,22 @@
     {
       "id": "loong-model",
       "name": "loong-model",
-      "category": "media",
+      "section": "design",
+      "subcategory": "3D 与素材",
       "description": "438 个住宅 GLB 白模（249 个带可动部件，1,084 项开合操作）、离线看板、Three.js 与 Agent Skill。",
-      "repo": "https://github.com/Wangtielong/loong-model",
-      "homepage": null,
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/Wangtielong/loong-model",
+        "releases": "https://github.com/Wangtielong/loong-model/releases"
+      },
+      "purpose": "438 个住宅 GLB 白模（249 个带可动部件，1,084 项开合操作）、离线看板、Three.js 与 Agent Skill。",
+      "how_to_use": "下载 GLB 或离线看板，用 Three.js/Blender 打开；也可按项目说明配合 Agent Skill 查询和拼装户型。",
+      "suitable_for": "户型展示、住宅空间白模、3D 看房或家装原型。",
+      "not_suitable_for": "商业及任何 SaaS / 托管 / API 集成（需作者书面授权）。",
+      "collected_at": "2026-12-30",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "非商用（个人本地免费）",
       "license_note": "商用及任何 SaaS / 托管 / API 集成需作者书面授权。",
       "tags": [
@@ -562,10 +742,22 @@
     {
       "id": "cad-to-3d",
       "name": "cad-to-3d",
-      "category": "media",
+      "section": "design",
+      "subcategory": "3D 与素材",
       "description": "把 PDF/DXF/DWG 建筑平面图转成可交互 Three.js 3D 白模的 AI Agent Skill，带 CAD 叠图与自动校验。",
-      "repo": "https://github.com/Wangtielong/cad-to-3d",
-      "homepage": null,
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/Wangtielong/cad-to-3d",
+        "releases": "https://github.com/Wangtielong/cad-to-3d/releases"
+      },
+      "purpose": "把 PDF/DXF/DWG 建筑平面图转成可交互 Three.js 3D 白模的 AI Agent Skill，带 CAD 叠图与自动校验。",
+      "how_to_use": "准备 CAD 或平面图 PDF，按项目说明调用 Skill 生成 3D 白模，并用浏览器检查叠图与校验结果。",
+      "suitable_for": "已有 CAD 户型图，想快速转 3D 展示或做空间验证。",
+      "not_suitable_for": "没有图纸素材，或需要商业使用/企业内部集成（许可禁止）。",
+      "collected_at": "2026-12-30",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "PolyForm Noncommercial 1.0.0",
       "license_note": "禁止商业使用及企业内部集成，商用需联系作者授权。",
       "tags": [
@@ -599,10 +791,23 @@
     {
       "id": "crossdesk",
       "name": "CrossDesk",
-      "category": "remote",
+      "section": "software",
+      "subcategory": "远程工具",
       "description": "轻量跨平台远程桌面，支持 Windows/macOS/Linux/iOS/Android 与 Web/CLI，带 MCP 可让 AI 操作远程设备。",
-      "repo": "https://github.com/kunkundi/crossdesk",
-      "homepage": "https://crossdesk.cn",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "homepage": "https://crossdesk.cn",
+        "upstream": "https://github.com/kunkundi/crossdesk",
+        "releases": "https://github.com/kunkundi/crossdesk/releases"
+      },
+      "purpose": "轻量跨平台远程桌面，支持 Windows/macOS/Linux/iOS/Android 与 Web/CLI，带 MCP 可让 AI 操作远程设备。",
+      "how_to_use": "在控制端与被控端安装对应客户端并建立连接；需要 AI 操作时通过 MCP 接入。",
+      "suitable_for": "跨平台远程协助、远程办公、让 AI 操作远程设备。",
+      "not_suitable_for": "对安全合规要求极高、不能开放远程连接端口的场景（需自行评估）。",
+      "collected_at": "2026-12-28",
+      "updated_at": "2027-01-01",
+      "last_checked": null,
       "license": "GPL-3.0",
       "tags": [
         "远程桌面",

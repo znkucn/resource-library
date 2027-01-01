@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/znkucn/resource-library/main/data/schema.json",
+  "title": "公开资源收藏目录（resources.json）",
+  "description": "面向人和机器的公开资源目录。机器可读取 links.homepage / links.upstream / links.releases / github.latest_release.assets 等字段，找到官方入口、原始来源与下载地址。",
+  "type": "object",
+  "required": ["schema", "name", "sections", "resources"],
+  "properties": {
+    "schema": {
+      "const": 2,
+      "description": "数据结构版本；字段发生不兼容变化时递增。"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": ["string", "null"],
+      "description": "本索引文件最后一次自动刷新时间（ISO 8601，含时区）。"
+    },
+    "sections": {
+      "type": "array",
+      "description": "一级栏目；目前固定为软件工具、设计资源、教程笔记、公共知识四类。子分类随收录内容增加。",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description"],
+        "properties": {
+          "id": {
+            "enum": ["software", "design", "tutorials", "knowledge"]
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    }
+  },
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "required": ["id", "name", "section", "description", "source_type", "sync", "links", "collected_at"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "稳定的唯一标识，建议用仓库名或短横线小写 ID。"
+        },
+        "name": {
+          "type": "string"
+        },
+        "section": {
+          "enum": ["software", "design", "tutorials", "knowledge"],
+          "description": "所属一级栏目：software=软件工具，design=设计资源，tutorials=教程笔记，knowledge=公共知识。"
+        },
+        "subcategory": {
+          "type": "string",
+          "description": "二级分类，如「系统优化」「AI 与 Agent」「动效资源」「配色方案」「抖音视频总结笔记」。"
+        },
+        "description": {
+          "type": "string",
+          "description": "一句话说明这是什么。"
+        },
+        "purpose": {
+          "type": "string",
+          "description": "干什么用 / 能做什么。"
+        },
+        "how_to_use": {
+          "type": "string",
+          "description": "怎么用：入门路径或使用步骤。"
+        },
+        "suitable_for": {
+          "type": "string",
+          "description": "适合什么场景使用。"
+        },
+        "not_suitable_for": {
+          "type": "string",
+          "description": "不适合什么场景 / 使用边界。"
+        },
+        "source_type": {
+          "enum": ["github", "douyin_note", "official_site", "article", "other"],
+          "description": "来源类型：github=GitHub 项目，douyin_note=抖音视频总结笔记，official_site=官方网站，article=文章/网页。"
+        },
+        "sync": {
+          "enum": ["mirror", "tracked", "none"],
+          "description": "同步级别：mirror=有源码镜像并自动同步；tracked=自动跟踪元数据/版本；none=静态收藏（如抖音笔记/知识类），不自动同步。"
+        },
+        "links": {
+          "type": "object",
+          "description": "来源与入口地址。机器可优先读这里。",
+          "properties": {
+            "homepage": {
+              "type": ["string", "null"],
+              "description": "项目官网 / 首页 / 在线演示地址。"
+            },
+            "upstream": {
+              "type": ["string", "null"],
+              "description": "原始来源或更新源（如 GitHub 仓库）。"
+            },
+            "releases": {
+              "type": ["string", "null"],
+              "description": "版本发布 / 下载页（如 GitHub Releases 页面）。"
+            },
+            "download": {
+              "type": ["string", "null"],
+              "description": "直接下载入口（软件类可用）。"
+            },
+            "original": {
+              "type": ["string", "null"],
+              "description": "原始来源地址（抖音视频、文章等）。"
+            },
+            "note": {
+              "type": ["string", "null"],
+              "description": "本站笔记文件路径（如 notes/douyin/xxx.md）。"
+            },
+            "mirrors": {
+              "type": "array",
+              "description": "备用 / 镜像源；没有核实过的镜像不要写。",
+              "items": {
+                "type": "object",
+                "required": ["url"],
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "git-fork / git-mirror / package-mirror / archive / docker-mirror 等。"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "collected_at": {
+          "type": "string",
+          "description": "首次收录日期（YYYY-MM-DD）。"
+        },
+        "updated_at": {
+          "type": "string",
+          "description": "条目说明或笔记最后修改日期（YYYY-MM-DD）；自动抓取元数据不会改这个字段，它记录内容本身。"
+        },
+        "last_checked": {
+          "type": ["string", "null"],
+          "description": "自动检查上游的最后时间（ISO 8601，含时区）。"
+        },
+        "verified_at": {
+          "type": ["string", "null"],
+          "description": "上次人工核验日期。"
+        },
+        "license": {
+          "type": ["string", "null"]
+        },
+        "license_note": {
+          "type": ["string", "null"],
+          "description": "许可限制说明，例如非商用、需授权等。"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "description": "active / archived / unknown。"
+        },
+        "github": {
+          "type": "object",
+          "description": "自动抓取的 GitHub 元数据：stars、pushed_at、latest_commit、latest_release（含 assets 下载地址）等。",
+          "additionalProperties": true
+        },
+        "mirror_github": {
+          "type": "object",
+          "description": "备用 GitHub 仓库的自动元数据。",
+          "additionalProperties": true
+        },
+        "registry_url": {
+          "type": "string",
+          "description": "DawnUI 专用：组件 registry 的优先同步地址。"
+        },
+        "fallback_registry_url": {
+          "type": "string",
+          "description": "DawnUI 专用：备用 registry 地址。"
+        },
+        "preview_base": {
+          "type": "string",
+          "description": "DawnUI 专用：在线预览域名。"
+        },
+        "source_base_mirror": {
+          "type": "string",
+          "description": "DawnUI 专用：源码文件链接前缀。"
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

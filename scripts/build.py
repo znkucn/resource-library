@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build README and DawnUI index pages from resources.json and data/dawnui.json."""
+"""Build the public collection catalog pages and DawnUI index pages."""
 from __future__ import annotations
 
 import json
@@ -7,6 +7,20 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+SOURCE_LABELS = {
+    "github": "GitHub 项目",
+    "douyin_note": "抖音视频总结笔记",
+    "official_site": "官方网站",
+    "article": "文章 / 网页",
+    "other": "其他来源",
+}
+
+SYNC_LABELS = {
+    "mirror": "镜像同步",
+    "tracked": "跟踪更新",
+    "none": "静态收藏",
+}
 
 
 def load_json(path: Path):
@@ -41,15 +55,53 @@ def link(label: str, url: str | None) -> str:
     return f"[{label}]({url})"
 
 
-def resource_links(res: dict) -> str:
-    parts = []
-    if res.get("repo"):
-        parts.append(link("上游", res["repo"]))
-    if res.get("mirror"):
-        parts.append(link("镜像", res["mirror"]))
+def get_links(res: dict) -> dict:
+    links = res.get("links")
+    if isinstance(links, dict):
+        return links
+    # Backward compatibility for older resources.json data.
+    old = {}
     if res.get("homepage"):
-        parts.append(link("在线", res["homepage"]))
-    return " · ".join(parts) or "—"
+        old["homepage"] = res["homepage"]
+    if res.get("repo"):
+        old["upstream"] = res["repo"]
+    if res.get("mirror"):
+        old["mirrors"] = [{"url": res["mirror"], "type": "git-fork"}]
+    return old
+
+
+def mirrors_text(res: dict) -> str:
+    links = get_links(res)
+    parts = []
+    for item in links.get("mirrors") or []:
+        if isinstance(item, str):
+            parts.append(link("备用", item))
+        elif isinstance(item, dict) and item.get("url"):
+            note = item.get("note")
+            label = "镜像" + (f"（{note}）" if note else "")
+            parts.append(link(label, item["url"]))
+    return " · ".join(p for p in parts if p)
+
+
+def resource_links(res: dict) -> str:
+    links = get_links(res)
+    parts = []
+    if links.get("homepage"):
+        parts.append(link("官网", links["homepage"]))
+    if links.get("upstream"):
+        parts.append(link("来源/更新源", links["upstream"]))
+    if links.get("releases"):
+        parts.append(link("版本/下载", links["releases"]))
+    if links.get("download"):
+        parts.append(link("下载", links["download"]))
+    if links.get("original"):
+        parts.append(link("原始来源", links["original"]))
+    if links.get("note"):
+        parts.append(link("笔记", links["note"]))
+    mirrors = mirrors_text(res)
+    if mirrors:
+        parts.append(mirrors)
+    return " · ".join(p for p in parts if p) or "—"
 
 
 def license_text(res: dict) -> str:
@@ -58,51 +110,113 @@ def license_text(res: dict) -> str:
     return f"{lic}<br><small>{note}</small>" if note else lic
 
 
-def build_readme(data: dict, dawnui: dict | None) -> str:
+def upstream_update(res: dict) -> str:
+    gh = res.get("github") or {}
+    release = gh.get("latest_release") or {}
+    dates = []
+    if gh.get("pushed_at"):
+        dates.append(date_part(gh["pushed_at"]))
+    if release.get("published_at"):
+        dates.append(date_part(release["published_at"]))
+    return max(dates) if dates else "—"
+
+
+def anchor(text: str | None) -> str:
+    raw = (text or "").strip().lower()
+    raw = re.sub(r"[^\w\u4e00-\u9fff\- ]+", "", raw)
+    return re.sub(r"\s+", "-", raw).strip("-") or "item"
+
+
+def subcategories(items: list[dict]):
+    groups = {}
+    for res in items:
+        key = res.get("subcategory") or "未分类"
+        groups.setdefault(key, []).append(res)
+    return groups.items()
+
+
+def resource_table(items: list[dict]) -> list[str]:
     lines = [
-        "# 公开资源索引",
+        "| 资源 | 干什么用 | 链接 | 许可 | 同步 | 收录 | 更新 |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for res in items:
+        gh = res.get("github") or {}
+        stars = fmt_num(gh.get("stars")) if gh.get("stars") is not None else "—"
+        pushed = date_part(gh.get("pushed_at")) if gh.get("pushed_at") else None
+        update = date_part(res.get("updated_at"))
+        if pushed and pushed != update:
+            update = f"{update}<br><small>上游 {pushed}</small>"
+        purpose = res.get("purpose") or res.get("description") or "—"
+        lines.append(
+            "| **{name}** | {purpose} | {links} | {lic} | {sync} | {collected} | {updated} |".format(
+                name=cell(res.get("name")),
+                purpose=cell(purpose),
+                links=resource_links(res),
+                lic=license_text(res),
+                sync=SYNC_LABELS.get(res.get("sync"), res.get("sync") or "—"),
+                collected=date_part(res.get("collected_at")),
+                updated=update,
+            )
+        )
+    return lines
+
+
+def section_summary(data: dict) -> list[str]:
+    resources = data.get("resources", [])
+    lines = [
+        "## 栏目总览",
+        "",
+        "| 栏目 | 内容 | 条目数 | 详细页 |",
+        "|---|---|---:|---|",
+    ]
+    for section in data.get("sections", []):
+        items = [r for r in resources if r.get("section") == section["id"]]
+        lines.append(
+            f"| **{cell(section['name'])}** | {cell(section.get('description'))} | {len(items)} | "
+            f"[{section['id']}.md](catalog/{section['id']}.md) |"
+        )
+    return lines
+
+
+def build_readme(data: dict, dawnui: dict | None) -> str:
+    resources = data.get("resources", [])
+    lines = [
+        "# 公开资源收藏目录",
         "",
         f"> {data.get('description', '')}",
         "",
         f"- 最后刷新：**{data.get('updated_at') or '尚未刷新'}**",
-        f"- 资源数：**{len(data.get('resources', []))}** · 分类数：**{len(data.get('categories', []))}**",
-        "- 机器可读索引：[resources.json](resources.json)",
+        f"- 资源数：**{len(resources)}** · 一级栏目：**{len(data.get('sections', []))}**",
+        "- 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)",
+        "- 抖音视频总结笔记 / 个人收录笔记：[notes/douyin/README.md](notes/douyin/README.md)",
     ]
     if dawnui:
         reg = dawnui["registry"]
         lines.append(
             f"- DawnUI 专题：[详细索引](dawnui/README.md) · [全部 {len(reg.get('components', []))} 个组件](dawnui/components.md)"
         )
-    lines.extend(["", "## 分类索引", ""])
+    lines.extend([""] + section_summary(data) + [""])
 
-    resources = data.get("resources", [])
-    for cat in data.get("categories", []):
-        items = [r for r in resources if r.get("category") == cat["id"]]
+    for section in data.get("sections", []):
+        items = [r for r in resources if r.get("section") == section["id"]]
         lines.extend(
             [
-                f"### {cat['name']}（{len(items)}）",
+                f"## {section['name']}（{len(items)}）",
                 "",
-                cat.get("description", ""),
+                section.get("description", ""),
                 "",
-                "| 资源 | 说明 | 链接 | 许可 | ★ | 最近更新 |",
-                "|---|---|---|---|---:|---|",
+                f"详细页：[catalog/{section['id']}.md](catalog/{section['id']}.md)",
+                "",
             ]
         )
-        for res in items:
-            gh = res.get("github") or {}
-            stars = fmt_num(gh.get("stars")) if gh.get("stars") is not None else "—"
-            pushed = date_part(gh.get("pushed_at")) if gh.get("pushed_at") else (res.get("verified_at") or "—")
-            lines.append(
-                "| **{name}** | {desc} | {links} | {lic} | {stars} | {pushed} |".format(
-                    name=cell(res.get("name")),
-                    desc=cell(res.get("description")),
-                    links=resource_links(res),
-                    lic=license_text(res),
-                    stars=stars,
-                    pushed=pushed,
-                )
-            )
-        lines.append("")
+        if not items:
+            lines.extend(["暂无收录；后续按收藏内容补充子分类与条目。", ""])
+            continue
+        for sub, group in subcategories(items):
+            lines.extend([f"### {sub}（{len(group)}）", ""])
+            lines.extend(resource_table(group))
+            lines.append("")
 
     if dawnui:
         reg = dawnui["registry"]
@@ -133,14 +247,93 @@ def build_readme(data: dict, dawnui: dict | None) -> str:
         [
             "## 维护方式",
             "",
-            "- 索引源数据：`resources.json`；DawnUI 的组件索引由 `scripts/update.py` 从上游/镜像的 `registry/index.json` 自动生成。",
-            "- 自动更新：GitHub Actions 每天 UTC 20:30（北京时间 04:30）运行 `scripts/update.py`，刷新 GitHub 元数据与 DawnUI 组件索引；也支持在 Actions 页手动触发。",
+            "- 目录源数据：`resources.json`；字段说明见 `data/schema.json`。每条资源记录用途、怎么用、适合/不适合场景、来源、官网、更新源、版本/下载入口、备用源、许可、收录与更新时间。",
+            "- 自动更新：GitHub Actions 每天 UTC 20:30（北京时间 04:30）运行 `scripts/update.py`，刷新 GitHub 元数据、最新 Release 与 DawnUI 组件索引；也支持在 Actions 页手动触发。",
             "- DawnUI 源码同步：`znkucn/dawnui` 的 `Sync upstream` 工作流每天 UTC 19:30（北京时间 03:30）调用 `merge-upstream`，把上游更新合并进 fork；随后 04:30 的索引任务刷新组件清单。",
-            "- 新增资源：在 `resources.json` 的 `resources` 数组加入条目并推送；下一次运行会自动补齐仓库星标、最近提交与许可信息。",
-            "- 许可提醒：本仓库只做索引，不复制第三方源码；各资源适用各自许可（尤其 `loong-model`、`cad-to-3d` 有非商用限制，`CrossDesk` 为 GPL-3.0）。",
+            "- 新增资源：在 `resources.json` 的 `resources` 数组加入条目并推送；下一次运行会自动补齐仓库星标、最近提交、最新 Release 与许可信息。",
+            "- 收录日期：`collected_at` 首次收录时间；`updated_at` 条目说明/笔记最后修改时间；GitHub 条目另显示上游最近推送日期，便于判断资源是否还活跃。",
+            "- 许可提醒：本仓库以目录和元数据为主，不复制第三方源码到本仓库；各资源适用各自许可（尤其 `loong-model`、`cad-to-3d` 有非商用限制，`CrossDesk` 为 GPL-3.0）。",
             "",
         ]
     )
+    return "\n".join(lines)
+
+
+def build_section_page(section: dict, items: list[dict]) -> str:
+    lines = [
+        f"# {section['name']}",
+        "",
+        f"> {section.get('description', '')}",
+        "",
+        "[← 返回总目录](../README.md)",
+        "",
+        f"共 **{len(items)}** 个资源。",
+        "",
+    ]
+    if not items:
+        lines.extend(["暂无收录；后续按收藏内容补充子分类与条目。", ""])
+        return "\n".join(lines)
+
+    for sub, group in subcategories(items):
+        lines.extend([f"## {sub}（{len(group)}）", ""])
+        for res in group:
+            gh = res.get("github") or {}
+            links = get_links(res)
+            source_type = SOURCE_LABELS.get(res.get("source_type"), res.get("source_type") or "—")
+            lines.extend(
+                [
+                    f"### {res.get('name')}",
+                    "",
+                    f"- **一句话**：{res.get('description') or '—'}",
+                    f"- **能做什么 / 干什么用**：{res.get('purpose') or '—'}",
+                    f"- **怎么用**：{res.get('how_to_use') or '—'}",
+                    f"- **适合场景**：{res.get('suitable_for') or '—'}",
+                    f"- **不适合场景**：{res.get('not_suitable_for') or '—'}",
+                    f"- **来源类型**：{source_type}",
+                ]
+            )
+            if links.get("homepage"):
+                lines.append(f"- **官网 / 首页**：{links['homepage']}")
+            if links.get("upstream"):
+                lines.append(f"- **来源 / 更新源**：{links['upstream']}")
+            if links.get("releases"):
+                lines.append(f"- **版本 / 下载入口**：{links['releases']}")
+            if links.get("download"):
+                lines.append(f"- **下载地址**：{links['download']}")
+            if links.get("original"):
+                lines.append(f"- **原始来源地址**：{links['original']}")
+            if links.get("note"):
+                lines.append(f"- **笔记文件**：[{links['note']}](../{links['note']})")
+            mirrors = mirrors_text(res)
+            if mirrors:
+                lines.append(f"- **备用 / 镜像源**：{mirrors}")
+            release = gh.get("latest_release") or {}
+            if release.get("tag_name"):
+                pub = date_part(release.get("published_at"))
+                assets = release.get("assets") or []
+                asset_names = "、".join(a.get("name", "") for a in assets[:6])
+                if len(assets) > 6:
+                    asset_names += f" 等 {len(assets)} 个文件"
+                lines.append(
+                    f"- **最新 Release**：`{release.get('tag_name')}`（{pub}）"
+                    + (f"，资产：{asset_names}" if asset_names else "")
+                )
+            lines.append(f"- **许可**：{res.get('license') or '未标注'}")
+            if res.get("license_note"):
+                lines.append(f"- **许可说明**：{res['license_note']}")
+            lines.append(
+                "- **时间**：收录 {collected} · 条目更新 {updated} · 上游更新 {upstream} · 最后检查 {checked}".format(
+                    collected=date_part(res.get("collected_at")),
+                    updated=date_part(res.get("updated_at")),
+                    upstream=upstream_update(res),
+                    checked=date_part(res.get("last_checked")),
+                )
+            )
+            if res.get("tags"):
+                lines.append(f"- **标签**：{'、'.join(res['tags'])}")
+            if res.get("id") == "dawnui":
+                lines.append("- **专题索引**：[DawnUI 组件与应用索引](../dawnui/README.md)")
+            lines.append("")
     return "\n".join(lines)
 
 
@@ -162,8 +355,9 @@ def build_dawnui_readme(dawnui: dict, res: dict) -> str:
         "",
         "> 本页由 `scripts/update.py` 自动生成；源码镜像保存在 [znkucn/dawnui](https://github.com/znkucn/dawnui)，每天北京时间 03:30 自动合并上游更新，不占用本地空间。",
         "",
+        "- 返回 [总目录](../README.md) · [设计资源](../catalog/design.md)",
         f"- 索引刷新：{dawnui.get('fetched_at') or '—'}",
-        f"- 上游仓库：[csuyincs-creator/dawnui](https://github.com/csuyincs-creator/dawnui)",
+        "- 上游仓库：[csuyincs-creator/dawnui](https://github.com/csuyincs-creator/dawnui)",
         "- 在线站点：[dawnui.csuyincs.dpdns.org](https://dawnui.csuyincs.dpdns.org/)",
         "- 全部组件：[components.md](components.md)",
         "- 原始数据：[../data/dawnui.json](../data/dawnui.json)",
@@ -212,12 +406,6 @@ def build_dawnui_readme(dawnui: dict, res: dict) -> str:
         ]
     )
     return "\n".join(lines)
-
-
-def anchor_for_collection(col: dict) -> str:
-    raw = f"{col.get('number', '')} {col.get('zh', '')} {col.get('en', '')}".strip().lower()
-    raw = re.sub(r"[^\w\u4e00-\u9fff\- ]+", "", raw)
-    return re.sub(r"\s+", "-", raw).strip("-") or "section"
 
 
 def build_components(dawnui: dict, res: dict) -> str:
@@ -279,14 +467,22 @@ def build_all():
     data = load_json(ROOT / "resources.json")
     dawnui_path = ROOT / "data" / "dawnui.json"
     dawnui = load_json(dawnui_path) if dawnui_path.exists() else None
+    resources = data.get("resources", [])
     (ROOT / "README.md").write_text(build_readme(data, dawnui), encoding="utf-8")
+
+    catalog = ROOT / "catalog"
+    catalog.mkdir(exist_ok=True)
+    for section in data.get("sections", []):
+        items = [r for r in resources if r.get("section") == section["id"]]
+        (catalog / f"{section['id']}.md").write_text(build_section_page(section, items), encoding="utf-8")
+
     dawnui_dir = ROOT / "dawnui"
     dawnui_dir.mkdir(exist_ok=True)
     if dawnui:
-        dawn_res = next((r for r in data.get("resources", []) if r.get("id") == "dawnui"), {})
+        dawn_res = next((r for r in resources if r.get("id") == "dawnui"), {})
         (dawnui_dir / "README.md").write_text(build_dawnui_readme(dawnui, dawn_res), encoding="utf-8")
         (dawnui_dir / "components.md").write_text(build_components(dawnui, dawn_res), encoding="utf-8")
-    print("built README.md" + (" + dawnui pages" if dawnui else ""))
+    print("built README.md + catalog pages" + (" + dawnui pages" if dawnui else ""))
 
 
 if __name__ == "__main__":

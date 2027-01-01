@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh GitHub metadata and the DawnUI component registry, then rebuild pages."""
+"""Refresh GitHub metadata, release info, and the DawnUI registry, then rebuild pages."""
 from __future__ import annotations
 
 import base64
@@ -26,7 +26,7 @@ def write_json(path: Path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def fetch_json(url: str, token: str | None = None, timeout: int = 30, accept: str | None = None):
+def fetch_json(url: str, token: str | None = None, timeout: int = 30, accept: str | None = None, quiet: bool = False):
     headers = {"User-Agent": "znku-resource-library/1.0", "Accept": accept or "application/vnd.github+json"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -35,7 +35,8 @@ def fetch_json(url: str, token: str | None = None, timeout: int = 30, accept: st
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError) as exc:
-        print(f"[warn] fetch failed: {url} ({exc})", file=sys.stderr)
+        if not quiet:
+            print(f"[warn] fetch failed: {url} ({exc})", file=sys.stderr)
         return None
 
 
@@ -89,8 +90,61 @@ def latest_commit(owner: str, repo: str, token: str | None):
     return None
 
 
+def latest_release(owner: str, repo: str, token: str | None):
+    data = fetch_json(
+        f"https://api.github.com/repos/{owner}/{repo}/releases/latest", token, quiet=True
+    )
+    if not isinstance(data, dict) or not data.get("tag_name"):
+        return None
+    assets = []
+    for asset in data.get("assets") or []:
+        assets.append(
+            {
+                "name": asset.get("name"),
+                "size": asset.get("size"),
+                "content_type": asset.get("content_type"),
+                "download_count": asset.get("download_count"),
+                "browser_download_url": asset.get("browser_download_url"),
+            }
+        )
+    return {
+        "tag_name": data.get("tag_name"),
+        "name": data.get("name"),
+        "published_at": data.get("published_at"),
+        "html_url": data.get("html_url"),
+        "assets": assets,
+    }
+
+
+def get_links(res: dict) -> dict:
+    links = res.get("links")
+    if isinstance(links, dict):
+        return links
+    old = {}
+    if res.get("homepage"):
+        old["homepage"] = res["homepage"]
+    if res.get("repo"):
+        old["upstream"] = res["repo"]
+    if res.get("mirror"):
+        old["mirrors"] = [{"url": res["mirror"], "type": "git-fork"}]
+    return old
+
+
+def mirror_urls(links: dict) -> list[str]:
+    urls = []
+    for item in links.get("mirrors") or []:
+        if isinstance(item, str):
+            urls.append(item)
+        elif isinstance(item, dict) and item.get("url"):
+            urls.append(item["url"])
+    return urls
+
+
 def refresh_resource(res: dict, token: str | None):
-    owner_repo = repo_parts(res.get("repo"))
+    links = get_links(res)
+    upstream_url = links.get("upstream") or res.get("repo")
+    owner_repo = repo_parts(upstream_url)
+    res["last_checked"] = datetime.now(CST).isoformat(timespec="seconds")
     if not owner_repo:
         return
     owner, repo = owner_repo
@@ -116,29 +170,34 @@ def refresh_resource(res: dict, token: str | None):
     commit = latest_commit(owner, repo, token)
     if commit:
         gh["latest_commit"] = commit
+    release = latest_release(owner, repo, token)
+    if release:
+        gh["latest_release"] = release
     if gh:
         res["github"] = gh
 
-    mirror_repo = repo_parts(res.get("mirror"))
-    if mirror_repo:
-        m_owner, m_repo = mirror_repo
-        m_meta = fetch_json(f"https://api.github.com/repos/{m_owner}/{m_repo}", token)
-        m_gh = dict(res.get("mirror_github") or {})
-        if isinstance(m_meta, dict) and "stargazers_count" in m_meta:
-            m_gh.update(
-                {
-                    "full_name": m_meta.get("full_name"),
-                    "html_url": m_meta.get("html_url"),
-                    "fork": m_meta.get("fork"),
-                    "default_branch": m_meta.get("default_branch"),
-                    "pushed_at": m_meta.get("pushed_at"),
-                }
-            )
-        m_commit = latest_commit(m_owner, m_repo, token)
-        if m_commit:
-            m_gh["latest_commit"] = m_commit
-        if m_gh:
-            res["mirror_github"] = m_gh
+    mirror_list = mirror_urls(links)
+    if mirror_list:
+        mirror_repo = repo_parts(mirror_list[0])
+        if mirror_repo:
+            m_owner, m_repo = mirror_repo
+            m_meta = fetch_json(f"https://api.github.com/repos/{m_owner}/{m_repo}", token)
+            m_gh = dict(res.get("mirror_github") or {})
+            if isinstance(m_meta, dict) and "stargazers_count" in m_meta:
+                m_gh.update(
+                    {
+                        "full_name": m_meta.get("full_name"),
+                        "html_url": m_meta.get("html_url"),
+                        "fork": m_meta.get("fork"),
+                        "default_branch": m_meta.get("default_branch"),
+                        "pushed_at": m_meta.get("pushed_at"),
+                    }
+                )
+            m_commit = latest_commit(m_owner, m_repo, token)
+            if m_commit:
+                m_gh["latest_commit"] = m_commit
+            if m_gh:
+                res["mirror_github"] = m_gh
 
 
 def main() -> int:
