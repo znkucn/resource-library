@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "公开资源索引",
   "description": "ZNKU 的公开资源库：按分类收录值得收藏的开源组件、设计/前端 Skill、AI 工具、视频与 3D 工具，并定时刷新索引。",
-  "updated_at": "2027-01-01T13:49:18+08:00",
+  "updated_at": "2027-01-01T13:51:13+08:00",
   "categories": [
     {
       "id": "ui",
@@ -190,11 +190,11 @@
         "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
         "html_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
         "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
-        "stars": 177472,
+        "stars": 177474,
         "forks": 18319,
         "open_issues": 308,
         "pushed_at": "2026-12-29T04:06:52Z",
-        "updated_at": "2027-01-01T05:47:35Z",
+        "updated_at": "2027-01-01T05:49:37Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
@@ -298,16 +298,16 @@
         "stars": 397222,
         "forks": 83350,
         "open_issues": 10181,
-        "pushed_at": "2027-01-01T05:48:40Z",
+        "pushed_at": "2027-01-01T05:51:05Z",
         "updated_at": "2027-01-01T05:47:43Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
         "latest_commit": {
-          "sha": "c27ce5ab2eb63cf5dc4fd8c8086fc2076f6fdda0",
-          "date": "2027-01-01T05:44:54Z",
-          "message": "fix: build OpenClaw first when a test request also needs it (#238246)"
+          "sha": "9174043ba06d1f8bba22e59a43855aca34b1e333",
+          "date": "2027-01-01T05:49:46Z",
+          "message": "fix(sessions): start project chats on a device or cloud profile on the first try (#238205)"
         }
       }
     },
@@ -330,19 +330,19 @@
         "full_name": "stablyai/orca",
         "html_url": "https://github.com/stablyai/orca",
         "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
-        "stars": 228612,
-        "forks": 14963,
-        "open_issues": 15209,
-        "pushed_at": "2027-01-01T05:49:37Z",
-        "updated_at": "2027-01-01T05:49:40Z",
+        "stars": 228613,
+        "forks": 14964,
+        "open_issues": 15203,
+        "pushed_at": "2027-01-01T05:51:07Z",
+        "updated_at": "2027-01-01T05:50:03Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
         "latest_commit": {
-          "sha": "c53e8b27080ac5fbd5ab39653381ee740da75160",
-          "date": "2027-01-01T05:49:26Z",
-          "message": "feat(bots): what has to happen before a bot in Teams takes files is said in one sentence (#100666)"
+          "sha": "af5b9a1d235cff7adad8f4e66d95cdc774b42300",
+          "date": "2027-01-01T05:51:06Z",
+          "message": "fix(threads): follow Hide bot workspaces like the project list does (#100187)"
         }
       }
     },
@@ -400,11 +400,11 @@
         "full_name": "heygen-com/hyperframes",
         "html_url": "https://github.com/heygen-com/hyperframes",
         "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
-        "stars": 117719,
+        "stars": 117720,
         "forks": 11530,
         "open_issues": 262,
         "pushed_at": "2027-01-01T05:14:46Z",
-        "updated_at": "2027-01-01T05:49:41Z",
+        "updated_at": "2027-01-01T05:50:43Z",
         "archived": false,
         "default_branch": "main",
         "license": "Apache-2.0",
