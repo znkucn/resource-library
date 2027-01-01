@@ -73,5 +73,6 @@ DawnUI 当前快照包含 **495 个组件**、**14 个合集**、**9 个应用�
 
 - 索引源数据：`resources.json`；DawnUI 的组件索引由 `scripts/update.py` 从上游/镜像的 `registry/index.json` 自动生成。
 - 自动更新：GitHub Actions 每天 UTC 04:23（北京时间 12:23）运行 `scripts/update.py`，刷新 GitHub 元数据与 DawnUI 组件索引；也支持在 Actions 页手动触发。
+- DawnUI 源码同步：`znkucn/dawnui` 的 `Sync upstream` 工作流每天 UTC 04:05（北京时间 12:05）调用 `merge-upstream`，把上游更新合并进 fork；随后 12:23 的索引任务刷新组件清单。
 - 新增资源：在 `resources.json` 的 `resources` 数组加入条目并推送；下一次运行会自动补齐仓库星标、最近提交与许可信息。
 - 许可提醒：本仓库只做索引，不复制第三方源码；各资源适用各自许可（尤其 `loong-model`、`cad-to-3d` 有非商用限制，`CrossDesk` 为 GPL-3.0）。

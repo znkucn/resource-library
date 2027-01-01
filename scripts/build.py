@@ -135,6 +135,7 @@ def build_readme(data: dict, dawnui: dict | None) -> str:
             "",
             "- 索引源数据：`resources.json`；DawnUI 的组件索引由 `scripts/update.py` 从上游/镜像的 `registry/index.json` 自动生成。",
             "- 自动更新：GitHub Actions 每天 UTC 04:23（北京时间 12:23）运行 `scripts/update.py`，刷新 GitHub 元数据与 DawnUI 组件索引；也支持在 Actions 页手动触发。",
+            "- DawnUI 源码同步：`znkucn/dawnui` 的 `Sync upstream` 工作流每天 UTC 04:05（北京时间 12:05）调用 `merge-upstream`，把上游更新合并进 fork；随后 12:23 的索引任务刷新组件清单。",
             "- 新增资源：在 `resources.json` 的 `resources` 数组加入条目并推送；下一次运行会自动补齐仓库星标、最近提交与许可信息。",
             "- 许可提醒：本仓库只做索引，不复制第三方源码；各资源适用各自许可（尤其 `loong-model`、`cad-to-3d` 有非商用限制，`CrossDesk` 为 GPL-3.0）。",
             "",
@@ -159,7 +160,7 @@ def build_dawnui_readme(dawnui: dict, res: dict) -> str:
     lines = [
         "# DawnUI 索引",
         "",
-        "> 本页由 `scripts/update.py` 自动生成；源码镜像保存在 [znkucn/dawnui](https://github.com/znkucn/dawnui)，不占用本地空间。",
+        "> 本页由 `scripts/update.py` 自动生成；源码镜像保存在 [znkucn/dawnui](https://github.com/znkucn/dawnui)，每天北京时间 12:05 自动合并上游更新，不占用本地空间。",
         "",
         f"- 索引刷新：{dawnui.get('fetched_at') or '—'}",
         f"- 上游仓库：[csuyincs-creator/dawnui](https://github.com/csuyincs-creator/dawnui)",

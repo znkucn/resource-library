@@ -1,6 +1,6 @@
 # DawnUI 索引
 
-> 本页由 `scripts/update.py` 自动生成；源码镜像保存在 [znkucn/dawnui](https://github.com/znkucn/dawnui)，不占用本地空间。
+> 本页由 `scripts/update.py` 自动生成；源码镜像保存在 [znkucn/dawnui](https://github.com/znkucn/dawnui)，每天北京时间 12:05 自动合并上游更新，不占用本地空间。
 
 - 索引刷新：2027-01-01T13:51:13+08:00
 - 上游仓库：[csuyincs-creator/dawnui](https://github.com/csuyincs-creator/dawnui)
