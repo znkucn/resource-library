@@ -122,6 +122,10 @@
               "type": ["string", "null"],
               "description": "本站笔记文件路径（如 notes/douyin/xxx.md）。"
             },
+            "demo": {
+              "type": ["string", "null"],
+              "description": "可交互演示页面路径（如 demos/xxx.html）或外部 Demo 地址。"
+            },
             "mirrors": {
               "type": "array",
               "description": "备用 / 镜像源；没有核实过的镜像不要写。",

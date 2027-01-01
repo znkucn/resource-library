@@ -2,7 +2,7 @@
   "schema": 2,
   "name": "公共资源库",
   "description": "本人此前通过多种渠道收藏了大量优质互联网资源，但因收藏方式较为分散，真正需要时查找不便、难以充分利用。为此建立本库，集中整理收藏，便于随时索引取用；同时发扬开放共享的精神，将目录分享给有需要的朋友。\n\n本库资源由本人日常收藏整理，均来源于互联网公开渠道；本库仅提供索引、说明与引用链接，不构成授权或背书。使用前请自行核实来源及安全性，务必遵守原项目官网许可与相关法律法规；因下载、安装或使用第三方资源产生的风险、损失和索赔，由使用者自行承担，本人在法律允许范围内不承担责任。\n\n资源版权及许可归原作者或原项目所有。本库为个人非商业整理，不从中获利；如认为收录不当，或权利人不希望被收录，可通过 [GitHub Issues](https://github.com/znkucn/resource-library/issues) 联系本人移除。",
-  "updated_at": "2027-01-01T19:38:08+08:00",
+  "updated_at": "2027-01-01T19:59:12+08:00",
   "sections": [
     {
       "id": "software",
@@ -1840,6 +1840,34 @@
           "html_url": "https://github.com/komi-store/komi-store/releases/tag/v1.9.4"
         }
       }
+    },
+    {
+      "id": "douyin-2027-01-01-top-nav-motion",
+      "name": "六种顶部导航栏高级动效",
+      "section": "tutorials",
+      "subcategory": "UI 动效教程",
+      "description": "拆解弹性下划线、边缘渐隐、标题收缩、玻璃顶栏、搜索框变形和随内容取色六种顶部导航动效。",
+      "purpose": "做移动端 UI、网页导航或 AI 生成界面时，复用动效原理、组件状态和命名思路。",
+      "how_to_use": "先在交互 Demo 中点击、滚动和输入，理解每种导航状态；再回到笔记按当前技术栈实现，参数需结合真机效果调整。",
+      "suitable_for": "移动端 App、响应式网页、设计系统、交互原型和 AI 生成 UI 提示词。",
+      "not_suitable_for": "结构极简、标签很少或不需要复杂动效的页面；视频示意参数不能直接视为生产级参数。",
+      "source_type": "douyin_note",
+      "sync": "none",
+      "links": {
+        "original": "https://v.douyin.com/S7dQy8FIF9Q/",
+        "note": "notes/douyin/2027-01-01-beiyu-top-nav-motion.md",
+        "demo": "demos/top-nav-motion.html"
+      },
+      "collected_at": "2027-01-01",
+      "updated_at": "2027-01-01",
+      "verified_at": "2027-01-01",
+      "tags": [
+        "UI动效",
+        "顶部导航",
+        "交互设计",
+        "设计教程"
+      ],
+      "status": "active"
     }
   ]
 }

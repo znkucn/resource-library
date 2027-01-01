@@ -303,6 +303,12 @@ def build_section_page(section: dict, items: list[dict]) -> str:
                 lines.append(f"- **原始来源地址**：{links['original']}")
             if links.get("note"):
                 lines.append(f"- **笔记文件**：[{links['note']}](../{links['note']})")
+            if links.get("demo"):
+                demo = links["demo"]
+                if demo.startswith(("http://", "https://")):
+                    lines.append(f"- **交互演示**：[打开 Demo]({demo})")
+                else:
+                    lines.append(f"- **交互演示**：[打开 Demo](../{demo})")
             mirrors = mirrors_text(res)
             if mirrors:
                 lines.append(f"- **备用 / 镜像源**：{mirrors}")

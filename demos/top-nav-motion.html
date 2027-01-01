@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>顶部导航动效实验室</title>
+  <style>
+    :root {
+      --paper: #f4efe7;
+      --card: rgba(255, 255, 255, .76);
+      --ink: #202124;
+      --muted: #68625a;
+      --line: rgba(32, 33, 36, .1);
+      --accent: #e86a33;
+      --accent-dark: #c45124;
+      --shadow: 0 22px 60px rgba(70, 50, 28, .12);
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% -8%, rgba(232, 106, 51, .16), transparent 34rem),
+        radial-gradient(circle at 92% 0%, rgba(244, 211, 94, .2), transparent 30rem),
+        var(--paper);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+
+    .page {
+      width: min(1280px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0 72px;
+    }
+
+    .hero { max-width: 820px; }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .18em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(36px, 6vw, 68px);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    .hero p.lead {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .reset-button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 20px;
+      color: #fff;
+      background: var(--ink);
+      cursor: pointer;
+      transition: transform .2s var(--ease), background .2s var(--ease);
+    }
+
+    .reset-button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .reset-button:active { transform: translateY(0); }
+
+    .hint { color: var(--muted); font-size: 13px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 24px;
+      margin-top: 42px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      gap: 11px;
+      margin-bottom: 8px;
+    }
+
+    .num {
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .14em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -.025em;
+    }
+
+    .desc {
+      margin: 8px 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .phone {
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, .16);
+      border-radius: 32px;
+      background: #fbf8f2;
+      box-shadow:
+        inset 0 0 0 7px #202124,
+        0 18px 34px rgba(35, 25, 15, .18);
+    }
+
+    .screen {
+      flex: 1;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+
+    .screen::-webkit-scrollbar { width: 0; height: 0; }
+
+    .skeleton {
+      border-radius: 17px;
+      background: linear-gradient(135deg, #eee7dc, #fffaf2);
+      border: 1px solid rgba(32, 33, 36, .06);
+    }
+
+    .skeleton.large { height: 132px; }
+    .skeleton.row { height: 58px; }
+    .skeleton.line { height: 12px; border-radius: 99px; }
+
+    .body-stack {
+      display: grid;
+      gap: 11px;
+      padding: 14px;
+    }
+
+    .tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tokens li {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eee5d9;
+      color: #5e554b;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .source-note {
+      margin-top: 34px;
+      padding: 20px 22px;
+      border: 1px dashed rgba(32, 33, 36, .18);
+      border-radius: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* 01 弹性下划线 */
+    .d1-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 14px 10px 9px;
+      background: #fff;
+      border-bottom: 1px solid rgba(0, 0, 0, .05);
+    }
+
+    .d1-tab {
+      position: relative;
+      z-index: 1;
+      padding: 9px 4px 13px;
+      border: 0;
+      color: #918a80;
+      background: transparent;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .d1-tab.is-active { color: var(--ink); }
+
+    .d1-indicator {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      width: 24px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--accent);
+      will-change: left, width;
+    }
+
+    /* 02 边缘渐隐 */
+    .d2-bar {
+      padding: 15px 0 12px;
+      background: #fff;
+      border-bottom: 1px solid rgba(0, 0, 0, .05);
+    }
+
+    .d2-mask { overflow: hidden; }
+
+    .d2-scroll {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding: 2px 14px;
+    }
+
+    .d2-scroll::-webkit-scrollbar { display: none; }
+
+    .d2-chips {
+      display: flex;
+      width: max-content;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 9px 14px;
+      border: 1px solid rgba(32, 33, 36, .08);
+      border-radius: 999px;
+      color: #5f5951;
+      background: #f5f0e8;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.is-active { color: #fff; background: var(--ink); }
+
+    /* 03 标题收缩 */
+    .d3-head {
+      overflow: hidden;
+      padding: 16px 16px 12px;
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid rgba(0, 0, 0, .05);
+      transition: padding .32s var(--ease);
+    }
+
+    .d3-title-wrap {
+      position: relative;
+      height: 36px;
+    }
+
+    .d3-large,
+    .d3-small {
+      margin: 0;
+      transition:
+        opacity .28s var(--ease),
+        transform .32s var(--ease),
+        font-size .32s var(--ease);
+    }
+
+    .d3-large {
+      font-size: 25px;
+      line-height: 1.25;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      transform-origin: left center;
+    }
+
+    .d3-small {
+      position: absolute;
+      top: 7px;
+      left: 0;
+      opacity: 0;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 800;
+      transform: translateY(9px);
+    }
+
+    .d3.is-compact .d3-head { padding-top: 10px; padding-bottom: 9px; }
+    .d3.is-compact .d3-large { opacity: 0; transform: translateY(-10px) scale(.92); }
+    .d3.is-compact .d3-small { opacity: 1; transform: translateY(0); }
+
+    /* 04 玻璃顶栏 */
+    .d4-hero {
+      height: 178px;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(255,255,255,.72), transparent 24%),
+        conic-gradient(from 120deg, #f08a4b, #f4d35e, #7fc8f8, #ef8fa3, #f08a4b);
+    }
+
+    .d4-bar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px;
+      color: #2b2118;
+      background: rgba(255, 255, 255, .46);
+      border-bottom: 1px solid rgba(255, 255, 255, .42);
+      backdrop-filter: blur(18px) saturate(1.45);
+      -webkit-backdrop-filter: blur(18px) saturate(1.45);
+    }
+
+    .d4-bar strong { font-size: 16px; }
+    .d4-bar span { font-size: 12px; opacity: .68; }
+
+    /* 05 搜索变形 */
+    .d5-bar { padding: 16px; background: #fff; }
+
+    .d5-search {
+      display: flex;
+      align-items: center;
+      width: 44px;
+      height: 44px;
+      gap: 8px;
+      padding: 0 11px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f0ebe3;
+      transition: width .4s var(--ease), background .25s var(--ease);
+    }
+
+    .d5-search.is-open {
+      width: 100%;
+      background: #f6f2ec;
+      box-shadow: 0 0 0 2px rgba(232, 106, 51, .16);
+    }
+
+    .icon-button {
+      display: grid;
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+      place-items: center;
+    }
+
+    .d5-input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      border: 0;
+      outline: 0;
+      opacity: 0;
+      color: var(--ink);
+      background: transparent;
+      transition: opacity .18s ease;
+    }
+
+    .d5-search.is-open .d5-input { opacity: 1; transition-delay: .12s; }
+
+    .d5-close {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease;
+    }
+
+    .d5-search.is-open .d5-close { opacity: 1; pointer-events: auto; transition-delay: .16s; }
+
+    .d5-content {
+      display: grid;
+      gap: 10px;
+      padding: 18px 14px;
+    }
+
+    .search-result {
+      padding: 14px;
+      border-radius: 17px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .search-result b { display: block; margin-bottom: 5px; }
+    .search-result span { color: var(--muted); font-size: 13px; }
+
+    /* 06 随内容取色 */
+    .d6-phone {
+      --bar-bg: #f2a65a;
+      --bar-fg: #241a12;
+    }
+
+    .d6-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px;
+      color: var(--bar-fg);
+      background: var(--bar-bg);
+      transition: background .35s var(--ease), color .35s var(--ease);
+    }
+
+    .d6-bar strong { font-size: 16px; }
+
+    .d6-dot {
+      width: 22px;
+      height: 22px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      opacity: .72;
+    }
+
+    .d6-cover {
+      height: 154px;
+      background: linear-gradient(135deg, var(--bar-bg), #ffe7bd);
+      transition: background .35s var(--ease);
+    }
+
+    .swatches {
+      display: flex;
+      gap: 9px;
+      padding: 14px;
+    }
+
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255,255,255,.8);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.12);
+      cursor: pointer;
+    }
+
+    .swatch[aria-pressed="true"] {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 520px) {
+      .page { width: min(100% - 20px, 1280px); padding-top: 34px; }
+      .grid { grid-template-columns: 1fr; }
+      .phone { height: 480px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="kicker">UI MOTION LAB · TOP NAVIGATION</p>
+      <h1>顶部导航动效实验室</h1>
+      <p class="lead">
+        把“位置跟随、溢出提示、层级收缩、材质穿透、元素变形和内容取色”六种做法做成可点击的原创代码演示。
+        可切换标签、横向滑动、滚动列表、展开搜索或切换封面颜色。
+      </p>
+      <div class="hero-actions">
+        <button class="reset-button" id="reset-demos" type="button">重置全部演示</button>
+        <span class="hint">支持键盘操作；系统开启“减少动态效果”时会自动降低动画。</span>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="六种顶部导航动效演示">
+      <!-- 01 -->
+      <article class="card">
+        <div class="card-head"><span class="num">01</span><h2>弹性下划线</h2></div>
+        <p class="desc">下划线先拉长跨越距离，再收拢到目标标签，让视线持续跟上位置变化。</p>
+        <div class="phone">
+          <nav class="d1-bar" aria-label="弹性下划线示例标签">
+            <button class="d1-tab is-active" type="button">推荐</button>
+            <button class="d1-tab" type="button">关注</button>
+            <button class="d1-tab" type="button">发现</button>
+            <span class="d1-indicator" aria-hidden="true"></span>
+          </nav>
+          <div class="screen">
+            <div class="body-stack">
+              <div class="skeleton large"></div>
+              <div class="skeleton row"></div>
+              <div class="skeleton row"></div>
+              <div class="skeleton line" style="width:72%"></div>
+            </div>
+          </div>
+        </div>
+        <ul class="tokens"><li>非对称弹簧</li><li>先伸展再收拢</li><li>位置连续性</li></ul>
+      </article>
+
+      <!-- 02 -->
+      <article class="card">
+        <div class="card-head"><span class="num">02</span><h2>边缘渐隐</h2></div>
+        <p class="desc">标签过多时，用边缘淡出暗示仍可横向滚动；到达边界后，对应渐隐消失。</p>
+        <div class="phone">
+          <div class="d2-bar">
+            <div class="d2-mask">
+              <div class="d2-scroll" id="d2-scroll">
+                <div class="d2-chips">
+                  <button class="chip is-active" type="button">全部</button>
+                  <button class="chip" type="button">动效</button>
+                  <button class="chip" type="button">导航</button>
+                  <button class="chip" type="button">配色</button>
+                  <button class="chip" type="button">组件</button>
+                  <button class="chip" type="button">交互</button>
+                  <button class="chip" type="button">设计系统</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="screen">
+            <div class="body-stack">
+              <div class="skeleton large"></div>
+              <div class="skeleton row"></div>
+              <div class="skeleton row"></div>
+            </div>
+          </div>
+        </div>
+        <ul class="tokens"><li>滚动容器</li><li>mask-image</li><li>边界反馈</li></ul>
+      </article>
+
+      <!-- 03 -->
+      <article class="card">
+        <div class="card-head"><span class="num">03</span><h2>大标题收缩</h2></div>
+        <p class="desc">向下滚动时，大标题缩小为当前位置标题；回弹时恢复层级，把内容空间让出来。</p>
+        <div class="phone d3" id="d3-phone">
+          <header class="d3-head">
+            <div class="d3-title-wrap">
+              <h3 class="d3-large">晨间合集</h3>
+              <h3 class="d3-small">晨间合集</h3>
+            </div>
+          </header>
+          <div class="screen" id="d3-scroll">
+            <div class="body-stack">
+              <div class="skeleton large"></div>
+              <div class="skeleton row"></div>
+              <div class="skeleton row"></div>
+              <div class="skeleton large"></div>
+              <div class="skeleton row"></div>
+              <div class="skeleton row"></div>
+            </div>
+          </div>
+        </div>
+        <ul class="tokens"><li>滚动阈值</li><li>缩放与位移</li><li>标题层级</li></ul>
+      </article>
+
+      <!-- 04 -->
+      <article class="card">
+        <div class="card-head"><span class="num">04</span><h2>玻璃顶栏</h2></div>
+        <p class="desc">内容从半透明模糊栏下穿过，用材质层次替代生硬分割线，同时保持文字可读。</p>
+        <div class="phone">
+          <div class="screen">
+            <div class="d4-hero"></div>
+            <header class="d4-bar">
+              <strong>正在浏览</strong>
+              <span>玻璃材质</span>
+            </header>
+            <div class="body-stack">
+              <div class="skeleton row"></div>
+              <div class="skeleton row"></div>
+              <div class="skeleton large"></div>
+              <div class="skeleton row"></div>
+            </div>
+          </div>
+        </div>
+        <ul class="tokens"><li>backdrop-filter</li><li>半透明层</li><li>对比度兜底</li></ul>
+      </article>
+
+      <!-- 05 -->
+      <article class="card">
+        <div class="card-head"><span class="num">05</span><h2>搜索框变形</h2></div>
+        <p class="desc">搜索图标连续展开为输入框，让两个状态看起来是同一个元素，而不是突然弹出新面板。</p>
+        <div class="phone">
+          <div class="d5-bar">
+            <div class="d5-search" id="d5-search">
+              <button class="icon-button" id="d5-open" type="button" aria-label="展开搜索">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+                  <path d="m20 20-3.2-3.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <input class="d5-input" id="d5-input" type="search" placeholder="搜索组件、动效…" aria-label="搜索内容">
+              <button class="icon-button d5-close" id="d5-close" type="button" aria-label="关闭搜索">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="screen">
+            <div class="d5-content">
+              <div class="search-result"><b>弹性下划线</b><span>标签切换时保持位置连续性。</span></div>
+              <div class="search-result"><b>共享元素变形</b><span>图标与输入框使用同一容器过渡。</span></div>
+              <div class="search-result"><b>Esc 关闭</b><span>键盘用户可随时退出搜索状态。</span></div>
+            </div>
+          </div>
+        </div>
+        <ul class="tokens"><li>共享容器</li><li>宽度过渡</li><li>焦点管理</li></ul>
+      </article>
+
+      <!-- 06 -->
+      <article class="card">
+        <div class="card-head"><span class="num">06</span><h2>顶栏随内容取色</h2></div>
+        <p class="desc">切换封面主色时，顶栏背景和文字颜色一起过渡，让导航退为内容的延伸层。</p>
+        <div class="phone d6-phone" id="d6-phone">
+          <header class="d6-bar">
+            <strong>晨间合集</strong>
+            <span class="d6-dot" aria-hidden="true"></span>
+          </header>
+          <div class="d6-cover"></div>
+          <div class="screen">
+            <div class="swatches" aria-label="选择封面颜色">
+              <button class="swatch" type="button" aria-pressed="true" data-bg="#f2a65a" data-fg="#241a12" style="background:#f2a65a" aria-label="暖橙色"></button>
+              <button class="swatch" type="button" aria-pressed="false" data-bg="#f4d35e" data-fg="#2b2410" style="background:#f4d35e" aria-label="明黄色"></button>
+              <button class="swatch" type="button" aria-pressed="false" data-bg="#ef8fa3" data-fg="#301720" style="background:#ef8fa3" aria-label="柔粉色"></button>
+              <button class="swatch" type="button" aria-pressed="false" data-bg="#8ecae6" data-fg="#102a36" style="background:#8ecae6" aria-label="浅蓝色"></button>
+            </div>
+            <div class="body-stack" style="padding-top:0">
+              <div class="skeleton row"></div>
+              <div class="skeleton row"></div>
+              <div class="skeleton line" style="width:64%"></div>
+            </div>
+          </div>
+        </div>
+        <ul class="tokens"><li>CSS Variables</li><li>前景对比度</li><li>主内容优先</li></ul>
+      </article>
+    </section>
+
+    <aside class="source-note">
+      本页是依据公开视频中的设计思路制作的原创代码重绘与交互演示，不包含原视频文件、原始截帧或受版权保护的素材；
+      原视频与设计表达的版权归原作者所有。实际项目中的时长、弹性曲线、颜色和模糊半径需结合真机性能与无障碍设置调整。
+    </aside>
+  </main>
+
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.getElementById("reset-demos").addEventListener("click", () => {
+      window.location.reload();
+    });
+
+    // 01 弹性下划线：从当前位置拉伸到跨越旧标签与目标标签，再收拢。
+    document.querySelectorAll(".d1-bar").forEach((bar) => {
+      const tabs = Array.from(bar.querySelectorAll(".d1-tab"));
+      const indicator = bar.querySelector(".d1-indicator");
+
+      function place(tab, animate = true) {
+        const barRect = bar.getBoundingClientRect();
+        const target = tab.getBoundingClientRect();
+        const x = target.left - barRect.left;
+        const width = target.width;
+
+        if (!animate || reduceMotion || !indicator.animate) {
+          indicator.style.left = `${x}px`;
+          indicator.style.width = `${width}px`;
+          return;
+        }
+
+        const current = indicator.getBoundingClientRect();
+        const oldLeft = current.left - barRect.left;
+        const oldRight = oldLeft + current.width;
+        const newRight = x + width;
+        const stretchLeft = Math.min(oldLeft, x);
+        const stretchWidth = Math.max(oldRight, newRight) - stretchLeft;
+
+        const animation = indicator.animate(
+          [
+            { left: `${oldLeft}px`, width: `${current.width}px` },
+            { left: `${stretchLeft}px`, width: `${stretchWidth}px`, offset: 0.46 },
+            { left: `${x}px`, width: `${width}px` }
+          ],
+          { duration: 540, easing: "cubic-bezier(.22,1,.36,1)" }
+        );
+
+        animation.onfinish = () => {
+          indicator.style.left = `${x}px`;
+          indicator.style.width = `${width}px`;
+        };
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((item) => item.classList.toggle("is-active", item === tab));
+          place(tab);
+        });
+      });
+
+      window.addEventListener("resize", () => {
+        place(bar.querySelector(".d1-tab.is-active"), false);
+      });
+
+      requestAnimationFrame(() => place(bar.querySelector(".d1-tab.is-active"), false));
+    });
+
+    // 02 边缘渐隐：根据滚动位置动态生成左右遮罩。
+    const edgeScroll = document.getElementById("d2-scroll");
+    function updateEdgeFade() {
+      const maxScroll = edgeScroll.scrollWidth - edgeScroll.clientWidth;
+      const canLeft = edgeScroll.scrollLeft > 4;
+      const canRight = edgeScroll.scrollLeft < maxScroll - 4;
+      const fade = 28;
+
+      if (canLeft && canRight) {
+        edgeScroll.style.maskImage =
+          `linear-gradient(90deg, transparent 0, #000 ${fade}px, #000 calc(100% - ${fade}px), transparent 100%)`;
+      } else if (canRight) {
+        edgeScroll.style.maskImage =
+          `linear-gradient(90deg, #000 0, #000 calc(100% - ${fade}px), transparent 100%)`;
+      } else if (canLeft) {
+        edgeScroll.style.maskImage =
+          `linear-gradient(90deg, transparent 0, #000 ${fade}px, #000 100%)`;
+      } else {
+        edgeScroll.style.maskImage = "none";
+      }
+    }
+
+    edgeScroll.addEventListener("scroll", updateEdgeFade, { passive: true });
+    window.addEventListener("resize", updateEdgeFade);
+    edgeScroll.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        edgeScroll.querySelectorAll(".chip").forEach((item) => item.classList.toggle("is-active", item === chip));
+      });
+    });
+    requestAnimationFrame(updateEdgeFade);
+
+    // 03 标题收缩。
+    const collapsePhone = document.getElementById("d3-phone");
+    const collapseScroll = document.getElementById("d3-scroll");
+    collapseScroll.addEventListener(
+      "scroll",
+      () => collapsePhone.classList.toggle("is-compact", collapseScroll.scrollTop > 34),
+      { passive: true }
+    );
+
+    // 05 搜索框变形与焦点管理。
+    const search = document.getElementById("d5-search");
+    const searchInput = document.getElementById("d5-input");
+    document.getElementById("d5-open").addEventListener("click", () => {
+      search.classList.add("is-open");
+      if (!reduceMotion) {
+        window.setTimeout(() => searchInput.focus(), 120);
+      } else {
+        searchInput.focus();
+      }
+    });
+
+    function closeSearch() {
+      search.classList.remove("is-open");
+      searchInput.value = "";
+      document.getElementById("d5-open").focus();
+    }
+
+    document.getElementById("d5-close").addEventListener("click", closeSearch);
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeSearch();
+    });
+
+    // 06 封面取色。
+    const colorPhone = document.getElementById("d6-phone");
+    document.querySelectorAll(".swatch").forEach((swatch) => {
+      swatch.addEventListener("click", () => {
+        colorPhone.style.setProperty("--bar-bg", swatch.dataset.bg);
+        colorPhone.style.setProperty("--bar-fg", swatch.dataset.fg);
+        document.querySelectorAll(".swatch").forEach((item) => {
+          item.setAttribute("aria-pressed", item === swatch ? "true" : "false");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
