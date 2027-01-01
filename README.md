@@ -14,12 +14,9 @@
 
 本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 16 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。
 
-- 最新更新时间：**2027-01-01 18:13（北京时间）**
+- 最近同步时间：**2027-01-01 18:13（北京时间）**
 - 资源数：**16** · 一级栏目：**4**
 - 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)
-- 抖音视频总结笔记 / 个人收录笔记：[notes/douyin/README.md](notes/douyin/README.md)
-- 维护说明：[MAINTENANCE.md](MAINTENANCE.md)
-- DawnUI 专题：[详细索引](dawnui/README.md) · [全部 495 个组件](dawnui/components.md)
 
 ### 分类导航
 

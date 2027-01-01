@@ -39,7 +39,7 @@
 - **许可**：MIT
 - **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2026-12-31 · 最后检查 2027-01-01
 - **标签**：组件库、动效、HTML、CSS、JS、AI 工作台
-- **专题索引**：[DawnUI 组件与应用索引](../dawnui/README.md)
+- **组件索引**：[DawnUI 组件与应用索引](../dawnui/README.md)
 
 ### xiaxia-motion-library
 

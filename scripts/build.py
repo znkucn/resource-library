@@ -198,7 +198,7 @@ def section_summary(data: dict) -> list[str]:
     return lines
 
 
-def build_readme(data: dict, dawnui: dict | None) -> str:
+def build_readme(data: dict) -> str:
     resources = data.get("resources", [])
     section_names = "、".join(s.get("name", "") for s in data.get("sections", []))
     lines = ["# 资源收藏库", ""]
@@ -221,18 +221,11 @@ def build_readme(data: dict, dawnui: dict | None) -> str:
             "",
             f"本库按「{section_names}」四个栏目整理，当前共收录 {len(resources)} 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。",
             "",
-            f"- 最新更新时间：**{format_updated(data.get('updated_at'))}**",
+            f"- 最近同步时间：**{format_updated(data.get('updated_at'))}**",
             f"- 资源数：**{len(resources)}** · 一级栏目：**{len(data.get('sections', []))}**",
             "- 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)",
-            "- 抖音视频总结笔记 / 个人收录笔记：[notes/douyin/README.md](notes/douyin/README.md)",
-            "- 维护说明：[MAINTENANCE.md](MAINTENANCE.md)",
         ]
     )
-    if dawnui:
-        reg = dawnui["registry"]
-        lines.append(
-            f"- DawnUI 专题：[详细索引](dawnui/README.md) · [全部 {len(reg.get('components', []))} 个组件](dawnui/components.md)"
-        )
 
     lines.extend(["", "### 分类导航", ""])
     for section in data.get("sections", []):
@@ -265,6 +258,13 @@ def build_section_page(section: dict, items: list[dict]) -> str:
         f"共 **{len(items)}** 个资源。",
         "",
     ]
+    if section.get("id") == "tutorials":
+        lines.extend(
+            [
+                "- 抖音视频总结笔记：[笔记目录与收录模板](../notes/douyin/README.md)",
+                "",
+            ]
+        )
     if not items:
         lines.extend(["暂无收录；后续按收藏内容补充子分类与条目。", ""])
         return "\n".join(lines)
@@ -331,7 +331,7 @@ def build_section_page(section: dict, items: list[dict]) -> str:
             if res.get("tags"):
                 lines.append(f"- **标签**：{'、'.join(res['tags'])}")
             if res.get("id") == "dawnui":
-                lines.append("- **专题索引**：[DawnUI 组件与应用索引](../dawnui/README.md)")
+                lines.append("- **组件索引**：[DawnUI 组件与应用索引](../dawnui/README.md)")
             lines.append("")
     return "\n".join(lines)
 
@@ -467,7 +467,7 @@ def build_all():
     dawnui_path = ROOT / "data" / "dawnui.json"
     dawnui = load_json(dawnui_path) if dawnui_path.exists() else None
     resources = data.get("resources", [])
-    (ROOT / "README.md").write_text(build_readme(data, dawnui), encoding="utf-8")
+    (ROOT / "README.md").write_text(build_readme(data), encoding="utf-8")
 
     catalog = ROOT / "catalog"
     catalog.mkdir(exist_ok=True)
