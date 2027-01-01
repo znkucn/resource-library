@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: update-resource-index
@@ -29,14 +30,28 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update.py
 
-      - name: Commit changes
+      - name: Validate refreshed catalog
+        run: python scripts/validate.py
+
+      - name: Create pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No changes to commit."
             exit 0
           fi
+
+          BRANCH="automation/resource-index-${GITHUB_RUN_ID}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
           git add README.md resources.json catalog dawnui data
           git commit -m "chore: refresh resource index"
-          git push
+          git push -u origin "$BRANCH"
+
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore: refresh resource index" \
+            --body "自动刷新 GitHub 元数据、Release 信息、检查时间和生成页面。请确认差异后合并。"

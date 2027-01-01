@@ -1,0 +1,44 @@
+name: Validate catalog
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-catalog-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validator dependencies
+        run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
+
+      - name: Validate data and local links
+        run: python scripts/validate.py
+
+      - name: Regenerate catalog pages
+        run: python scripts/build.py
+
+      - name: Check generated files are committed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::生成文件与 resources.json 不一致。请本地运行 python3 scripts/build.py 后提交。"
+            git status --short
+            git diff
+            exit 1
+          fi

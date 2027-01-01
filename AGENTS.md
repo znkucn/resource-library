@@ -10,6 +10,7 @@
 - 修改后至少运行：
 
 ```bash
+python3 scripts/validate.py
 python3 scripts/build.py
 python3 -m json.tool resources.json >/dev/null
 python3 -m json.tool data/schema.json >/dev/null
@@ -64,7 +65,8 @@ README 首页保持简洁：目录说明、最近同步时间、资源数/栏目
 - 未经用户当次明确确认，不执行 `git push --force`、历史改写、分支删除、仓库删除、Workflow 权限扩大或 Secrets 修改。
 - 用户要求“发布/同步”时，可以按确认范围提交并推送；否则先给出本地差异或预览。
 - 提交信息保持简洁，例如 `docs: ...`、`chore: refresh resource index`、`feat: add <resource>`。
-- GitHub Actions 机器人提交只用于自动刷新索引；不得让机器人提交凭据、私有数据或未经生成校验的内容。
+- GitHub Actions 机器人只创建自动刷新 PR，不直接推送 `main`；PR 创建前必须通过 `scripts/validate.py` 和生成文件一致性检查。
+- 不得让机器人提交凭据、私有数据或未经生成校验的内容。
 
 ## AI 盒子与 GitHub 的关系
 
