@@ -4,7 +4,7 @@
 
 [← 返回总目录](../README.md)
 
-共 **9** 个资源。
+共 **10** 个资源。
 
 ## 资源速览
 
@@ -19,6 +19,7 @@
 | **3D Model Anything** | 2027-01-01 | MIT | 用带 LiDAR 的 iPhone/iPad 扫描房间并补拍照片，重建可编辑的 Three.js 3D 场景。 | [项目地址](https://github.com/wesbos/3d-model-anything) |
 | **loong-model** | 2027-01-01 | 非商用（个人本地免费） | 438 个住宅 GLB 白模（249 个带可动部件，1,084 项开合操作）、离线看板、Three.js 与 Agent Skill。 | [项目地址](https://github.com/Wangtielong/loong-model) |
 | **cad-to-3d** | 2027-01-01 | PolyForm Noncommercial 1.0.0 | 把 PDF/DXF/DWG 建筑平面图转成可交互 Three.js 3D 白模的 AI Agent Skill，带 CAD 叠图与自动校验。 | [项目地址](https://github.com/Wangtielong/cad-to-3d) |
+| **Impeccable** | 2027-01-02 | Apache-2.0 | 在前端实现前后检查视觉层级、间距、排版、配色、交互细节和完成度，减少千篇一律的 AI 生成界面。 | [官网](https://impeccable.style) |
 
 ## 详细说明
 
@@ -169,3 +170,20 @@
 - **许可说明**：禁止商业使用及企业内部集成，商用需联系作者授权。
 - **时间**：收录 2026-12-30 · 条目更新 2027-01-01 · 上游更新 2026-12-11 · 最后检查 2027-01-01
 - **标签**：CAD、户型、3D 白模、Agent Skill
+
+## AI 设计技能（1）
+
+### Impeccable
+
+- **一句话**：面向编码 Agent 的 UI 设计词汇与审查技能，支持批评、审计、打磨和识别模板化 AI 界面问题。
+- **能做什么 / 干什么用**：在前端实现前后检查视觉层级、间距、排版、配色、交互细节和完成度，减少千篇一律的 AI 生成界面。
+- **怎么用**：把对应技能目录接入支持 Agent Skills 的编码工具；在页面设计、改版或走查时让 Agent 按清单输出问题和最小修改。
+- **适合场景**：网页、后台、仪表盘、移动端界面的设计审查与细节打磨，与 UI/UX 规则库和前端实现技能配合使用。
+- **不适合场景**：替代真实用户测试、品牌设计系统，或在不查看实际渲染效果时仅凭静态代码判断全部视觉问题。
+- **来源类型**：GitHub 项目
+- **官网 / 首页**：https://impeccable.style
+- **来源 / 更新源**：https://github.com/pbakaus/impeccable
+- **版本 / 下载入口**：https://github.com/pbakaus/impeccable/releases
+- **许可**：Apache-2.0
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2027-01-01 · 最后检查 2027-01-02
+- **标签**：UI 设计、设计审查、Agent Skills、前端、交互细节

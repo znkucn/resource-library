@@ -12,27 +12,30 @@
 
 ## 目录
 
-本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 24 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。
+本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 30 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。
 
-- 最近同步时间：**2027-01-02 09:20（北京时间）**
-- 资源数：**24** · 一级栏目：**4**
+- 最近同步时间：**2027-01-02 10:50（北京时间）**
+- 资源数：**30** · 一级栏目：**4**
 - 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)
 
 ### 分类导航
 
-- **[软件工具（13）](catalog/software.md)**
-  - [AI 与 Agent（9）](catalog/software.md#ai-与-agent9)
+- **[软件工具（17）](catalog/software.md)**
+  - [AI 与 Agent（12）](catalog/software.md#ai-与-agent12)
   - [影音媒体（2）](catalog/software.md#影音媒体2)
   - [远程工具（1）](catalog/software.md#远程工具1)
   - [应用管理（1）](catalog/software.md#应用管理1)
-- **[设计资源（9）](catalog/design.md)**
+  - [安全与逆向（1）](catalog/software.md#安全与逆向1)
+- **[设计资源（10）](catalog/design.md)**
   - [动效资源（2）](catalog/design.md#动效资源2)
   - [设计工具（1）](catalog/design.md#设计工具1)
   - [设计规范（1）](catalog/design.md#设计规范1)
   - [UI 组件（1）](catalog/design.md#ui-组件1)
   - [3D 与素材（4）](catalog/design.md#3d-与素材4)
-- **[教程笔记（2）](catalog/tutorials.md)**
+  - [AI 设计技能（1）](catalog/design.md#ai-设计技能1)
+- **[教程笔记（3）](catalog/tutorials.md)**
   - [UI 动效教程（1）](catalog/tutorials.md#ui-动效教程1)
   - [抖音视频总结笔记（1）](catalog/tutorials.md#抖音视频总结笔记1)
+  - [抖音图文总结笔记（1）](catalog/tutorials.md#抖音图文总结笔记1)
 - **[公共知识（0）](catalog/knowledge.md)**
   - 暂无收录

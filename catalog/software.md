@@ -4,7 +4,7 @@
 
 [← 返回总目录](../README.md)
 
-共 **13** 个资源。
+共 **17** 个资源。
 
 ## 资源速览
 
@@ -23,10 +23,14 @@
 | **ECC (Agent Harness Performance System)** | 2027-01-02 | MIT | 为 Claude Code、Codex、OpenCode、Cursor 等提供技能、规则、hooks、MCP 配置和工程化适配参考。 | [官网](https://ecc.tools) |
 | **Anthropic Official Skills** | 2027-01-02 | Apache-2.0（文档类技能）；其他目录按各自许可确认 | 为 Agent 提供可复用的 Office/PDF 文档处理、技能开发和 MCP Server 构建说明。 | [项目地址](https://github.com/anthropics/skills) |
 | **Ponytail** | 2027-01-02 | MIT | 约束 Agent 不堆砌抽象和依赖，并提供审查、技术债、收益说明、帮助和任务转 PR 等配套命令/技能。 | [项目地址](https://github.com/DietrichGebert/ponytail) |
+| **REA** | 2027-01-02 | MIT | 用于应用行为分析、接口与二进制研究、逆向流程辅助和安全测试资料整理。 | [官网](https://rea.tools) |
+| **Hermes Agent** | 2027-01-02 | 未标注 | 研究可成长 Agent 的记忆沉淀、技能生成、消息平台接入和自动化运行方式。 | [官网](https://hermesagent.com) |
+| **Archify** | 2027-01-02 | Apache-2.0 | 快速梳理代码模块、系统架构、调用关系和 PR 变更，并生成可交互的图示页面。 | [官网](https://archify.si) |
+| **Cursor Plugins** | 2027-01-02 | 未标注 | 了解 Cursor 插件结构、Agent 兼容性和官方工作流，也可查找可迁移到其他编码 Agent 的独立提示词或技能思路。 | [项目地址](https://github.com/cursor/plugins) |
 
 ## 详细说明
 
-## AI 与 Agent（9）
+## AI 与 Agent（12）
 
 ### agent-desktop
 
@@ -161,6 +165,53 @@
 - **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2026-12-14 · 最后检查 2027-01-02
 - **标签**：Agent Skills、代码简化、Code Review、技术债、PR
 
+### Hermes Agent
+
+- **一句话**：NousResearch 的完整个人 Agent 系统，包含记忆、技能、插件、定时任务、网关和多平台接入。
+- **能做什么 / 干什么用**：研究可成长 Agent 的记忆沉淀、技能生成、消息平台接入和自动化运行方式。
+- **怎么用**：先阅读 README、LICENSE、架构目录和安装脚本；与现有模型网关、记忆库、自动化平台并行评估，不直接覆盖已有配置。
+- **适合场景**：希望参考完整 Agent 产品架构，或在隔离环境试验个人记忆、技能库和多渠道助手的用户。
+- **不适合场景**：只想增加单个编码技能，或已有稳定的记忆、工作流和消息自动化体系且不希望引入重复后台服务的场景。
+- **来源类型**：GitHub 项目
+- **官网 / 首页**：https://hermesagent.com
+- **来源 / 更新源**：https://github.com/NousResearch/hermes-agent
+- **版本 / 下载入口**：https://github.com/NousResearch/hermes-agent/releases
+- **许可**：未标注
+- **许可说明**：GitHub 许可字段为 Other/NOASSERTION，根目录存在 LICENSE；使用、复制或二次分发前需自行核验具体条款。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2027-01-02 · 最后检查 2027-01-02
+- **标签**：AI Agent、长期记忆、技能生成、自动化、多平台接入
+
+### Archify
+
+- **一句话**：把想法、计划或代码库转换为可交互架构图、一页答案、架构诊断、Story 视频和 PR 讲解的 Agent Skill/MCP。
+- **能做什么 / 干什么用**：快速梳理代码模块、系统架构、调用关系和 PR 变更，并生成可交互的图示页面。
+- **怎么用**：按 README 安装对应 Agent Skill 或 MCP Server；编码 Agent 可在架构梳理、代码导览和 PR walkthrough 场景按需调用。
+- **适合场景**：本地项目架构文档、代码库 onboarding、PR 讲解、系统设计评审和可交互图示生成。
+- **不适合场景**：需要严格 UML 合规、离线无依赖出图，或未审查 MCP 权限便允许其读取完整私有代码库的场景。
+- **来源类型**：GitHub 项目
+- **官网 / 首页**：https://archify.si
+- **来源 / 更新源**：https://github.com/tt-a1i/archify
+- **版本 / 下载入口**：https://github.com/tt-a1i/archify/releases
+- **许可**：Apache-2.0
+- **许可说明**：GitHub 元数据标记为 Apache-2.0；仓库同时包含 LICENSE-MIT、NOTICE 和第三方声明，子目录与打包资源按对应许可确认。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2027-01-01 · 最后检查 2027-01-02
+- **标签**：架构图、Agent Skills、MCP、代码理解、可视化
+
+### Cursor Plugins
+
+- **一句话**：Cursor 插件规范、官方插件和示例集合，包含 pstack、持续学习、团队工具包、评审画布等目录。
+- **能做什么 / 干什么用**：了解 Cursor 插件结构、Agent 兼容性和官方工作流，也可查找可迁移到其他编码 Agent 的独立提示词或技能思路。
+- **怎么用**：按具体子目录阅读 README、插件清单和许可证；优先复用规范与独立说明，不假设所有插件都能在 OpenCode、T3 或豆包中直接运行。
+- **适合场景**：Cursor 用户、插件开发参考、编码工作流设计和多 Agent 格式适配研究。
+- **不适合场景**：非 Cursor 环境直接整包安装，或未核验 pstack 等子项目来源、许可和脚本前授予仓库权限。
+- **来源类型**：GitHub 项目
+- **来源 / 更新源**：https://github.com/cursor/plugins
+- **版本 / 下载入口**：https://github.com/cursor/plugins/releases
+- **许可**：未标注
+- **许可说明**：GitHub 元数据未返回根目录标准许可证；各插件、示例和 third_party 目录可能采用不同许可，使用前逐目录确认。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2027-01-01 · 最后检查 2027-01-02
+- **标签**：Cursor、插件规范、Agent Skills、pstack、开发工具
+
 ## 影音媒体（2）
 
 ### Hyperframes
@@ -230,3 +281,21 @@
 - **许可**：Apache-2.0
 - **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
 - **标签**：应用商店、GitHub Releases、包管理、跨平台
+
+## 安全与逆向（1）
+
+### REA
+
+- **一句话**：从应用行为追踪到原生二进制分析的逆向工程工具，提供 CLI、MCP 和多平台插件结构。
+- **能做什么 / 干什么用**：用于应用行为分析、接口与二进制研究、逆向流程辅助和安全测试资料整理。
+- **怎么用**：先阅读 README、DISCLAIMER、SECURITY 和第三方组件声明；仅在拥有合法授权的测试目标与隔离环境中使用。
+- **适合场景**：逆向分析学习、授权安全测试、应用行为排查和二进制工具链研究。
+- **不适合场景**：未授权分析他人应用、直接处理不可信二进制，或让 Agent 自动执行高权限注入和调试操作。
+- **来源类型**：GitHub 项目
+- **官网 / 首页**：https://rea.tools
+- **来源 / 更新源**：https://github.com/morluto/rea
+- **版本 / 下载入口**：https://github.com/morluto/rea/releases
+- **许可**：MIT
+- **许可说明**：GitHub 元数据标记为 MIT；仓库包含第三方组件、原生工具和逆向工程免责声明，具体许可以 LICENSE、DISCLAIMER.md 和 THIRD_PARTY_NOTICES.md 为准。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2026-12-30 · 最后检查 2027-01-02
+- **标签**：逆向工程、二进制分析、MCP、安全研究、CLI
