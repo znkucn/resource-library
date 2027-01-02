@@ -12,10 +12,10 @@
 
 ## 目录
 
-本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 50 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。
+本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 51 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。
 
-- 最近同步时间：**2027-01-02 11:22（北京时间）**
-- 资源数：**50** · 一级栏目：**4**
+- 最近同步时间：**2027-01-02 13:01（北京时间）**
+- 资源数：**51** · 一级栏目：**4**
 - 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)
 
 ### 分类导航
@@ -40,8 +40,8 @@
   - [UI 组件（1）](catalog/design.md#ui-组件1)
   - [3D 与素材（4）](catalog/design.md#3d-与素材4)
   - [AI 设计技能（1）](catalog/design.md#ai-设计技能1)
-- **[教程笔记（4）](catalog/tutorials.md)**
-  - [UI 动效教程（1）](catalog/tutorials.md#ui-动效教程1)
+- **[教程笔记（5）](catalog/tutorials.md)**
+  - [UI 动效教程（2）](catalog/tutorials.md#ui-动效教程2)
   - [抖音视频总结笔记（2）](catalog/tutorials.md#抖音视频总结笔记2)
   - [抖音图文总结笔记（1）](catalog/tutorials.md#抖音图文总结笔记1)
 - **[公共知识（1）](catalog/knowledge.md)**

@@ -2,7 +2,7 @@
   "schema": 2,
   "name": "公共资源库",
   "description": "本人此前通过多种渠道收藏了大量优质互联网资源，但因收藏方式较为分散，真正需要时查找不便、难以充分利用。为此建立本库，集中整理收藏，便于随时索引取用；同时发扬开放共享的精神，将目录分享给有需要的朋友。\n\n本库资源由本人日常收藏整理，均来源于互联网公开渠道；本库仅提供索引、说明与引用链接，不构成授权或背书。使用前请自行核实来源及安全性，务必遵守原项目官网许可与相关法律法规；因下载、安装或使用第三方资源产生的风险、损失和索赔，由使用者自行承担，本人在法律允许范围内不承担责任。\n\n资源版权及许可归原作者或原项目所有。本库为个人非商业整理，不从中获利；如认为收录不当，或权利人不希望被收录，可通过 [GitHub Issues](https://github.com/znkucn/resource-library/issues) 联系本人移除。",
-  "updated_at": "2027-01-02T11:22:00+08:00",
+  "updated_at": "2027-01-02T13:01:45+08:00",
   "sections": [
     {
       "id": "software",
@@ -3159,6 +3159,35 @@
         "archived": false,
         "updated_at": "2027-01-02T03:10:15Z"
       }
+    },
+    {
+      "id": "douyin-2027-01-02-carousel-motion",
+      "name": "六种轮播图交互：环形画廊、百叶翻面、软糖挤压、拍立得抽牌、圆形开窗、三列拼图",
+      "section": "tutorials",
+      "subcategory": "UI 动效教程",
+      "description": "拆解环形画廊、百叶翻面、软糖挤压、拍立得抽牌、圆形开窗和三列拼图六种轮播图交互，并抄录每种效果附带的 AI 提示词。",
+      "purpose": "做作品集、活动海报、角色选择、旅行相册、唱片封面、风景切换等轮播界面时，复用交互原理与提示词写法。",
+      "how_to_use": "先在交互 Demo 中拖动、点击体验六种效果；再回笔记看每种的 AI 提示词原文，按自己的技术栈实现，或直接贴给 AI。",
+      "suitable_for": "移动端 App、网页画廊、活动轮播、设计原型，以及给 AI 写 UI 提示词时报对效果名称。",
+      "not_suitable_for": "只需要常规左右滑动的简单列表；3D 圆环、翻面与遮罩扩张在低端设备上需要降级。",
+      "source_type": "douyin_note",
+      "sync": "none",
+      "links": {
+        "original": "https://v.douyin.com/OjefqFfT6O0/",
+        "note": "notes/douyin/2027-01-02-beiyu-carousel-motion.md",
+        "demo": "https://znkucn.github.io/resource-library/demos/carousel-motion.html",
+        "preview": "assets/demos/carousel-motion-preview.gif"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "verified_at": "2027-01-02",
+      "tags": [
+        "UI动效",
+        "轮播图",
+        "交互设计",
+        "设计教程"
+      ],
+      "status": "active"
     }
   ]
 }
