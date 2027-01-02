@@ -2,7 +2,7 @@
   "schema": 2,
   "name": "公共资源库",
   "description": "本人此前通过多种渠道收藏了大量优质互联网资源，但因收藏方式较为分散，真正需要时查找不便、难以充分利用。为此建立本库，集中整理收藏，便于随时索引取用；同时发扬开放共享的精神，将目录分享给有需要的朋友。\n\n本库资源由本人日常收藏整理，均来源于互联网公开渠道；本库仅提供索引、说明与引用链接，不构成授权或背书。使用前请自行核实来源及安全性，务必遵守原项目官网许可与相关法律法规；因下载、安装或使用第三方资源产生的风险、损失和索赔，由使用者自行承担，本人在法律允许范围内不承担责任。\n\n资源版权及许可归原作者或原项目所有。本库为个人非商业整理，不从中获利；如认为收录不当，或权利人不希望被收录，可通过 [GitHub Issues](https://github.com/znkucn/resource-library/issues) 联系本人移除。",
-  "updated_at": "2027-01-02T13:01:45+08:00",
+  "updated_at": "2027-01-02T14:11:07+08:00",
   "sections": [
     {
       "id": "software",
@@ -3188,6 +3188,266 @@
         "设计教程"
       ],
       "status": "active"
+    },
+    {
+      "id": "douyin-2027-01-02-beiyu-tab-motion",
+      "name": "六种高级感标签页切换：档案夹换页、分层转场、双栏接力、变焦换景、逐词交接、叠卡换位",
+      "section": "tutorials",
+      "subcategory": "UI 动效教程",
+      "description": "拆解档案夹换页、分层转场、双栏接力、变焦换景、逐词交接和叠卡换位六种标签页切换，并整理画面中的 AI 提示词与可复用节奏规律。",
+      "purpose": "做 Tabs、内容分类、商品/作品切换、图文详情和沉浸式专题页时，复用空间分层、固定画框、文字遮罩和卡片叠层等交互结构。",
+      "how_to_use": "先在交互 Demo 中点击标签体验六种换场，再按笔记中的原文提示词和实现要点交给 AI 或前端实现；生产环境需按真机性能、键盘操作和减少动态效果设置降级。",
+      "suitable_for": "移动端 App、响应式网页、设计系统、内容展示页、商品/房产/旅行/演出类界面，以及 AI 生成 UI 时的动效提示词。",
+      "not_suitable_for": "高密度后台表单、标签极少且无需转场的简单页面，以及不能承受模糊、3D 和大面积位移动画的低端设备场景。",
+      "source_type": "douyin_note",
+      "sync": "none",
+      "links": {
+        "original": "https://v.douyin.com/ItxBYMK1_zU/",
+        "note": "notes/douyin/2027-01-02-beiyu-tab-motion.md",
+        "demo": "https://znkucn.github.io/resource-library/demos/tab-motion.html"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "verified_at": "2027-01-02",
+      "tags": [
+        "UI动效",
+        "标签页",
+        "Tabs",
+        "交互设计",
+        "AI提示词",
+        "设计教程"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "mobaxterm",
+      "name": "MobaXterm",
+      "section": "software",
+      "subcategory": "远程工具",
+      "description": "Windows 平台的增强终端与远程工具箱，集成 SSH/SFTP、X11 服务器、RDP/VNC、串口和 Unix 命令。",
+      "purpose": "适合在 Windows 上连接 Linux 服务器、NAS、开发板或 AI 盒子，统一完成 SSH 终端、SFTP 文件传输、X11 转发和远程桌面。",
+      "how_to_use": "到官网下载 Home Edition，安装版和便携版按需选择；新建 SSH、SFTP、RDP、VNC 或串口会话即可使用。Home 版限 12 个会话、2 条 SSH 隧道、4 个宏；需要公司统一部署或解除限制时改用 Professional 版。",
+      "suitable_for": "个人运维、开发调试、Windows 连接 Linux/NAS/软路由、需要 X11 图形程序或串口终端的场景。",
+      "not_suitable_for": "公司内多用户共享安装或统一分发、超过 Home 版会话/隧道限制的团队环境，以及 macOS、Linux 桌面。",
+      "source_type": "official_site",
+      "sync": "none",
+      "links": {
+        "homepage": "https://mobaxterm.mobatek.net/",
+        "upstream": "https://mobaxterm.mobatek.net/features.html",
+        "releases": "https://mobaxterm.mobatek.net/download-home-edition.html",
+        "download": "https://download.mobatek.net/2672026112783353/MobaXterm_Installer_v26.7.zip",
+        "portable_download": "https://download.mobatek.net/2672026112783353/MobaXterm_Portable_v26.7.zip",
+        "license": "https://mobaxterm.mobatek.net/license.html"
+      },
+      "source_note": "2027-01-02 按官网、下载页与许可页核对收录；Home Edition 当前版本 v26.7（2026-12-11）。",
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T14:11:07+08:00",
+      "verified_at": "2027-01-02",
+      "license": "专有免费软件（MobaXterm Home Edition EULA）",
+      "license_note": "Home Edition 为免费闭源软件，仅允许个人从官网下载并自行安装；可在公司环境使用，但禁止公司内部分发或多用户共用同一安装。Professional 版按用户订阅（官网价 US$69 / €49 起，不含税），含公司内部部署、无限会话/隧道/宏。第三方组件另按其许可。",
+      "tags": [
+        "SSH",
+        "终端",
+        "SFTP",
+        "X11",
+        "远程桌面",
+        "Windows"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "filezilla",
+      "name": "FileZilla",
+      "section": "software",
+      "subcategory": "文件传输",
+      "description": "免费开源的跨平台 FTP/FTPS/SFTP 客户端，支持站点管理、队列传输和断点续传；同项目另有 FileZilla Server。",
+      "purpose": "在本地电脑与服务器、NAS、虚拟主机之间上传下载文件；需要自建 FTP/FTPS 服务时可用同项目的 FileZilla Server。",
+      "how_to_use": "从官网下载 FileZilla Client，按系统选择安装包；在站点管理器中填写主机、端口、协议（FTP/FTPS/SFTP）与账号或密钥后连接。只需服务端时另到官网下载 FileZilla Server。",
+      "suitable_for": "网站文件上传、服务器与 NAS 资料传输、需要 FTPS 或 SFTP 的跨平台办公和运维。",
+      "not_suitable_for": "需要 WebDAV、Amazon S3、OneDrive 等云存储协议时应使用 FileZilla Pro；不适用纯同步盘场景。",
+      "source_type": "official_site",
+      "sync": "none",
+      "links": {
+        "homepage": "https://filezilla-project.org/",
+        "upstream": "https://svn.filezilla-project.org/svn/FileZilla3/trunk",
+        "releases": "https://filezilla-project.org/download.php?type=client",
+        "server_download": "https://filezilla-project.org/download.php?type=server",
+        "source": "https://filezilla-project.org/sourcecode.php",
+        "docs": "https://wiki.filezilla-project.org/Documentation",
+        "license": "https://filezilla-project.org/license.php"
+      },
+      "source_note": "2027-01-02 按官网、下载页、许可页与源码页核对收录；FileZilla Client 当前稳定版 3.72.1，FileZilla Server 1.13.2。",
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T14:11:07+08:00",
+      "verified_at": "2027-01-02",
+      "license": "GPL-3.0-or-later",
+      "license_note": "FileZilla Client 为 GPL-3.0-or-later；FileZilla Server 为 AGPL-3.0-or-later；FileZilla Pro 为商业版本并适用单独条款。",
+      "tags": [
+        "FTP",
+        "SFTP",
+        "FTPS",
+        "文件传输",
+        "跨平台",
+        "开源"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "potplayer",
+      "name": "PotPlayer",
+      "section": "software",
+      "subcategory": "影音媒体",
+      "description": "Kakao 出品的 Windows 免费影音播放器，内置多种解码器，支持硬件加速、3D 播放和多种字幕格式。",
+      "purpose": "日常播放本地电影、剧集、课程视频和音乐，支持 DXVA、CUDA、QuickSync 硬解以及 SMI、SRT、ASS、SSA 等字幕。",
+      "how_to_use": "打开官网 potplayer.tv，按系统下载 x86、x64 或 ARM64 安装包并安装；需要扩展解码器或测试新功能时可了解 OpenCodec 与官网测试版。",
+      "suitable_for": "Windows 桌面影音播放、本地高清/4K 视频、课程与会议录像回放、需要丰富字幕与画面调节的场景。",
+      "not_suitable_for": "macOS、Linux、Android 或 iOS 设备（官网仅提供 Windows 安装包）；对外分发安装包或把播放器本身用于商业服务需先确认 Kakao 许可。",
+      "source_type": "official_site",
+      "sync": "none",
+      "links": {
+        "homepage": "https://potplayer.tv/",
+        "releases": "https://potplayer.tv/?sub=download",
+        "download": "https://t1.kakaocdn.net/potplayer/PotPlayer/Version/Latest/PotPlayerSetup64.exe",
+        "download_x86": "https://t1.kakaocdn.net/potplayer/PotPlayer/Version/Latest/PotPlayerSetup.exe",
+        "download_arm64": "https://t1.kakaocdn.net/potplayer/PotPlayer/Version/Latest/PotPlayerSetupARM64.exe",
+        "license": "https://potplayer.tv/publicRelation"
+      },
+      "source_note": "2027-01-02 按 Kakao 全球官网 potplayer.tv 与 EULA 核对收录；官网提供 x86、x64、ARM64 安装包。",
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T14:11:07+08:00",
+      "verified_at": "2027-01-02",
+      "license": "专有免费软件（PotPlayer EULA）",
+      "license_note": "Kakao 提供的免费闭源软件；个人可在家庭、单位、学校等场所免费安装用于播放媒体文件，不得反编译、重新分发或未经许可用该软件提供商业服务。",
+      "tags": [
+        "播放器",
+        "影音",
+        "Windows",
+        "硬件加速",
+        "字幕"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "motrix",
+      "name": "Motrix",
+      "section": "software",
+      "subcategory": "下载工具",
+      "description": "基于 aria2 的开源全能下载管理器，支持 HTTP、FTP、BitTorrent 与磁力链，含桌面版和面向 NAS 的 Server/Web 版。",
+      "purpose": "统一管理多任务下载、BT 做种、速度限制和浏览器接管，也可在 NAS 或家庭服务器上以 Docker 无界面运行。",
+      "how_to_use": "桌面端从 GitHub Releases 下载 Windows/macOS/Linux 安装包，或访问 motrix.app；NAS/服务器使用 Docker 镜像 motrixapp/motrix-server；从 v1 升级到 v2 前先备份配置与下载任务。",
+      "suitable_for": "需要 HTTP/BT/磁力链统一下载、NAS 远程离线下载、浏览器接管下载的桌面或家庭服务器场景。",
+      "not_suitable_for": "Windows 安装包和 ZIP 未签名，可能触发 SmartScreen，应从官方 Releases 下载并核对来源；对 Electron 资源占用敏感的低配设备需评估。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "homepage": "https://motrix.app/",
+        "upstream": "https://github.com/agalwood/Motrix",
+        "releases": "https://github.com/agalwood/Motrix/releases"
+      },
+      "source_note": "2027-01-02 按官网与 GitHub 仓库核对收录；当前最新版 Motrix 2.7.3（2026-12-30）。",
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T14:11:07+08:00",
+      "verified_at": "2027-01-02",
+      "license": "MIT",
+      "license_note": "项目源码为 MIT；内置 aria2 为 GPL-2.0-or-later，部分图标与第三方素材不在 MIT 范围内，详见仓库 THIRD_PARTY_NOTICES.md。",
+      "tags": [
+        "下载工具",
+        "aria2",
+        "BitTorrent",
+        "磁力链",
+        "NAS",
+        "Docker"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "agalwood/Motrix",
+        "html_url": "https://github.com/agalwood/Motrix",
+        "description": "A full-featured download manager.",
+        "stars": 60363,
+        "forks": 5273,
+        "open_issues": 178,
+        "pushed_at": "2026-12-30T15:59:22Z",
+        "updated_at": "2027-01-02T05:43:49Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "MIT",
+        "language": "TypeScript",
+        "latest_commit": {
+          "sha": "cb573249a6e9c86d9f99b342bb532d8648cb5c74",
+          "date": "2026-12-30T15:59:22Z",
+          "message": "fix(add-task): import curl commands with grouped short options (#2692)"
+        },
+        "latest_release": {
+          "tag_name": "v2.7.3",
+          "name": "v2.7.3",
+          "published_at": "2026-12-30T06:08:02Z",
+          "html_url": "https://github.com/agalwood/Motrix/releases/tag/v2.7.3"
+        }
+      }
+    },
+    {
+      "id": "7zip",
+      "name": "7-Zip",
+      "section": "software",
+      "subcategory": "系统工具",
+      "description": "高压缩比的开源文件归档工具，支持 7z、ZIP、TAR、ISO 等格式，提供 Windows 图形版和 Linux/macOS 命令行版。",
+      "purpose": "日常压缩解压、分卷归档、AES-256 加密、查看与提取 ISO/镜像及多种冷门格式。",
+      "how_to_use": "Windows 从官网下载 x64、ARM64 或 x86 安装包；Linux 与 macOS 可在下载页选择对应的命令行版本；命令行程序通常为 7z 或 7zz。",
+      "suitable_for": "Windows 办公、工程资料归档、NAS/服务器命令行压缩解压、商用环境（可免费使用）。",
+      "not_suitable_for": "需要创建 RAR 压缩包（7-Zip 仅支持解压 RAR）；需要 macOS 原生图形界面的场景（官方 macOS 版为命令行）。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "homepage": "https://www.7-zip.org/",
+        "upstream": "https://github.com/ip7z/7zip",
+        "releases": "https://github.com/ip7z/7zip/releases",
+        "download": "https://www.7-zip.org/download.html",
+        "license": "https://www.7-zip.org/license.txt"
+      },
+      "source_note": "2027-01-02 按官网、GitHub 发布页与许可文件核对收录；Windows 版 26.07（2026-12-29）。",
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T14:11:07+08:00",
+      "verified_at": "2027-01-02",
+      "license": "LGPL-2.1-or-later（含 unRAR 限制）",
+      "license_note": "大部分代码为 GNU LGPL；部分为 BSD-3-Clause、BSD-2-Clause 或公有领域；RAR 相关代码带 unRAR 限制，仅允许解压 RAR。可在任何计算机包括商业环境中免费使用。",
+      "tags": [
+        "压缩",
+        "归档",
+        "7z",
+        "开源",
+        "跨平台"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "ip7z/7zip",
+        "html_url": "https://github.com/ip7z/7zip",
+        "description": "7-Zip",
+        "stars": 4993,
+        "forks": 572,
+        "open_issues": 252,
+        "pushed_at": "2026-12-30T09:23:12Z",
+        "updated_at": "2027-01-02T06:08:48Z",
+        "archived": false,
+        "default_branch": "main",
+        "license": "LGPL-2.1-or-later",
+        "language": "C++",
+        "latest_commit": {
+          "sha": "c1cca6e5e2f62b5db537c5ab7c2d918e6718cc9b",
+          "date": "2026-12-30T09:22:18Z",
+          "message": "26.07"
+        },
+        "latest_release": {
+          "tag_name": "26.07",
+          "name": "7-Zip 26.07",
+          "published_at": "2026-12-30T09:41:44Z",
+          "html_url": "https://github.com/ip7z/7zip/releases/tag/26.07"
+        }
+      }
     }
   ]
 }

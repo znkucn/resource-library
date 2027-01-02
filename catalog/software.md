@@ -4,7 +4,7 @@
 
 [← 返回总目录](../README.md)
 
-共 **35** 个资源。
+共 **40** 个资源。
 
 ## 资源速览
 
@@ -45,6 +45,11 @@
 | **AppFlowy** | 2027-01-02 | 未标注 | 适合希望数据自控的文档与项目管理；自托管协同、备份和权限需要单独运维。 | [项目地址](https://github.com/AppFlowy-IO/AppFlowy) |
 | **MoneyPrinterTurbo** | 2027-01-02 | 未标注 | 适合研究短视频自动化生产流程；素材授权、平台规则、配音版权和内容真实性需自行把关。 | [项目地址](https://github.com/harry0703/MoneyPrinterTurbo) |
 | **DeepTutor** | 2027-01-02 | 未标注 | 适合围绕自有学习资料搭建辅导原型；学习效果和资料版权需自行评估，不替代正式教学判断。 | [项目地址](https://github.com/HKUDS/DeepTutor) |
+| **MobaXterm** | 2027-01-02 | 专有免费软件（MobaXterm Home Edition EULA） | 适合在 Windows 上连接 Linux 服务器、NAS、开发板或 AI 盒子，统一完成 SSH 终端、SFTP 文件传输、X11 转发和远程桌面。 | [官网](https://mobaxterm.mobatek.net/) |
+| **FileZilla** | 2027-01-02 | GPL-3.0-or-later | 在本地电脑与服务器、NAS、虚拟主机之间上传下载文件；需要自建 FTP/FTPS 服务时可用同项目的 FileZilla Server。 | [官网](https://filezilla-project.org/) |
+| **PotPlayer** | 2027-01-02 | 专有免费软件（PotPlayer EULA） | 日常播放本地电影、剧集、课程视频和音乐，支持 DXVA、CUDA、QuickSync 硬解以及 SMI、SRT、ASS、SSA 等字幕。 | [官网](https://potplayer.tv/) |
+| **Motrix** | 2027-01-02 | MIT | 统一管理多任务下载、BT 做种、速度限制和浏览器接管，也可在 NAS 或家庭服务器上以 Docker 无界面运行。 | [官网](https://motrix.app/) |
+| **7-Zip** | 2027-01-02 | LGPL-2.1-or-later（含 unRAR 限制） | 日常压缩解压、分卷归档、AES-256 加密、查看与提取 ISO/镜像及多种冷门格式。 | [官网](https://www.7-zip.org/) |
 
 ## 详细说明
 
@@ -230,7 +235,7 @@
 - **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2027-01-01 · 最后检查 2027-01-02
 - **标签**：Cursor、插件规范、Agent Skills、pstack、开发工具
 
-## 影音媒体（2）
+## 影音媒体（3）
 
 ### Hyperframes
 
@@ -263,7 +268,23 @@
 - **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-31 · 最后检查 2027-01-01
 - **标签**：视频切片、字幕、本地优先
 
-## 远程工具（1）
+### PotPlayer
+
+- **一句话**：Kakao 出品的 Windows 免费影音播放器，内置多种解码器，支持硬件加速、3D 播放和多种字幕格式。
+- **能做什么 / 干什么用**：日常播放本地电影、剧集、课程视频和音乐，支持 DXVA、CUDA、QuickSync 硬解以及 SMI、SRT、ASS、SSA 等字幕。
+- **怎么用**：打开官网 potplayer.tv，按系统下载 x86、x64 或 ARM64 安装包并安装；需要扩展解码器或测试新功能时可了解 OpenCodec 与官网测试版。
+- **适合场景**：Windows 桌面影音播放、本地高清/4K 视频、课程与会议录像回放、需要丰富字幕与画面调节的场景。
+- **不适合场景**：macOS、Linux、Android 或 iOS 设备（官网仅提供 Windows 安装包）；对外分发安装包或把播放器本身用于商业服务需先确认 Kakao 许可。
+- **来源类型**：官方网站
+- **官网 / 首页**：https://potplayer.tv/
+- **版本 / 下载入口**：https://potplayer.tv/?sub=download
+- **下载地址**：https://t1.kakaocdn.net/potplayer/PotPlayer/Version/Latest/PotPlayerSetup64.exe
+- **许可**：专有免费软件（PotPlayer EULA）
+- **许可说明**：Kakao 提供的免费闭源软件；个人可在家庭、单位、学校等场所免费安装用于播放媒体文件，不得反编译、重新分发或未经许可用该软件提供商业服务。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 — · 最后检查 2027-01-02
+- **标签**：播放器、影音、Windows、硬件加速、字幕
+
+## 远程工具（2）
 
 ### CrossDesk
 
@@ -280,6 +301,23 @@
 - **许可**：GPL-3.0
 - **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 2027-01-01
 - **标签**：远程桌面、跨平台、MCP
+
+### MobaXterm
+
+- **一句话**：Windows 平台的增强终端与远程工具箱，集成 SSH/SFTP、X11 服务器、RDP/VNC、串口和 Unix 命令。
+- **能做什么 / 干什么用**：适合在 Windows 上连接 Linux 服务器、NAS、开发板或 AI 盒子，统一完成 SSH 终端、SFTP 文件传输、X11 转发和远程桌面。
+- **怎么用**：到官网下载 Home Edition，安装版和便携版按需选择；新建 SSH、SFTP、RDP、VNC 或串口会话即可使用。Home 版限 12 个会话、2 条 SSH 隧道、4 个宏；需要公司统一部署或解除限制时改用 Professional 版。
+- **适合场景**：个人运维、开发调试、Windows 连接 Linux/NAS/软路由、需要 X11 图形程序或串口终端的场景。
+- **不适合场景**：公司内多用户共享安装或统一分发、超过 Home 版会话/隧道限制的团队环境，以及 macOS、Linux 桌面。
+- **来源类型**：官方网站
+- **官网 / 首页**：https://mobaxterm.mobatek.net/
+- **来源 / 更新源**：https://mobaxterm.mobatek.net/features.html
+- **版本 / 下载入口**：https://mobaxterm.mobatek.net/download-home-edition.html
+- **下载地址**：https://download.mobatek.net/2672026112783353/MobaXterm_Installer_v26.7.zip
+- **许可**：专有免费软件（MobaXterm Home Edition EULA）
+- **许可说明**：Home Edition 为免费闭源软件，仅允许个人从官网下载并自行安装；可在公司环境使用，但禁止公司内部分发或多用户共用同一安装。Professional 版按用户订阅（官网价 US$69 / €49 起，不含税），含公司内部部署、无限会话/隧道/宏。第三方组件另按其许可。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 — · 最后检查 2027-01-02
+- **标签**：SSH、终端、SFTP、X11、远程桌面、Windows
 
 ## 应用管理（1）
 
@@ -601,3 +639,60 @@
 - **许可说明**：本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。
 - **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 — · 最后检查 2027-01-02
 - **标签**：内容与学习、开源项目、2026 年终盘点
+
+## 文件传输（1）
+
+### FileZilla
+
+- **一句话**：免费开源的跨平台 FTP/FTPS/SFTP 客户端，支持站点管理、队列传输和断点续传；同项目另有 FileZilla Server。
+- **能做什么 / 干什么用**：在本地电脑与服务器、NAS、虚拟主机之间上传下载文件；需要自建 FTP/FTPS 服务时可用同项目的 FileZilla Server。
+- **怎么用**：从官网下载 FileZilla Client，按系统选择安装包；在站点管理器中填写主机、端口、协议（FTP/FTPS/SFTP）与账号或密钥后连接。只需服务端时另到官网下载 FileZilla Server。
+- **适合场景**：网站文件上传、服务器与 NAS 资料传输、需要 FTPS 或 SFTP 的跨平台办公和运维。
+- **不适合场景**：需要 WebDAV、Amazon S3、OneDrive 等云存储协议时应使用 FileZilla Pro；不适用纯同步盘场景。
+- **来源类型**：官方网站
+- **官网 / 首页**：https://filezilla-project.org/
+- **来源 / 更新源**：https://svn.filezilla-project.org/svn/FileZilla3/trunk
+- **版本 / 下载入口**：https://filezilla-project.org/download.php?type=client
+- **许可**：GPL-3.0-or-later
+- **许可说明**：FileZilla Client 为 GPL-3.0-or-later；FileZilla Server 为 AGPL-3.0-or-later；FileZilla Pro 为商业版本并适用单独条款。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 — · 最后检查 2027-01-02
+- **标签**：FTP、SFTP、FTPS、文件传输、跨平台、开源
+
+## 下载工具（1）
+
+### Motrix
+
+- **一句话**：基于 aria2 的开源全能下载管理器，支持 HTTP、FTP、BitTorrent 与磁力链，含桌面版和面向 NAS 的 Server/Web 版。
+- **能做什么 / 干什么用**：统一管理多任务下载、BT 做种、速度限制和浏览器接管，也可在 NAS 或家庭服务器上以 Docker 无界面运行。
+- **怎么用**：桌面端从 GitHub Releases 下载 Windows/macOS/Linux 安装包，或访问 motrix.app；NAS/服务器使用 Docker 镜像 motrixapp/motrix-server；从 v1 升级到 v2 前先备份配置与下载任务。
+- **适合场景**：需要 HTTP/BT/磁力链统一下载、NAS 远程离线下载、浏览器接管下载的桌面或家庭服务器场景。
+- **不适合场景**：Windows 安装包和 ZIP 未签名，可能触发 SmartScreen，应从官方 Releases 下载并核对来源；对 Electron 资源占用敏感的低配设备需评估。
+- **来源类型**：GitHub 项目
+- **官网 / 首页**：https://motrix.app/
+- **来源 / 更新源**：https://github.com/agalwood/Motrix
+- **版本 / 下载入口**：https://github.com/agalwood/Motrix/releases
+- **最新 Release**：`v2.7.3`（2026-12-30）
+- **许可**：MIT
+- **许可说明**：项目源码为 MIT；内置 aria2 为 GPL-2.0-or-later，部分图标与第三方素材不在 MIT 范围内，详见仓库 THIRD_PARTY_NOTICES.md。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2026-12-30 · 最后检查 2027-01-02
+- **标签**：下载工具、aria2、BitTorrent、磁力链、NAS、Docker
+
+## 系统工具（1）
+
+### 7-Zip
+
+- **一句话**：高压缩比的开源文件归档工具，支持 7z、ZIP、TAR、ISO 等格式，提供 Windows 图形版和 Linux/macOS 命令行版。
+- **能做什么 / 干什么用**：日常压缩解压、分卷归档、AES-256 加密、查看与提取 ISO/镜像及多种冷门格式。
+- **怎么用**：Windows 从官网下载 x64、ARM64 或 x86 安装包；Linux 与 macOS 可在下载页选择对应的命令行版本；命令行程序通常为 7z 或 7zz。
+- **适合场景**：Windows 办公、工程资料归档、NAS/服务器命令行压缩解压、商用环境（可免费使用）。
+- **不适合场景**：需要创建 RAR 压缩包（7-Zip 仅支持解压 RAR）；需要 macOS 原生图形界面的场景（官方 macOS 版为命令行）。
+- **来源类型**：GitHub 项目
+- **官网 / 首页**：https://www.7-zip.org/
+- **来源 / 更新源**：https://github.com/ip7z/7zip
+- **版本 / 下载入口**：https://github.com/ip7z/7zip/releases
+- **下载地址**：https://www.7-zip.org/download.html
+- **最新 Release**：`26.07`（2026-12-30）
+- **许可**：LGPL-2.1-or-later（含 unRAR 限制）
+- **许可说明**：大部分代码为 GNU LGPL；部分为 BSD-3-Clause、BSD-2-Clause 或公有领域；RAR 相关代码带 unRAR 限制，仅允许解压 RAR。可在任何计算机包括商业环境中免费使用。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2026-12-30 · 最后检查 2027-01-02
+- **标签**：压缩、归档、7z、开源、跨平台

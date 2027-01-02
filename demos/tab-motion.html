@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>标签页切换动效实验室</title>
+<style>
+  :root {
+    --paper: #f4f0e8;
+    --card: rgba(255,255,255,.80);
+    --ink: #202124;
+    --muted: #6f685f;
+    --line: rgba(32,33,36,.10);
+    --shadow: 0 18px 48px rgba(70,50,28,.12);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 8% -8%, rgba(31,122,77,.14), transparent 30rem),
+      radial-gradient(circle at 96% 0%, rgba(214,120,54,.16), transparent 28rem),
+      var(--paper);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; }
+  .page { width: min(1120px, calc(100% - 28px)); margin: 0 auto; padding: 42px 0 68px; }
+  .kicker { margin: 0 0 10px; color: #176b43; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+  h1 { margin: 0; font-size: clamp(32px, 5.2vw, 56px); line-height: 1.02; letter-spacing: -.04em; }
+  .lead { max-width: 780px; margin: 14px 0 0; color: var(--muted); font-size: 15px; line-height: 1.85; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+  .reset { border: 0; border-radius: 999px; padding: 10px 18px; background: var(--ink); color: #fff; cursor: pointer; transition: transform .2s var(--ease), background .2s var(--ease); }
+  .reset:hover { background: #176b43; transform: translateY(-1px); }
+  .hint { color: var(--muted); font-size: 13px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; margin-top: 28px; }
+  .card { padding: 18px 16px 15px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); box-shadow: var(--shadow); backdrop-filter: blur(8px); }
+  .card-head { display: flex; align-items: baseline; gap: 10px; }
+  .num { color: var(--accent); font-size: 12px; font-weight: 900; letter-spacing: .12em; }
+  h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+  .prompt { margin: 10px 0 12px; padding: 10px 12px; border-left: 3px solid color-mix(in srgb, var(--accent) 70%, white); border-radius: 0 10px 10px 0; background: rgba(255,255,255,.58); color: #4f4a43; font-size: 12.5px; line-height: 1.65; white-space: pre-line; }
+  .stage { position: relative; height: 262px; border-radius: 17px; overflow: hidden; background: #ebe4d8; }
+  .tabbar { position: relative; z-index: 5; display: flex; gap: 4px; padding: 10px 10px 0; }
+  .tab {
+    appearance: none; border: 0; cursor: pointer; padding: 8px 13px 9px; border-radius: 11px 11px 0 0;
+    color: rgba(32,33,36,.58); background: transparent; font-size: 12.5px; font-weight: 750;
+    transition: color .2s var(--ease), background .2s var(--ease), transform .2s var(--ease);
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--ink); background: rgba(255,255,255,.72); box-shadow: 0 -4px 14px rgba(50,35,20,.06); }
+  .viewport { position: absolute; left: 10px; right: 10px; top: 43px; bottom: 10px; border-radius: 14px; overflow: hidden; }
+  .panel-layer { position: absolute; inset: 0; }
+  .panel { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+  .panel.is-active { opacity: 1; }
+  .panel > * { position: relative; width: 100%; height: 100%; }
+  .copy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; }
+  .copy { border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; background: rgba(255,255,255,.7); color: #3d3a35; font-size: 12px; cursor: pointer; transition: all .2s var(--ease); }
+  .copy:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .scene-tag { color: #8a8378; font-size: 11.5px; }
+
+  /* 01 档案夹 */
+  .folder-stage { background: #e9e2d5; }
+  .folder-stage .tabbar { padding-left: 18px; padding-right: 18px; }
+  .folder-stage .tab { border-radius: 12px 12px 0 0; }
+  .folder-stage .tab.active { color: #fff; }
+  .folder-stage .tab[data-i="0"].active { background: #173f32; }
+  .folder-stage .tab[data-i="1"].active { background: #72d6bd; color: #123b32; }
+  .folder-stage .tab[data-i="2"].active { background: #d9ed83; color: #263819; }
+  .folder-stage .viewport { top: 42px; left: 14px; right: 14px; bottom: 14px; border-radius: 4px 14px 14px 14px; }
+  .folder-panel { padding: 18px; color: #fff; }
+  .folder-panel.c0 { background: linear-gradient(135deg,#123f34,#1e6b54); }
+  .folder-panel.c1 { background: linear-gradient(135deg,#173d46,#245b72); }
+  .folder-panel.c2 { background: linear-gradient(135deg,#e7e7b4,#d7e982); color: #263318; }
+  .f-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 14px; height: 100%; }
+  .f-index { font-size: 10px; letter-spacing: .16em; opacity: .68; }
+  .f-title { margin: 12px 0 7px; font-size: clamp(22px,2.2vw,30px); line-height: 1.08; letter-spacing: -.04em; }
+  .f-desc { margin: 0; font-size: 12px; line-height: 1.7; opacity: .82; }
+  .f-poster { border-radius: 10px; position: relative; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+  .f-poster::before, .f-poster::after { content:""; position:absolute; }
+  .f-poster .sun { position:absolute; width: 46px; height:46px; border-radius:50%; right: 24px; top: 24px; background:#e85d45; }
+  .f-poster .hill { position:absolute; left:-10%; right:-10%; bottom:-24px; height: 70%; border-radius: 50% 50% 0 0; background: rgba(255,255,255,.72); }
+  .f-poster.p1 { background: linear-gradient(160deg,#172452,#4a55c8 58%,#e86a33); }
+  .f-poster.p1 .hill { background: repeating-radial-gradient(circle at 70% 120%, transparent 0 8px, rgba(255,255,255,.55) 9px 11px); }
+  .f-poster.p2 { background: #f3e6c8; }
+  .f-poster.p2 .flower { position:absolute; width:70px; height:70px; left:50%; top:46%; transform:translate(-50%,-50%); }
+  .f-poster.p2 .flower::before { content:""; position:absolute; inset:0; border-radius:50%; background: radial-gradient(circle,#d83b32 0 34%, transparent 35%), conic-gradient(from 0deg,#d83b32 0 20deg,transparent 20deg 60deg,#d83b32 60deg 80deg,transparent 80deg 120deg,#d83b32 120deg 140deg,transparent 140deg 180deg,#d83b32 180deg 200deg,transparent 200deg 240deg,#d83b32 240deg 260deg,transparent 260deg 300deg,#d83b32 300deg 320deg,transparent 320deg); }
+  .f-poster.p2 .leaf { position:absolute; width:42px; height:24px; border-radius:100% 0 100% 0; background:#173f32; bottom:34px; }
+  .f-poster.p2 .leaf.l1 { left:34%; transform:rotate(24deg); }
+  .f-poster.p2 .leaf.l2 { right:28%; transform:scaleX(-1) rotate(24deg); }
+  .folder-panel.is-enter .rise { animation: rise .48s var(--ease) both; }
+  .folder-panel.is-enter .rise:nth-child(2) { animation-delay: .07s; }
+  .folder-panel.is-enter .rise:nth-child(3) { animation-delay: .14s; }
+  .folder-panel.is-enter .f-poster { animation: posterDown .58s var(--ease) .08s both; transform-origin: top; }
+  .folder-panel.is-leave { animation: folderOut .22s ease-in both; }
+  @keyframes rise { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform:none; } }
+  @keyframes posterDown { from { opacity:0; transform: scaleY(.72) translateY(-12px); } to { opacity:1; transform:none; } }
+  @keyframes folderOut { to { opacity:0; transform: scale(.96) translateY(7px); } }
+
+  /* 02 分层 */
+  .layers-stage { background:#111318; color:#fff; }
+  .layers-stage .tab { color: rgba(255,255,255,.56); }
+  .layers-stage .tab.active { color:#fff; background: rgba(255,255,255,.10); }
+  .layers-stage .viewport { background: linear-gradient(145deg,#171a21,#08090c); }
+  .layer-panel { padding: 17px; }
+  .space-word { position:absolute; right:-8px; top:34px; font-size:86px; line-height:1; font-weight:950; letter-spacing:-.06em; color: rgba(255,255,255,.075); white-space:nowrap; }
+  .l-copy { position:relative; z-index:2; width:52%; }
+  .l-kicker { font-size:10px; color:#f07842; letter-spacing:.14em; }
+  .l-title { margin:8px 0 5px; font-size:25px; letter-spacing:-.03em; }
+  .l-sub { color: rgba(255,255,255,.58); font-size:11.5px; line-height:1.65; }
+  .l-object { position:absolute; right:24px; top:52px; width:128px; height:104px; }
+  .sat-body { position:absolute; left:50%; top:50%; width:42px; height:38px; margin:-19px 0 0 -21px; border-radius:9px; background:linear-gradient(135deg,#f1eee6,#aeb7c2); box-shadow: inset 0 0 0 1px rgba(0,0,0,.18); }
+  .sat-wing { position:absolute; top:50%; width:48px; height:30px; margin-top:-15px; border:2px solid #9fc7ff; background:repeating-linear-gradient(90deg,rgba(80,140,230,.75) 0 8px,rgba(180,220,255,.35) 8px 10px); }
+  .sat-wing.left { left:0; } .sat-wing.right { right:0; }
+  .dish { position:absolute; left:50%; top:18px; width:86px; height:54px; margin-left:-43px; border-radius:50% 50% 18% 18%; background:linear-gradient(180deg,#f5f1e8,#9da4ad); transform:perspective(160px) rotateX(28deg); }
+  .dish::after { content:""; position:absolute; left:50%; top:50%; width:5px; height:34px; background:#d7d2c8; transform-origin:bottom; transform:translate(-50%,-100%) rotate(24deg); border-radius:4px; }
+  .lander { position:absolute; left:34px; top:30px; width:72px; height:62px; }
+  .lander .body { position:absolute; left:18px; top:8px; width:38px; height:30px; border-radius:7px; background:linear-gradient(135deg,#e8b45c,#8a5b24); }
+  .lander .leg { position:absolute; top:34px; width:3px; height:30px; background:#c9c3b7; transform-origin:top; }
+  .lander .leg.a { left:18px; transform:rotate(24deg); } .lander .leg.b { right:18px; transform:rotate(-24deg); }
+  .layer-panel.is-enter .l-object { animation: objectIn .58s var(--ease) both; }
+  .layer-panel.is-enter .space-word { animation: wordLate .62s var(--ease) .10s both; }
+  .layer-panel.is-enter .line { animation: rise .45s var(--ease) both; }
+  .layer-panel.is-enter .line:nth-child(2) { animation-delay:.06s; } .layer-panel.is-enter .line:nth-child(3) { animation-delay:.12s; }
+  .layer-panel.is-leave { animation: layerOut .24s ease-in both; }
+  @keyframes objectIn { from { opacity:0; transform: translateX(54px) rotate(14deg) scale(.9); } to { opacity:1; transform:none; } }
+  @keyframes wordLate { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform:none; } }
+  @keyframes layerOut { to { opacity:0; transform: translateX(-34px) scale(.985); } }
+
+  /* 03 双栏 */
+  .dual-stage { background:#f2ede4; }
+  .dual-panel { display:grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); background:#fbf8f1; }
+  .dual-info { min-width:0; padding:16px 11px; }
+  .d-index { color:#b36a32; font-size:10px; font-weight:800; letter-spacing:.12em; }
+  .d-title { margin:10px 0 8px; font-size:21px; line-height:1.12; letter-spacing:-.04em; white-space:nowrap; }
+  .d-desc { color:#777066; font-size:11.5px; line-height:1.7; }
+  .d-meta { margin-top:15px; display:flex; gap:14px; color:#302d28; font-size:12.5px; font-weight:800; white-space:nowrap; }
+  .d-photo-frame { min-width:0; margin:10px 10px 10px 0; border-radius:11px; overflow:hidden; position:relative; background:#ddd4c6; }
+  .d-photo { position:absolute; inset:0; background:linear-gradient(145deg,#d8d1c4,#8f8a80); }
+  .d-photo::before { content:""; position:absolute; left:16%; right:16%; top:14%; height:38%; border:5px solid rgba(255,255,255,.55); border-bottom:0; background:linear-gradient(180deg,rgba(180,210,220,.8),rgba(255,255,255,.18)); }
+  .d-photo::after { content:""; position:absolute; left:0; right:0; bottom:0; height:34%; background:linear-gradient(180deg,#8b7662,#4d4036); }
+  .dual-panel.is-enter .d-photo { animation: photoPush .58s var(--ease) both; }
+  .dual-panel.is-enter .line { animation: rise .46s var(--ease) both; }
+  .dual-panel.is-enter .line:nth-child(2){animation-delay:.07s}.dual-panel.is-enter .line:nth-child(3){animation-delay:.14s}.dual-panel.is-enter .line:nth-child(4){animation-delay:.21s}
+  .dual-panel.is-leave { animation: dualOut .22s ease-in both; }
+  @keyframes photoPush { from { transform: translateY(104%); } to { transform:none; } }
+  @keyframes dualOut { to { opacity:0; transform: translateY(-10px); } }
+
+  /* 04 变焦 */
+  .zoom-stage { background:#0e2b2a; }
+  .zoom-panel { color:#fff; padding:20px; display:flex; flex-direction:column; justify-content:flex-end; }
+  .zoom-panel::before { content:""; position:absolute; inset:0; background:var(--bg); }
+  .zoom-panel::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.62)); }
+  .z-top { position:relative; z-index:2; margin-bottom:auto; display:flex; justify-content:space-between; font-size:11px; opacity:.86; }
+  .z-title { position:relative; z-index:2; margin:0; font-size:34px; letter-spacing:-.05em; text-shadow:0 4px 18px rgba(0,0,0,.3); }
+  .z-desc { position:relative; z-index:2; margin-top:7px; font-size:12.5px; opacity:.88; }
+  .zoom-panel.is-enter { animation: focusIn .62s var(--ease) both; }
+  .zoom-panel.is-enter .z-title, .zoom-panel.is-enter .z-desc, .zoom-panel.is-enter .z-top { animation: rise .5s var(--ease) .08s both; }
+  .zoom-panel.is-leave { animation: focusOut .28s ease-in both; }
+  @keyframes focusIn { from { opacity:0; filter: blur(12px); transform: scale(1.08); } to { opacity:1; filter:blur(0); transform:scale(1); } }
+  @keyframes focusOut { to { opacity:0; filter:blur(10px); transform:scale(1.08); } }
+
+  /* 05 逐词 */
+  .words-stage { background:#f3e7c8; }
+  .words-panel { padding:18px 20px; color:#241b22; }
+  .words-panel.c0 { background:#f3c84b; } .words-panel.c1 { background:#4b1738; color:#fff; } .words-panel.c2 { background:#2349d8; color:#fff; }
+  .w-kicker { display:flex; justify-content:space-between; font-size:11px; opacity:.72; }
+  .w-date { margin-top:18px; font-weight:800; font-size:13px; }
+  .w-mask { display:block; overflow:hidden; padding-bottom:2px; }
+  .w-line { display:block; font-size:clamp(25px,2.6vw,34px); line-height:1.16; font-weight:950; letter-spacing:-.04em; }
+  .w-place { margin-top:14px; font-size:12px; opacity:.78; }
+  .words-panel.is-enter .w-line { animation: wordUp .52s var(--ease) both; }
+  .words-panel.is-enter .w-mask:nth-child(1) .w-line { animation-delay:.05s; }
+  .words-panel.is-enter .w-mask:nth-child(2) .w-line { animation-delay:.13s; }
+  .words-panel.is-leave .w-line { animation: wordOut .2s ease-in both; }
+  @keyframes wordUp { from { transform: translateY(112%); } to { transform:none; } }
+  @keyframes wordOut { to { transform: translateY(-112%); } }
+
+  /* 06 叠卡 */
+  .stack-stage { background:#e8e1d6; }
+  .stack-stage .viewport { top:42px; }
+  .stack-panel { padding:14px; }
+  .stack-card { position:relative; height:100%; border-radius:13px; background:#fff; box-shadow:0 12px 28px rgba(60,45,30,.18); display:grid; grid-template-columns: 1.05fr .95fr; gap:10px; padding:14px; }
+  .stack-card::before, .stack-card::after { content:""; position:absolute; inset:0; border-radius:13px; background:rgba(255,255,255,.55); z-index:-1; }
+  .stack-card::before { transform: translateY(8px) scale(.975); }
+  .stack-card::after { transform: translateY(15px) scale(.95); background:rgba(255,255,255,.32); }
+  .s-index { color:#d44936; font-size:11px; font-weight:900; }
+  .s-title { margin:8px 0 3px; font-size:23px; letter-spacing:-.04em; }
+  .s-en { color:#d44936; font-size:11px; font-weight:800; }
+  .s-desc { margin-top:12px; color:#70685f; font-size:12px; line-height:1.7; }
+  .s-photo { border-radius:10px; background:linear-gradient(145deg,#e7e1d8,#8d877e); position:relative; overflow:hidden; }
+  .camera { position:absolute; left:50%; top:50%; width:82px; height:54px; transform:translate(-50%,-50%); border-radius:9px; background:#202124; box-shadow: inset 0 0 0 3px rgba(255,255,255,.12); }
+  .camera::before { content:""; position:absolute; width:30px; height:30px; border-radius:50%; right:9px; top:12px; background:radial-gradient(circle,#9fb6c9 0 18%,#111 19% 42%,#555 43% 55%,#0b0b0c 56%); }
+  .camera::after { content:""; position:absolute; left:12px; top:13px; width:18px; height:10px; border-radius:3px; background:#d8d2c8; }
+  .stack-panel.is-enter .stack-card { animation: stackRise .55s var(--ease) both; }
+  .stack-panel.is-leave .stack-card { animation: stackSpinOut .28s ease-in both; }
+  @keyframes stackRise { from { opacity:0; transform: translateY(28px) scale(.95); } to { opacity:1; transform:none; } }
+  @keyframes stackSpinOut { to { opacity:0; transform: translateX(-120%) rotate(-13deg) scale(.92); } }
+
+  @media (max-width: 680px) {
+    .page { padding-top: 28px; }
+    .stage { height: 270px; }
+    .grid { grid-template-columns: 1fr; }
+    .space-word { font-size:64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+    .panel { opacity:1; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <p class="kicker">动廊图鉴 · INTERACTION / TABS</p>
+    <h1>标签页切换动效实验室</h1>
+    <p class="lead">把 BeiYu 北煜视频中的六种标签页换场重绘为可点击 Demo：档案夹换页、分层转场、双栏接力、变焦换景、逐词交接和叠卡换位。所有图形均为原创 CSS 示意，不包含原视频截帧。</p>
+    <div class="hero-actions">
+      <button class="reset" id="reset" type="button">全部回到第一项</button>
+      <span class="hint">点击每个演示顶部的标签，观察主物体、背景字和文字的节奏差。</span>
+    </div>
+  </header>
+  <section class="grid" id="grid" aria-label="六种标签页切换动效"></section>
+</main>
+
+<script>
+const DATA = [
+  {
+    id: 'folder', no: '01', title: '档案夹换页', accent: '#176b43', scene: '设计作品集',
+    prompt: '点开新档案夹，旧页缩小退到后面。\n文字逐行浮现，海报从上向下展开。',
+    tabs: ['品牌', '动效', '印刷'],
+    items: [
+      {index:'01 / IDENTITY', title:'山野来信', desc:'从山的轮廓，提取品牌标志。', poster:'p0', deco:'sun-hill'},
+      {index:'02 / MOTION', title:'潮汐回声', desc:'让一圈水纹，带出节奏。', poster:'p1', deco:'wave'},
+      {index:'03 / PRINT', title:'纸上花园', desc:'两色叠印，开出一座花园。', poster:'p2', deco:'flower'}
+    ]
+  },
+  {
+    id: 'layers', no: '02', title: '分层转场', accent: '#d45a32', scene: '航天图鉴',
+    prompt: '让旧模型转出，新模型从另一侧转入。\n背景大字稍后跟上，说明文字分行换。',
+    tabs: ['着陆器', '卫星', '天线'],
+    items: [
+      {word:'LUNA', kicker:'01 / 03 · 月球探测', title:'月球着陆器', sub:'缓冲支架\n月面软着陆', object:'lander'},
+      {word:'AURA', kicker:'02 / 03 · 遥感观测', title:'遥感卫星', sub:'光学成像\n地表观测', object:'sat'},
+      {word:'DEEP', kicker:'03 / 03 · 深空通信', title:'深空天线', sub:'抛物面反射器\n接收深空信号', object:'dish'}
+    ]
+  },
+  {
+    id: 'dual', no: '03', title: '双栏接力', accent: '#7654c8', scene: '住宅展示',
+    prompt: '右图在固定画框里向上推换。\n左边的户型和介绍，逐行跟进。',
+    tabs: ['公寓', '复式', '顶层'],
+    items: [
+      {index:'01 / 03', title:'林景公寓', desc:'客厅朝向一整面窗，把树影留在室内。', area:'86㎡', type:'两室一厅'},
+      {index:'02 / 03', title:'挑高复式', desc:'楼下会客，楼上休息，挑空客厅连着阁楼。', area:'142㎡', type:'三室两厅'},
+      {index:'03 / 03', title:'云端大宅', desc:'转角窗打开双面视野，用餐时可远眺城景。', area:'218㎡', type:'四室两厅'}
+    ]
+  },
+  {
+    id: 'zoom', no: '04', title: '变焦换景', accent: '#c46b2d', scene: '旅行专题',
+    prompt: '旧景放大失焦，新景从模糊变清晰。\n标题和行程跟着目的地一起换。',
+    tabs: ['海岛', '沙漠', '雪山'],
+    items: [
+      {top:'远行志 · 01/03', title:'浮光之海', desc:'爱琴海 / 04 天 · 乘船穿过蓝色海湾', bg:'linear-gradient(145deg,#79e0d2,#087a83 52%,#064b58)'},
+      {top:'远行志 · 02/03', title:'逐日之路', desc:'撒哈拉 / 06 天 · 越过沙脊，入夜看星河', bg:'linear-gradient(145deg,#f2b35d,#b85a25 58%,#5b2c18)'},
+      {top:'远行志 · 03/03', title:'云端雪线', desc:'阿尔卑斯 / 03 天 · 搭乘缆车，沿冰川徒步', bg:'linear-gradient(145deg,#d9ecff,#6e91b4 56%,#263b54)'}
+    ]
+  },
+  {
+    id: 'words', no: '05', title: '逐词交接', accent: '#bd2b68', scene: '演出节目单',
+    prompt: '每行文字外面套一个裁剪窗口。\n旧词向上离开，新词从下方依次接入。',
+    tabs: ['爵士', '弦乐', '电子'],
+    items: [
+      {date:'09.12', lines:['午夜蓝调','河畔四重奏'], place:'河岸剧场 / 19:30', cls:'c0'},
+      {date:'09.13', lines:['弓弦之间','秋日小夜曲'], place:'森林音乐厅 / 19:30', cls:'c1'},
+      {date:'09.14', lines:['数字潮汐','深夜合成器'], place:'白塔仓库 / 19:30', cls:'c2'}
+    ]
+  },
+  {
+    id: 'stack', no: '06', title: '叠卡换位', accent: '#a5761f', scene: '相机档案',
+    prompt: '旧卡向侧面旋出，绕到整摞卡片背后。\n后面一张连同照片和介绍一起升起。',
+    tabs: ['拍立得', '双反', '单反'],
+    items: [
+      {index:'01', title:'即拍即得', en:'Polaroid OneStep', desc:'按下快门，相纸吐出，影像在手中慢慢显现。'},
+      {index:'02', title:'腰平取景', en:'Waist-level TLR', desc:'上方镜头负责取景，下方镜头负责拍摄。'},
+      {index:'03', title:'同镜取景', en:'SLR Mirror System', desc:'取景和拍摄共用镜头，按下快门，反光板升起。'}
+    ]
+  }
+];
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function panelHTML(type, item) {
+  if (type === 'folder') {
+    return `<div class="folder-panel c${item.index.slice(0,2) === '01' ? 0 : item.index.startsWith('02') ? 1 : 2}">
+      <div class="f-grid">
+        <div>
+          <div class="f-index rise">${esc(item.index)}</div>
+          <h3 class="f-title rise">${esc(item.title)}</h3>
+          <p class="f-desc rise">${esc(item.desc)}</p>
+        </div>
+        <div class="f-poster ${item.poster}">
+          ${item.poster === 'p0' ? '<i class="sun"></i><i class="hill"></i>' : ''}
+          ${item.poster === 'p1' ? '<i class="sun"></i><i class="hill"></i>' : ''}
+          ${item.poster === 'p2' ? '<i class="flower"></i><i class="leaf l1"></i><i class="leaf l2"></i>' : ''}
+        </div>
+      </div>
+    </div>`;
+  }
+  if (type === 'layers') {
+    const obj = item.object === 'sat'
+      ? '<div class="l-object"><i class="sat-wing left"></i><i class="sat-body"></i><i class="sat-wing right"></i></div>'
+      : item.object === 'dish'
+        ? '<div class="l-object"><i class="dish"></i></div>'
+        : '<div class="l-object"><i class="lander"><i class="body"></i><i class="leg a"></i><i class="leg b"></i></i></div>';
+    return `<div class="layer-panel">
+      <div class="space-word">${esc(item.word)}</div>
+      ${obj}
+      <div class="l-copy">
+        <div class="l-kicker line">${esc(item.kicker)}</div>
+        <h3 class="l-title line">${esc(item.title)}</h3>
+        <div class="l-sub line">${esc(item.sub).replaceAll('\n','<br>')}</div>
+      </div>
+    </div>`;
+  }
+  if (type === 'dual') {
+    return `<div class="dual-panel">
+      <div class="dual-info">
+        <div class="d-index line">${esc(item.index)}</div>
+        <h3 class="d-title line">${esc(item.title)}</h3>
+        <p class="d-desc line">${esc(item.desc)}</p>
+        <div class="d-meta line"><span>${esc(item.area)}</span><span>${esc(item.type)}</span></div>
+      </div>
+      <div class="d-photo-frame"><div class="d-photo"></div></div>
+    </div>`;
+  }
+  if (type === 'zoom') {
+    return `<div class="zoom-panel" style="--bg:${item.bg}">
+      <div class="z-top"><span>${esc(item.top)}</span><span>0${DATA[3].items.indexOf(item)+1} / 03</span></div>
+      <h3 class="z-title">${esc(item.title)}</h3>
+      <div class="z-desc">${esc(item.desc)}</div>
+    </div>`;
+  }
+  if (type === 'words') {
+    return `<div class="words-panel ${item.cls}">
+      <div class="w-kicker"><span>秋日音乐节</span><span>切换分类</span></div>
+      <div class="w-date">${esc(item.date)}</div>
+      <span class="w-mask"><span class="w-line">${esc(item.lines[0])}</span></span>
+      <span class="w-mask"><span class="w-line">${esc(item.lines[1])}</span></span>
+      <div class="w-place">${esc(item.place)}</div>
+    </div>`;
+  }
+  return `<div class="stack-panel">
+    <div class="stack-card">
+      <div>
+        <div class="s-index">${esc(item.index)}</div>
+        <h3 class="s-title">${esc(item.title)}</h3>
+        <div class="s-en">${esc(item.en)}</div>
+        <p class="s-desc">${esc(item.desc)}</p>
+      </div>
+      <div class="s-photo"><i class="camera"></i></div>
+    </div>
+  </div>`;
+}
+
+function selectDemo(root, demo, index) {
+  const tabs = [...root.querySelectorAll('.tab')];
+  const layer = root.querySelector('.panel-layer');
+  tabs.forEach((btn, i) => {
+    const active = i === index;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    btn.tabIndex = active ? 0 : -1;
+  });
+  const old = layer.querySelector('.panel');
+  if (old) {
+    old.classList.remove('is-active');
+    old.firstElementChild?.classList.remove('is-enter');
+    old.firstElementChild?.classList.add('is-leave');
+    window.setTimeout(() => old.remove(), 300);
+  }
+  const panel = document.createElement('div');
+  panel.className = 'panel';
+  panel.innerHTML = panelHTML(demo.id, demo.items[index]);
+  layer.appendChild(panel);
+  const inner = panel.firstElementChild;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    panel.classList.add('is-active');
+    inner?.classList.add('is-enter');
+  }));
+}
+
+function mount() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = DATA.map(demo => `
+    <article class="card" style="--accent:${demo.accent}">
+      <header class="card-head"><span class="num">${demo.no} / 06</span><h2>${esc(demo.title)}</h2></header>
+      <p class="prompt">${esc(demo.prompt)}</p>
+      <div class="stage ${demo.id}-stage">
+        <div class="tabbar" role="tablist" aria-label="${esc(demo.title)}标签">
+          ${demo.tabs.map((t,i)=>`<button class="tab ${i===0?'active':''}" role="tab" aria-selected="${i===0}" data-i="${i}">${esc(t)}</button>`).join('')}
+        </div>
+        <div class="viewport"><div class="panel-layer"></div></div>
+      </div>
+      <div class="copy-row">
+        <button class="copy" type="button" data-prompt="${encodeURIComponent(demo.prompt)}">复制 AI 提示词</button>
+        <span class="scene-tag">${esc(demo.scene)}</span>
+      </div>
+    </article>
+  `).join('');
+
+  DATA.forEach((demo, di) => {
+    const root = grid.children[di];
+    selectDemo(root, demo, 0);
+    root.querySelector('.tabbar').addEventListener('click', e => {
+      const btn = e.target.closest('.tab');
+      if (!btn) return;
+      selectDemo(root, demo, Number(btn.dataset.i));
+    });
+    root.querySelector('.copy').addEventListener('click', async e => {
+      const btn = e.currentTarget;
+      const text = decodeURIComponent(btn.dataset.prompt);
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = btn.textContent;
+        btn.textContent = '已复制';
+        setTimeout(() => { btn.textContent = old; }, 1400);
+      } catch {
+        btn.textContent = '请手动选择提示词';
+      }
+    });
+  });
+}
+
+document.getElementById('reset').addEventListener('click', () => {
+  document.querySelectorAll('.card').forEach((root, i) => selectDemo(root, DATA[i], 0));
+});
+mount();
+</script>
+</body>
+</html>
