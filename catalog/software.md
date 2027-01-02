@@ -4,7 +4,7 @@
 
 [← 返回总目录](../README.md)
 
-共 **8** 个资源。
+共 **13** 个资源。
 
 ## 资源速览
 
@@ -18,10 +18,15 @@
 | **AutoClip** | 2027-01-01 | MIT | 本地优先的长视频自动切片工具，输出竖屏重构、字幕、封面与剪映/PR/达芬奇等工程。 | [官网](https://autoclip.tv) |
 | **CrossDesk** | 2027-01-01 | GPL-3.0 | 轻量跨平台远程桌面，支持 Windows/macOS/Linux/iOS/Android 与 Web/CLI，带 MCP 可让 AI 操作远程设备。 | [官网](https://crossdesk.cn) |
 | **Komi Store** | 2027-01-01 | Apache-2.0 | 把分散在多个代码托管平台 Releases 中的安装包整理成应用商店形态，帮助用户快速找到对应系统的安装文件并跟踪更新。 | [官网](https://www.komistore.app) |
+| **Matt Pocock Skills** | 2027-01-02 | MIT | 把资深工程师的需求澄清、架构术语、测试驱动、代码审查和交接流程变成可按需加载的技能说明。 | [项目地址](https://github.com/mattpocock/skills) |
+| **Superpowers** | 2027-01-02 | MIT | 让 Agent 在写实现前先澄清需求和制定计划，先看到测试失败，再完成验证与代码评审。 | [项目地址](https://github.com/obra/superpowers) |
+| **ECC (Agent Harness Performance System)** | 2027-01-02 | MIT | 为 Claude Code、Codex、OpenCode、Cursor 等提供技能、规则、hooks、MCP 配置和工程化适配参考。 | [官网](https://ecc.tools) |
+| **Anthropic Official Skills** | 2027-01-02 | Apache-2.0（文档类技能）；其他目录按各自许可确认 | 为 Agent 提供可复用的 Office/PDF 文档处理、技能开发和 MCP Server 构建说明。 | [项目地址](https://github.com/anthropics/skills) |
+| **Ponytail** | 2027-01-02 | MIT | 约束 Agent 不堆砌抽象和依赖，并提供审查、技术债、收益说明、帮助和任务转 PR 等配套命令/技能。 | [项目地址](https://github.com/DietrichGebert/ponytail) |
 
 ## 详细说明
 
-## AI 与 Agent（4）
+## AI 与 Agent（9）
 
 ### agent-desktop
 
@@ -82,6 +87,79 @@
 - **许可**：MIT
 - **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
 - **标签**：Agent Harness、LLM、命令行
+
+### Matt Pocock Skills
+
+- **一句话**：Matt Pocock 开源的工程类 Agent Skills 集合，覆盖需求追问、领域建模、TDD、代码审查、调研和 Agent 文档写作。
+- **能做什么 / 干什么用**：把资深工程师的需求澄清、架构术语、测试驱动、代码审查和交接流程变成可按需加载的技能说明。
+- **怎么用**：先阅读仓库 README 和各技能目录的 SKILL.md；按 Agent 平台要求复制或软链到技能目录，避免一次性启用全部流程。
+- **适合场景**：编码 Agent、代码审查、需求澄清、领域建模、测试驱动开发和工程文档整理。
+- **不适合场景**：希望安装后自动执行整套 CI、修改系统配置或替代人工代码评审的场景。
+- **来源类型**：GitHub 项目
+- **来源 / 更新源**：https://github.com/mattpocock/skills
+- **版本 / 下载入口**：https://github.com/mattpocock/skills/releases
+- **许可**：MIT
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2026-12-28 · 最后检查 2027-01-02
+- **标签**：Agent Skills、工程纪律、代码审查、TDD、领域建模
+
+### Superpowers
+
+- **一句话**：面向编码 Agent 的开发纪律与技能集合，包含需求澄清、实施计划、TDD、系统化调试、代码评审和完成前验证。
+- **能做什么 / 干什么用**：让 Agent 在写实现前先澄清需求和制定计划，先看到测试失败，再完成验证与代码评审。
+- **怎么用**：可作为完整插件评估；若已有 TDD、追问、代码审查和计划技能，建议只挑选缺失的独立技能，避免重复路由和 hooks 冲突。
+- **适合场景**：希望约束编码 Agent 工作流、减少未验证改动和跳过测试的团队或个人。
+- **不适合场景**：已经配置大量同类 hooks/技能且未做兼容性检查时直接全量覆盖安装。
+- **来源类型**：GitHub 项目
+- **来源 / 更新源**：https://github.com/obra/superpowers
+- **版本 / 下载入口**：https://github.com/obra/superpowers/releases
+- **许可**：MIT
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2027-01-01 · 最后检查 2027-01-02
+- **标签**：Agent Skills、TDD、开发流程、代码评审、验证
+
+### ECC (Agent Harness Performance System)
+
+- **一句话**：大型 Agent harness 与技能合集，覆盖编码模式、MCP、安全、记忆、研究、Homelab 和多个 Agent 平台适配。
+- **能做什么 / 干什么用**：为 Claude Code、Codex、OpenCode、Cursor 等提供技能、规则、hooks、MCP 配置和工程化适配参考。
+- **怎么用**：先按目录挑选独立 SKILL.md；不要在未审计安装脚本和 hooks 前直接运行全局安装。与家庭网络、MCP 依赖审计相关的技能可单独复制使用。
+- **适合场景**：需要大量工程技能参考、Homelab 网络规划、MCP 配置审计或多 Agent 适配方案的用户。
+- **不适合场景**：希望轻量启用、避免 hooks/记忆系统接管现有 Agent 配置，或未审查第三方安装脚本的场景。
+- **来源类型**：GitHub 项目
+- **官网 / 首页**：https://ecc.tools
+- **来源 / 更新源**：https://github.com/affaan-m/ECC
+- **版本 / 下载入口**：https://github.com/affaan-m/ECC/releases
+- **许可**：MIT
+- **许可说明**：仓库 README 与 LICENSE 标注 MIT；仓库体量大且包含多平台适配、hooks 和 Pro 服务入口，安装前仍需审查具体脚本。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2027-01-01 · 最后检查 2027-01-02
+- **标签**：Agent Skills、MCP、Homelab、网络隔离、安全审计、多 Agent
+
+### Anthropic Official Skills
+
+- **一句话**：Anthropic 官方 Agent Skills 仓库，包含文档处理、PDF、幻灯片、表格、Skill 创建和 MCP 构建等技能。
+- **能做什么 / 干什么用**：为 Agent 提供可复用的 Office/PDF 文档处理、技能开发和 MCP Server 构建说明。
+- **怎么用**：按需要复制对应技能目录；文档类 Python 技能需安装相应解析和生成依赖，高保真渲染可能还需 LibreOffice 等系统组件。
+- **适合场景**：让编码或办公 Agent 读写 Word、Excel、PPT、PDF，或按官方结构创建新 Skill/MCP。
+- **不适合场景**：把仓库所有技能视为同一许可证，或在缺少运行依赖时直接要求高保真 Office 转换。
+- **来源类型**：GitHub 项目
+- **来源 / 更新源**：https://github.com/anthropics/skills
+- **版本 / 下载入口**：https://github.com/anthropics/skills/releases
+- **许可**：Apache-2.0（文档类技能）；其他目录按各自许可确认
+- **许可说明**：仓库根目录未检测到统一标准 LICENSE 文件；README 说明多个 skills 以及 docx/pdf/pptx/xlsx 文档技能采用 Apache 2.0，使用前按具体目录确认。
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2026-12-22 · 最后检查 2027-01-02
+- **标签**：Agent Skills、Word、Excel、PPT、PDF、MCP
+
+### Ponytail
+
+- **一句话**：强调最小完整改动的懒资深开发模式：避免过度设计，优先用简单、可验证、可回滚的方式解决问题。
+- **能做什么 / 干什么用**：约束 Agent 不堆砌抽象和依赖，并提供审查、技术债、收益说明、帮助和任务转 PR 等配套命令/技能。
+- **怎么用**：主技能用于编码任务；子技能按需触发，例如审查 diff、记录技术债或把明确任务推进到 PR。
+- **适合场景**：日常修 bug、小功能开发、代码简化和防止 Agent 过度工程化。
+- **不适合场景**：需要完整产品规划、复杂架构设计或严格合规流程的唯一方法论。
+- **来源类型**：GitHub 项目
+- **来源 / 更新源**：https://github.com/DietrichGebert/ponytail
+- **版本 / 下载入口**：https://github.com/DietrichGebert/ponytail/releases
+- **许可**：MIT
+- **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2026-12-14 · 最后检查 2027-01-02
+- **标签**：Agent Skills、代码简化、Code Review、技术债、PR
 
 ## 影音媒体（2）
 

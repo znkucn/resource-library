@@ -12,16 +12,16 @@
 
 ## 目录
 
-本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 18 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。
+本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 24 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。
 
-- 最近同步时间：**2027-01-01 19:59（北京时间）**
-- 资源数：**18** · 一级栏目：**4**
+- 最近同步时间：**2027-01-02 09:20（北京时间）**
+- 资源数：**24** · 一级栏目：**4**
 - 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)
 
 ### 分类导航
 
-- **[软件工具（8）](catalog/software.md)**
-  - [AI 与 Agent（4）](catalog/software.md#ai-与-agent4)
+- **[软件工具（13）](catalog/software.md)**
+  - [AI 与 Agent（9）](catalog/software.md#ai-与-agent9)
   - [影音媒体（2）](catalog/software.md#影音媒体2)
   - [远程工具（1）](catalog/software.md#远程工具1)
   - [应用管理（1）](catalog/software.md#应用管理1)
@@ -31,7 +31,8 @@
   - [设计规范（1）](catalog/design.md#设计规范1)
   - [UI 组件（1）](catalog/design.md#ui-组件1)
   - [3D 与素材（4）](catalog/design.md#3d-与素材4)
-- **[教程笔记（1）](catalog/tutorials.md)**
+- **[教程笔记（2）](catalog/tutorials.md)**
   - [UI 动效教程（1）](catalog/tutorials.md#ui-动效教程1)
+  - [抖音视频总结笔记（1）](catalog/tutorials.md#抖音视频总结笔记1)
 - **[公共知识（0）](catalog/knowledge.md)**
   - 暂无收录

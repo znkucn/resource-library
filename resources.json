@@ -2,7 +2,7 @@
   "schema": 2,
   "name": "公共资源库",
   "description": "本人此前通过多种渠道收藏了大量优质互联网资源，但因收藏方式较为分散，真正需要时查找不便、难以充分利用。为此建立本库，集中整理收藏，便于随时索引取用；同时发扬开放共享的精神，将目录分享给有需要的朋友。\n\n本库资源由本人日常收藏整理，均来源于互联网公开渠道；本库仅提供索引、说明与引用链接，不构成授权或背书。使用前请自行核实来源及安全性，务必遵守原项目官网许可与相关法律法规；因下载、安装或使用第三方资源产生的风险、损失和索赔，由使用者自行承担，本人在法律允许范围内不承担责任。\n\n资源版权及许可归原作者或原项目所有。本库为个人非商业整理，不从中获利；如认为收录不当，或权利人不希望被收录，可通过 [GitHub Issues](https://github.com/znkucn/resource-library/issues) 联系本人移除。",
-  "updated_at": "2027-01-01T19:59:12+08:00",
+  "updated_at": "2027-01-02T09:20:26+08:00",
   "sections": [
     {
       "id": "software",
@@ -262,7 +262,7 @@
       "not_suitable_for": "把它当成现成组件库或完整可交付设计系统。",
       "collected_at": "2026-12-27",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:21+08:00",
+      "last_checked": "2027-01-02T09:20:26+08:00",
       "license": "MIT",
       "tags": [
         "设计规范",
@@ -271,24 +271,24 @@
         "Skill"
       ],
       "status": "active",
-      "verified_at": "2026-12-27",
+      "verified_at": "2027-01-02",
       "github": {
         "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
         "html_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
         "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
-        "stars": 177546,
-        "forks": 18325,
-        "open_issues": 318,
-        "pushed_at": "2026-12-29T04:06:52Z",
-        "updated_at": "2027-01-01T08:26:12Z",
+        "stars": 177982,
+        "forks": 18374,
+        "open_issues": 341,
+        "pushed_at": "2027-01-01T22:04:35Z",
+        "updated_at": "2027-01-02T01:04:45Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
         "latest_commit": {
-          "sha": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6",
-          "date": "2026-12-29T04:06:52Z",
-          "message": "docs(stack): correct stale tech stack count in STACK.md (#882)"
+          "sha": "21b11dcd365909c6e9bb3f8a708a0d7e8d724d2e",
+          "date": "2026-12-31T22:04:35Z",
+          "message": "fix(ui-styling): tolerate malformed shadcn config field types (#990) (#991)"
         },
         "latest_release": {
           "tag_name": "v2.15.0",
@@ -1867,6 +1867,286 @@
         "顶部导航",
         "交互设计",
         "设计教程"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "mattpocock-skills",
+      "name": "Matt Pocock Skills",
+      "section": "software",
+      "subcategory": "AI 与 Agent",
+      "description": "Matt Pocock 开源的工程类 Agent Skills 集合，覆盖需求追问、领域建模、TDD、代码审查、调研和 Agent 文档写作。",
+      "purpose": "把资深工程师的需求澄清、架构术语、测试驱动、代码审查和交接流程变成可按需加载的技能说明。",
+      "how_to_use": "先阅读仓库 README 和各技能目录的 SKILL.md；按 Agent 平台要求复制或软链到技能目录，避免一次性启用全部流程。",
+      "suitable_for": "编码 Agent、代码审查、需求澄清、领域建模、测试驱动开发和工程文档整理。",
+      "not_suitable_for": "希望安装后自动执行整套 CI、修改系统配置或替代人工代码评审的场景。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/mattpocock/skills",
+        "releases": "https://github.com/mattpocock/skills/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T09:20:26+08:00",
+      "verified_at": "2027-01-02",
+      "license": "MIT",
+      "tags": [
+        "Agent Skills",
+        "工程纪律",
+        "代码审查",
+        "TDD",
+        "领域建模"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "mattpocock/skills",
+        "html_url": "https://github.com/mattpocock/skills",
+        "description": "Skills for real engineering work.",
+        "stars": 364847,
+        "forks": 30853,
+        "open_issues": 241,
+        "pushed_at": "2026-12-28T16:13:44Z",
+        "updated_at": "2027-01-02T01:10:23Z",
+        "default_branch": "main",
+        "language": "Shell",
+        "license": "MIT",
+        "archived": false,
+        "latest_commit": {
+          "sha": "558baad362af1352fb24c7998d758ba15ed8d581",
+          "date": "2026-12-28T16:13:12Z",
+          "message": "docs: add internal aihero.dev links to 4 skill docs (round 2) (#1657)"
+        }
+      }
+    },
+    {
+      "id": "obra-superpowers",
+      "name": "Superpowers",
+      "section": "software",
+      "subcategory": "AI 与 Agent",
+      "description": "面向编码 Agent 的开发纪律与技能集合，包含需求澄清、实施计划、TDD、系统化调试、代码评审和完成前验证。",
+      "purpose": "让 Agent 在写实现前先澄清需求和制定计划，先看到测试失败，再完成验证与代码评审。",
+      "how_to_use": "可作为完整插件评估；若已有 TDD、追问、代码审查和计划技能，建议只挑选缺失的独立技能，避免重复路由和 hooks 冲突。",
+      "suitable_for": "希望约束编码 Agent 工作流、减少未验证改动和跳过测试的团队或个人。",
+      "not_suitable_for": "已经配置大量同类 hooks/技能且未做兼容性检查时直接全量覆盖安装。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/obra/superpowers",
+        "releases": "https://github.com/obra/superpowers/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T09:20:26+08:00",
+      "verified_at": "2027-01-02",
+      "license": "MIT",
+      "tags": [
+        "Agent Skills",
+        "TDD",
+        "开发流程",
+        "代码评审",
+        "验证"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "obra/superpowers",
+        "html_url": "https://github.com/obra/superpowers",
+        "description": "An agentic skills framework & software development methodology that works.",
+        "stars": 347000,
+        "forks": 30755,
+        "open_issues": 257,
+        "pushed_at": "2027-01-01T00:50:39Z",
+        "updated_at": "2027-01-02T01:08:51Z",
+        "default_branch": "main",
+        "language": "Shell",
+        "license": "MIT",
+        "archived": false,
+        "latest_commit": {
+          "sha": "522986dabe61efd8bee711a6ffe30df679cf6195",
+          "date": "2026-12-12T00:00:15Z",
+          "message": "Release v7.1.0: fewer brainstorming questions, quicker small fixes, safer worktree cleanup (#2792)"
+        }
+      }
+    },
+    {
+      "id": "affaan-ecc",
+      "name": "ECC (Agent Harness Performance System)",
+      "section": "software",
+      "subcategory": "AI 与 Agent",
+      "description": "大型 Agent harness 与技能合集，覆盖编码模式、MCP、安全、记忆、研究、Homelab 和多个 Agent 平台适配。",
+      "purpose": "为 Claude Code、Codex、OpenCode、Cursor 等提供技能、规则、hooks、MCP 配置和工程化适配参考。",
+      "how_to_use": "先按目录挑选独立 SKILL.md；不要在未审计安装脚本和 hooks 前直接运行全局安装。与家庭网络、MCP 依赖审计相关的技能可单独复制使用。",
+      "suitable_for": "需要大量工程技能参考、Homelab 网络规划、MCP 配置审计或多 Agent 适配方案的用户。",
+      "not_suitable_for": "希望轻量启用、避免 hooks/记忆系统接管现有 Agent 配置，或未审查第三方安装脚本的场景。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "homepage": "https://ecc.tools",
+        "upstream": "https://github.com/affaan-m/ECC",
+        "releases": "https://github.com/affaan-m/ECC/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T09:20:26+08:00",
+      "verified_at": "2027-01-02",
+      "license": "MIT",
+      "license_note": "仓库 README 与 LICENSE 标注 MIT；仓库体量大且包含多平台适配、hooks 和 Pro 服务入口，安装前仍需审查具体脚本。",
+      "tags": [
+        "Agent Skills",
+        "MCP",
+        "Homelab",
+        "网络隔离",
+        "安全审计",
+        "多 Agent"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "affaan-m/ECC",
+        "html_url": "https://github.com/affaan-m/ECC",
+        "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development.",
+        "stars": 333171,
+        "forks": 48463,
+        "open_issues": 349,
+        "pushed_at": "2027-01-01T14:37:42Z",
+        "updated_at": "2027-01-02T01:14:07Z",
+        "default_branch": "main",
+        "language": "JavaScript",
+        "license": "MIT",
+        "archived": false,
+        "latest_commit": {
+          "sha": "d2ea884e813acaef74362f09a53f4a5d6626ecdd",
+          "date": "2027-01-01T14:37:42Z",
+          "message": "ci: allow coverage jobs to finish (#4683)"
+        }
+      }
+    },
+    {
+      "id": "anthropic-official-skills",
+      "name": "Anthropic Official Skills",
+      "section": "software",
+      "subcategory": "AI 与 Agent",
+      "description": "Anthropic 官方 Agent Skills 仓库，包含文档处理、PDF、幻灯片、表格、Skill 创建和 MCP 构建等技能。",
+      "purpose": "为 Agent 提供可复用的 Office/PDF 文档处理、技能开发和 MCP Server 构建说明。",
+      "how_to_use": "按需要复制对应技能目录；文档类 Python 技能需安装相应解析和生成依赖，高保真渲染可能还需 LibreOffice 等系统组件。",
+      "suitable_for": "让编码或办公 Agent 读写 Word、Excel、PPT、PDF，或按官方结构创建新 Skill/MCP。",
+      "not_suitable_for": "把仓库所有技能视为同一许可证，或在缺少运行依赖时直接要求高保真 Office 转换。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/anthropics/skills",
+        "releases": "https://github.com/anthropics/skills/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T09:20:26+08:00",
+      "verified_at": "2027-01-02",
+      "license": "Apache-2.0（文档类技能）；其他目录按各自许可确认",
+      "license_note": "仓库根目录未检测到统一标准 LICENSE 文件；README 说明多个 skills 以及 docx/pdf/pptx/xlsx 文档技能采用 Apache 2.0，使用前按具体目录确认。",
+      "tags": [
+        "Agent Skills",
+        "Word",
+        "Excel",
+        "PPT",
+        "PDF",
+        "MCP"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "anthropics/skills",
+        "html_url": "https://github.com/anthropics/skills",
+        "description": "Public repository for Agent Skills.",
+        "stars": 214300,
+        "forks": 25006,
+        "open_issues": 1698,
+        "pushed_at": "2026-12-22T19:50:01Z",
+        "updated_at": "2027-01-02T01:10:16Z",
+        "default_branch": "main",
+        "language": "Python",
+        "license": null,
+        "archived": false,
+        "latest_commit": {
+          "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+          "date": "2026-12-22T19:49:57Z",
+          "message": "Update claude-api skill: Claude Opus 5.6, Claude Sonnet 5.6, async tools, and new SDK guides (#2448)"
+        }
+      }
+    },
+    {
+      "id": "dietrichgebert-ponytail",
+      "name": "Ponytail",
+      "section": "software",
+      "subcategory": "AI 与 Agent",
+      "description": "强调最小完整改动的懒资深开发模式：避免过度设计，优先用简单、可验证、可回滚的方式解决问题。",
+      "purpose": "约束 Agent 不堆砌抽象和依赖，并提供审查、技术债、收益说明、帮助和任务转 PR 等配套命令/技能。",
+      "how_to_use": "主技能用于编码任务；子技能按需触发，例如审查 diff、记录技术债或把明确任务推进到 PR。",
+      "suitable_for": "日常修 bug、小功能开发、代码简化和防止 Agent 过度工程化。",
+      "not_suitable_for": "需要完整产品规划、复杂架构设计或严格合规流程的唯一方法论。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/DietrichGebert/ponytail",
+        "releases": "https://github.com/DietrichGebert/ponytail/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T09:20:26+08:00",
+      "verified_at": "2027-01-02",
+      "license": "MIT",
+      "tags": [
+        "Agent Skills",
+        "代码简化",
+        "Code Review",
+        "技术债",
+        "PR"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "DietrichGebert/ponytail",
+        "html_url": "https://github.com/DietrichGebert/ponytail",
+        "description": "Lazy senior dev mode for AI agents. The smallest change that fully solves the task.",
+        "stars": 223876,
+        "forks": 13395,
+        "open_issues": 508,
+        "pushed_at": "2026-12-14T17:44:57Z",
+        "updated_at": "2027-01-02T01:09:12Z",
+        "default_branch": "main",
+        "language": "JavaScript",
+        "license": "MIT",
+        "archived": false,
+        "latest_commit": {
+          "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+          "date": "2026-12-14T17:44:57Z",
+          "message": "Show recorded subagent usage when older chat totals disagree (#1663)"
+        }
+      }
+    },
+    {
+      "id": "douyin-20270102-top-github-skills",
+      "name": "抖音拆解：GitHub 高星 6 个 Skill",
+      "section": "tutorials",
+      "subcategory": "抖音视频总结笔记",
+      "description": "无序比特视频《一次看完GitHub最高星的6个skill》的仓库核实、去重和筛选笔记。",
+      "purpose": "保留视频来源、六个项目入口、实际能力、许可证注意事项和不整体安装大型合集的判断。",
+      "how_to_use": "先看本站笔记，再进入对应 GitHub 仓库核验最新 Star、许可和安装方式。",
+      "suitable_for": "想快速了解视频中的 Skill 榜单并避免重复安装的用户。",
+      "not_suitable_for": "把视频录制时的 Star 数当作实时统计，或未经审查直接运行第三方安装脚本。",
+      "source_type": "douyin_note",
+      "sync": "none",
+      "links": {
+        "original": "https://v.douyin.com/aN3mGD4M1jc/",
+        "note": "notes/douyin/2027-01-02-github-top6-skills.md"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T09:20:26+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "tags": [
+        "抖音笔记",
+        "Agent Skills",
+        "GitHub",
+        "去重",
+        "AI 编码"
       ],
       "status": "active"
     }
