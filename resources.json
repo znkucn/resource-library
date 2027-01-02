@@ -2,7 +2,7 @@
   "schema": 2,
   "name": "公共资源库",
   "description": "本人此前通过多种渠道收藏了大量优质互联网资源，但因收藏方式较为分散，真正需要时查找不便、难以充分利用。为此建立本库，集中整理收藏，便于随时索引取用；同时发扬开放共享的精神，将目录分享给有需要的朋友。\n\n本库资源由本人日常收藏整理，均来源于互联网公开渠道；本库仅提供索引、说明与引用链接，不构成授权或背书。使用前请自行核实来源及安全性，务必遵守原项目官网许可与相关法律法规；因下载、安装或使用第三方资源产生的风险、损失和索赔，由使用者自行承担，本人在法律允许范围内不承担责任。\n\n资源版权及许可归原作者或原项目所有。本库为个人非商业整理，不从中获利；如认为收录不当，或权利人不希望被收录，可通过 [GitHub Issues](https://github.com/znkucn/resource-library/issues) 联系本人移除。",
-  "updated_at": "2027-01-02T10:50:00+08:00",
+  "updated_at": "2027-01-02T11:22:00+08:00",
   "sections": [
     {
       "id": "software",
@@ -2408,6 +2408,757 @@
         "去重"
       ],
       "status": "active"
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "section": "software",
+      "subcategory": "局域网与同步",
+      "description": "跨平台开源文件传输工具，可在同一局域网内直接互传文件。",
+      "purpose": "适合手机、Windows、Linux 和 macOS 之间免网盘传文件；不适合跨复杂公网 NAT 的长期同步。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/localsend/localsend",
+        "releases": "https://github.com/localsend/localsend/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "局域网与同步",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "localsend/localsend",
+        "html_url": "https://github.com/localsend/localsend",
+        "description": "开源跨平台 AirDrop 替代方案",
+        "stars": 107874,
+        "forks": 6364,
+        "open_issues": 1247,
+        "language": "Dart",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T03:17:00Z"
+      }
+    },
+    {
+      "id": "rustdesk",
+      "name": "RustDesk",
+      "section": "software",
+      "subcategory": "局域网与同步",
+      "description": "可自建中继和 ID 服务的开源远程桌面工具。",
+      "purpose": "适合家庭设备远程维护和自建远程访问链路；部署前需规划中继、密钥、端口与访问控制。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/rustdesk/rustdesk",
+        "releases": "https://github.com/rustdesk/rustdesk/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "局域网与同步",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "rustdesk/rustdesk",
+        "html_url": "https://github.com/rustdesk/rustdesk",
+        "description": "开源远程桌面软件，可替代 TeamViewer",
+        "stars": 139131,
+        "forks": 22974,
+        "open_issues": 326,
+        "language": "Rust",
+        "default_branch": "master",
+        "archived": false,
+        "updated_at": "2027-01-02T03:16:50Z"
+      }
+    },
+    {
+      "id": "syncthing",
+      "name": "Syncthing",
+      "section": "software",
+      "subcategory": "局域网与同步",
+      "description": "开源持续文件同步程序，支持设备间 P2P 同步。",
+      "purpose": "适合多台电脑、NAS 和备份目录保持同步；不适合需要中心化多人在线协同编辑的场景。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/syncthing/syncthing",
+        "releases": "https://github.com/syncthing/syncthing/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "局域网与同步",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "syncthing/syncthing",
+        "html_url": "https://github.com/syncthing/syncthing",
+        "description": "开源持续文件同步程序",
+        "stars": 92435,
+        "forks": 5735,
+        "open_issues": 409,
+        "language": "Go",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T03:00:50Z"
+      }
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "section": "software",
+      "subcategory": "NAS 与媒体",
+      "description": "自托管照片和视频备份、浏览与管理系统。",
+      "purpose": "适合在 NAS 或家用服务器上替代手机云相册；部署需要规划存储、数据库、备份和转码资源。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/immich-app/immich",
+        "releases": "https://github.com/immich-app/immich/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "NAS 与媒体",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "immich-app/immich",
+        "html_url": "https://github.com/immich-app/immich",
+        "description": "高性能自托管照片和视频管理方案",
+        "stars": 125049,
+        "forks": 8182,
+        "open_issues": 734,
+        "language": "TypeScript",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T03:09:30Z"
+      }
+    },
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "section": "software",
+      "subcategory": "NAS 与媒体",
+      "description": "功能丰富的命令行音视频下载工具。",
+      "purpose": "适合下载自己有权保存的公开媒体或归档素材；不应用于绕过版权、平台限制或下载未授权内容。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/yt-dlp/yt-dlp",
+        "releases": "https://github.com/yt-dlp/yt-dlp/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "NAS 与媒体",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "yt-dlp/yt-dlp",
+        "html_url": "https://github.com/yt-dlp/yt-dlp",
+        "description": "功能丰富的命令行音视频下载器",
+        "stars": 220156,
+        "forks": 19521,
+        "open_issues": 2764,
+        "language": "Python",
+        "default_branch": "master",
+        "archived": false,
+        "updated_at": "2027-01-02T03:11:42Z"
+      }
+    },
+    {
+      "id": "sharex",
+      "name": "ShareX",
+      "section": "software",
+      "subcategory": "Windows 效率",
+      "description": "Windows 开源截图、录屏、OCR、标注和上传分享工具。",
+      "purpose": "适合工程现场截图、操作记录和快速标注；上传到公共图床前需检查是否含隐私信息。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/ShareX/ShareX",
+        "releases": "https://github.com/ShareX/ShareX/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "Windows 效率",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "ShareX/ShareX",
+        "html_url": "https://github.com/ShareX/ShareX",
+        "description": "免费开源的屏幕捕获、录制和文件分享工具",
+        "stars": 42953,
+        "forks": 4220,
+        "open_issues": 463,
+        "language": "C#",
+        "default_branch": "develop",
+        "archived": false,
+        "updated_at": "2027-01-02T02:22:07Z"
+      }
+    },
+    {
+      "id": "microsoft-powertoys",
+      "name": "Microsoft PowerToys",
+      "section": "software",
+      "subcategory": "Windows 效率",
+      "description": "微软官方 Windows 高级效率工具集，包含窗口布局、批量重命名、取色和文本提取等。",
+      "purpose": "适合日常 Windows 办公和工程资料整理；部分组件需要按实际工作流启用，不必全开。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/microsoft/PowerToys",
+        "releases": "https://github.com/microsoft/PowerToys/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "Windows 效率",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "microsoft/PowerToys",
+        "html_url": "https://github.com/microsoft/PowerToys",
+        "description": "Windows 高级用户效率工具集",
+        "stars": 143420,
+        "forks": 8820,
+        "open_issues": 6414,
+        "language": "C",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T02:57:31Z"
+      }
+    },
+    {
+      "id": "handy-speech",
+      "name": "Handy",
+      "section": "software",
+      "subcategory": "语音与智能家居",
+      "description": "免费开源、可完全离线运行的语音转文字应用。",
+      "purpose": "适合隐私敏感的本地口述、会议片段和语音输入；识别效果和模型体积需按设备性能选择。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/cjpais/Handy",
+        "releases": "https://github.com/cjpais/Handy/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "语音与智能家居",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "cjpais/Handy",
+        "html_url": "https://github.com/cjpais/Handy",
+        "description": "完全离线、可扩展的语音转文字应用",
+        "stars": 44569,
+        "forks": 4369,
+        "open_issues": 232,
+        "language": "Rust",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T03:09:52Z"
+      }
+    },
+    {
+      "id": "clean-your-tv",
+      "name": "CleanYourTV",
+      "section": "software",
+      "subcategory": "语音与智能家居",
+      "description": "通过 ADB 清理安卓电视预装应用、广告服务和推荐内容，并可改造桌面。",
+      "purpose": "适合可开启 ADB 且愿意逐台验证的电视；操作前必须记录原包名和恢复方式，避免删除桌面、认证或遥控组件。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/Gathin23/cleanyourtv",
+        "releases": "https://github.com/Gathin23/cleanyourtv/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "语音与智能家居",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "Gathin23/cleanyourtv",
+        "html_url": "https://github.com/Gathin23/cleanyourtv",
+        "description": "通过 Wi-Fi ADB 清理 Android/Google TV 并获得 Apple TV 风格桌面",
+        "stars": 68154,
+        "forks": 9147,
+        "open_issues": 147,
+        "language": "Python",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T03:15:11Z"
+      }
+    },
+    {
+      "id": "markitdown",
+      "name": "MarkItDown",
+      "section": "software",
+      "subcategory": "AI 与开发",
+      "description": "微软开源的多格式文档转 Markdown 工具，保留标题、表格和列表结构。",
+      "purpose": "适合把 Word、Excel、PDF 等资料预处理给知识库或 Agent；复杂排版、扫描件和图片文字需额外 OCR 校验。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/microsoft/markitdown",
+        "releases": "https://github.com/microsoft/markitdown/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "AI 与开发",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "microsoft/markitdown",
+        "html_url": "https://github.com/microsoft/markitdown",
+        "description": "将文件和 Office 文档转换为 Markdown 的 Python 工具",
+        "stars": 206045,
+        "forks": 15932,
+        "open_issues": 1045,
+        "language": "Python",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T03:11:56Z"
+      }
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "section": "software",
+      "subcategory": "AI 与开发",
+      "description": "面向 Agent 的网页搜索、抓取、爬取和结构化数据处理平台。",
+      "purpose": "适合公开网页资料采集、RAG 数据准备和研究工作流；自托管或调用托管 API 前需评估限流、版权、隐私和密钥成本。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/firecrawl/firecrawl",
+        "releases": "https://github.com/firecrawl/firecrawl/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "AI 与开发",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "firecrawl/firecrawl",
+        "html_url": "https://github.com/firecrawl/firecrawl",
+        "description": "让 Agent 连接网页并获取结构化数据的知识基础设施",
+        "stars": 228439,
+        "forks": 11928,
+        "open_issues": 1333,
+        "language": "TypeScript",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T03:15:51Z"
+      }
+    },
+    {
+      "id": "deer-flow",
+      "name": "DeerFlow",
+      "section": "software",
+      "subcategory": "AI 与开发",
+      "description": "字节跳动开源的长周期 SuperAgent 框架，集成研究、编码、沙箱、记忆、工具和子 Agent。",
+      "purpose": "适合研究复杂 Agent 编排和长任务执行；与现有 Dify、n8n、OpenCode/T3 重叠，应先隔离评估，不直接替换主链路。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/bytedance/deer-flow",
+        "releases": "https://github.com/bytedance/deer-flow/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "AI 与开发",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "bytedance/deer-flow",
+        "html_url": "https://github.com/bytedance/deer-flow",
+        "description": "可研究、编码和创作的长周期 SuperAgent Harness",
+        "stars": 88642,
+        "forks": 12701,
+        "open_issues": 960,
+        "language": "Python",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T03:04:49Z"
+      }
+    },
+    {
+      "id": "github-spec-kit",
+      "name": "Spec Kit",
+      "section": "software",
+      "subcategory": "AI 与开发",
+      "description": "GitHub 官方规格驱动开发工具包，用于把需求、规格、计划和任务结构化。",
+      "purpose": "适合让编码 Agent 按规格和任务边界实施；与已有 TDD、计划和代码审查技能存在重叠，可借鉴模板而非整套启用。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/github/spec-kit",
+        "releases": "https://github.com/github/spec-kit/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "AI 与开发",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "github/spec-kit",
+        "html_url": "https://github.com/github/spec-kit",
+        "description": "规格驱动开发入门工具包",
+        "stars": 157946,
+        "forks": 14156,
+        "open_issues": 267,
+        "language": "Python",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T02:36:05Z"
+      }
+    },
+    {
+      "id": "excalidraw",
+      "name": "Excalidraw",
+      "section": "software",
+      "subcategory": "绘图与知识管理",
+      "description": "手绘风虚拟白板，可绘制架构图、流程图和方案草图。",
+      "purpose": "适合本地或自托管的轻量架构沟通；复杂工程图和严格 UML 场景仍需专业绘图工具。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/excalidraw/excalidraw",
+        "releases": "https://github.com/excalidraw/excalidraw/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "绘图与知识管理",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "excalidraw/excalidraw",
+        "html_url": "https://github.com/excalidraw/excalidraw",
+        "description": "手绘风虚拟白板",
+        "stars": 138455,
+        "forks": 16834,
+        "open_issues": 4000,
+        "language": "TypeScript",
+        "default_branch": "master",
+        "archived": false,
+        "updated_at": "2027-01-02T03:11:30Z"
+      }
+    },
+    {
+      "id": "logseq",
+      "name": "Logseq",
+      "section": "software",
+      "subcategory": "绘图与知识管理",
+      "description": "本地优先的大纲式知识管理、双向链接和任务记录工具。",
+      "purpose": "适合个人知识库、日记和项目脉络整理；多人实时协同和复杂权限不是其主要优势。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/logseq/logseq",
+        "releases": "https://github.com/logseq/logseq/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "绘图与知识管理",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "logseq/logseq",
+        "html_url": "https://github.com/logseq/logseq",
+        "description": "隐私优先的开源知识管理与协作平台",
+        "stars": 46127,
+        "forks": 2943,
+        "open_issues": 965,
+        "language": "Clojure",
+        "default_branch": "master",
+        "archived": false,
+        "updated_at": "2027-01-02T01:06:32Z"
+      }
+    },
+    {
+      "id": "appflowy",
+      "name": "AppFlowy",
+      "section": "software",
+      "subcategory": "绘图与知识管理",
+      "description": "开源 AI 协作工作空间，可作为 Notion 式文档、Wiki 和项目管理替代。",
+      "purpose": "适合希望数据自控的文档与项目管理；自托管协同、备份和权限需要单独运维。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/AppFlowy-IO/AppFlowy",
+        "releases": "https://github.com/AppFlowy-IO/AppFlowy/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "绘图与知识管理",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "AppFlowy-IO/AppFlowy",
+        "html_url": "https://github.com/AppFlowy-IO/AppFlowy",
+        "description": "带 AI 能力的开源 Notion 替代协作空间",
+        "stars": 81169,
+        "forks": 6557,
+        "open_issues": 823,
+        "language": "Dart",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T02:28:14Z"
+      }
+    },
+    {
+      "id": "moneyprinterturbo",
+      "name": "MoneyPrinterTurbo",
+      "section": "software",
+      "subcategory": "内容与学习",
+      "description": "根据主题或关键词自动生成文案、配音、素材、字幕和短视频的工作流项目。",
+      "purpose": "适合研究短视频自动化生产流程；素材授权、平台规则、配音版权和内容真实性需自行把关。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/harry0703/MoneyPrinterTurbo",
+        "releases": "https://github.com/harry0703/MoneyPrinterTurbo/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "内容与学习",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "harry0703/MoneyPrinterTurbo",
+        "html_url": "https://github.com/harry0703/MoneyPrinterTurbo",
+        "description": "AI 短视频自动生成工作流",
+        "stars": 151745,
+        "forks": 24566,
+        "open_issues": 127,
+        "language": "Python",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T03:03:50Z"
+      }
+    },
+    {
+      "id": "deep-tutor",
+      "name": "DeepTutor",
+      "section": "software",
+      "subcategory": "内容与学习",
+      "description": "港大数据智能实验室相关的个性化学习助手，支持知识库、讲解、练习和学习记录。",
+      "purpose": "适合围绕自有学习资料搭建辅导原型；学习效果和资料版权需自行评估，不替代正式教学判断。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/HKUDS/DeepTutor",
+        "releases": "https://github.com/HKUDS/DeepTutor/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段，使用或部署前需查看上游 LICENSE 与依赖条款。",
+      "tags": [
+        "内容与学习",
+        "开源项目",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "HKUDS/DeepTutor",
+        "html_url": "https://github.com/HKUDS/DeepTutor",
+        "description": "终身个性化辅导开源项目",
+        "stars": 70263,
+        "forks": 8536,
+        "open_issues": 447,
+        "language": "Python",
+        "default_branch": "main",
+        "archived": false,
+        "updated_at": "2027-01-02T03:06:47Z"
+      }
+    },
+    {
+      "id": "douyin-20270102-github-2026-annual-open-source",
+      "name": "抖音年终盘点：2026 GitHub 爆火开源项目",
+      "section": "tutorials",
+      "subcategory": "抖音视频总结笔记",
+      "description": "阿驰聊科技 2026 年 GitHub 热门开源项目年终盘点，含月度主线和结尾 50 项分类清单。",
+      "purpose": "保留视频中的项目线索、分类、去重判断、优先索引项目和部署合规边界。",
+      "how_to_use": "先看笔记中的 50 项清单和接入边界，再按结构化条目进入原仓库核验许可证、版本和部署要求。",
+      "source_type": "douyin_note",
+      "sync": "none",
+      "links": {
+        "original": "https://v.douyin.com/eu_U5r6lbqk/",
+        "note": "notes/douyin/2027-01-02-github-2026-annual-open-source.md"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "tags": [
+        "抖音笔记",
+        "GitHub",
+        "开源项目",
+        "年度盘点",
+        "资源索引"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "public-apis",
+      "name": "Public APIs",
+      "section": "knowledge",
+      "subcategory": "开发资料",
+      "description": "免费公共 API 集合，按认证、CORS、HTTPS 和分类整理。",
+      "purpose": "为家庭轻量服务、自动化原型和数据查询寻找可用公共接口；接入前需阅读对应 API 的条款、频率限制和密钥要求。",
+      "source_type": "github",
+      "sync": "tracked",
+      "links": {
+        "upstream": "https://github.com/public-apis/public-apis",
+        "releases": "https://github.com/public-apis/public-apis/releases"
+      },
+      "collected_at": "2027-01-02",
+      "updated_at": "2027-01-02",
+      "last_checked": "2027-01-02T11:22:00+08:00",
+      "verified_at": "2027-01-02",
+      "license": null,
+      "license_note": "本次检索未返回标准许可证字段；列表内容和各 API 服务条款需分别核验。",
+      "tags": [
+        "公共 API",
+        "开发资料",
+        "自动化",
+        "2026 年终盘点"
+      ],
+      "status": "active",
+      "github": {
+        "full_name": "public-apis/public-apis",
+        "html_url": "https://github.com/public-apis/public-apis",
+        "description": "免费 API 集合",
+        "stars": 507847,
+        "forks": 58186,
+        "open_issues": 4246,
+        "language": "Python",
+        "default_branch": "master",
+        "archived": false,
+        "updated_at": "2027-01-02T03:10:15Z"
+      }
     }
   ]
 }
