@@ -34,7 +34,7 @@
 [![效果预览](../assets/demos/top-nav-motion-preview.gif)](https://znkucn.github.io/resource-library/demos/top-nav-motion.html)
 
 - **许可**：未标注
-- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 — · 最后检查 —
+- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 — · 最后检查 2027-01-02
 - **标签**：UI动效、顶部导航、交互设计、设计教程
 
 ## 抖音视频总结笔记（1）

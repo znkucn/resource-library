@@ -2,7 +2,7 @@
   "schema": 2,
   "name": "公共资源库",
   "description": "本人此前通过多种渠道收藏了大量优质互联网资源，但因收藏方式较为分散，真正需要时查找不便、难以充分利用。为此建立本库，集中整理收藏，便于随时索引取用；同时发扬开放共享的精神，将目录分享给有需要的朋友。\n\n本库资源由本人日常收藏整理，均来源于互联网公开渠道；本库仅提供索引、说明与引用链接，不构成授权或背书。使用前请自行核实来源及安全性，务必遵守原项目官网许可与相关法律法规；因下载、安装或使用第三方资源产生的风险、损失和索赔，由使用者自行承担，本人在法律允许范围内不承担责任。\n\n资源版权及许可归原作者或原项目所有。本库为个人非商业整理，不从中获利；如认为收录不当，或权利人不希望被收录，可通过 [GitHub Issues](https://github.com/znkucn/resource-library/issues) 联系本人移除。",
-  "updated_at": "2027-01-02T09:20:26+08:00",
+  "updated_at": "2027-01-02T09:29:26+08:00",
   "sections": [
     {
       "id": "software",
@@ -52,7 +52,7 @@
       "not_suitable_for": "只需要极轻量页面、想避免动画开销，或需要现成后端业务逻辑的项目。",
       "collected_at": "2027-01-01",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:18+08:00",
+      "last_checked": "2027-01-02T09:29:26+08:00",
       "license": "MIT",
       "tags": [
         "组件库",
@@ -72,19 +72,19 @@
         "full_name": "csuyincs-creator/dawnui",
         "html_url": "https://github.com/csuyincs-creator/dawnui",
         "description": null,
-        "stars": 734,
-        "forks": 89,
-        "open_issues": 0,
-        "pushed_at": "2026-12-31T15:33:06Z",
-        "updated_at": "2027-01-01T07:38:53Z",
+        "stars": 747,
+        "forks": 90,
+        "open_issues": 1,
+        "pushed_at": "2027-01-01T10:16:22Z",
+        "updated_at": "2027-01-01T19:12:24Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
         "language": "HTML",
         "latest_commit": {
-          "sha": "8fd35e2f2f5aabe669dff3bb50e35258b23e8105",
-          "date": "2026-12-31T15:32:48Z",
-          "message": "Release three round collections and adopt MIT for DawnUI Free"
+          "sha": "00cdd116394c24ee4d456541868625b0998659cd",
+          "date": "2027-01-01T10:16:22Z",
+          "message": "docs: align DawnUI Free commercial use guidance with MIT license"
         }
       },
       "mirror_github": {
@@ -92,11 +92,11 @@
         "html_url": "https://github.com/znkucn/dawnui",
         "fork": true,
         "default_branch": "main",
-        "pushed_at": "2027-01-01T08:04:55Z",
+        "pushed_at": "2027-01-02T00:50:53Z",
         "latest_commit": {
-          "sha": "5aad423b6aa5c225626ed51add4d7805697c6b05",
-          "date": "2027-01-01T08:04:54Z",
-          "message": "chore: move upstream sync to 03:30 Asia/Shanghai"
+          "sha": "7fbb1e3061ece8e20c15371cef3b8bd48f58b9e3",
+          "date": "2027-01-02T00:50:53Z",
+          "message": "Merge branch 'csuyincs-creator:main' into main"
         }
       }
     },
@@ -126,7 +126,7 @@
       "not_suitable_for": "需要完整业务组件库，或强依赖后端交互的项目。",
       "collected_at": "2027-01-01",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:19+08:00",
+      "last_checked": "2027-01-02T09:29:28+08:00",
       "license": "MIT",
       "tags": [
         "动效",
@@ -140,11 +140,11 @@
         "full_name": "xiaxia-motion/xiaxia-motion-library",
         "html_url": "https://github.com/xiaxia-motion/xiaxia-motion-library",
         "description": "夏夏的AI灵感开源动效库｜按主题找 UI 动效，在线试玩、复制提示词、下载独立源码包。",
-        "stars": 262,
+        "stars": 274,
         "forks": 36,
         "open_issues": 0,
         "pushed_at": "2026-12-30T11:51:12Z",
-        "updated_at": "2027-01-01T04:41:15Z",
+        "updated_at": "2027-01-02T00:25:17Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
@@ -186,7 +186,7 @@
       "not_suitable_for": "直接作为生产级可维护工程或团队协作代码库。",
       "collected_at": "2027-01-01",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:20+08:00",
+      "last_checked": "2027-01-02T09:29:29+08:00",
       "license": "MIT",
       "tags": [
         "设计生成器",
@@ -223,21 +223,21 @@
               "name": "SHA256SUMS",
               "size": 168,
               "content_type": "application/octet-stream",
-              "download_count": 24,
+              "download_count": 25,
               "browser_download_url": "https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v4.0.0/SHA256SUMS"
             },
             {
               "name": "xiaxia-design.zip",
               "size": 2267392,
               "content_type": "application/zip",
-              "download_count": 198,
+              "download_count": 202,
               "browser_download_url": "https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v4.0.0/xiaxia-design.zip"
             },
             {
               "name": "xiaxia-sites.html",
               "size": 1249953,
               "content_type": "text/html; charset=utf-8",
-              "download_count": 14,
+              "download_count": 18,
               "browser_download_url": "https://github.com/xiaxia-motion/xiaxia-design-skill/releases/download/v4.0.0/xiaxia-sites.html"
             }
           ]
@@ -262,7 +262,7 @@
       "not_suitable_for": "把它当成现成组件库或完整可交付设计系统。",
       "collected_at": "2026-12-27",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-02T09:20:26+08:00",
+      "last_checked": "2027-01-02T09:29:30+08:00",
       "license": "MIT",
       "tags": [
         "设计规范",
@@ -276,18 +276,18 @@
         "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
         "html_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
         "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
-        "stars": 177982,
-        "forks": 18374,
+        "stars": 177998,
+        "forks": 18378,
         "open_issues": 341,
         "pushed_at": "2027-01-01T22:04:35Z",
-        "updated_at": "2027-01-02T01:04:45Z",
+        "updated_at": "2027-01-02T01:29:02Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
         "latest_commit": {
           "sha": "21b11dcd365909c6e9bb3f8a708a0d7e8d724d2e",
-          "date": "2026-12-31T22:04:35Z",
+          "date": "2027-01-01T22:04:35Z",
           "message": "fix(ui-styling): tolerate malformed shadcn config field types (#990) (#991)"
         },
         "latest_release": {
@@ -318,7 +318,7 @@
       "not_suitable_for": "传统静态页面，或不想引入生成式 UI 运行时的项目。",
       "collected_at": "2026-12-28",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:22+08:00",
+      "last_checked": "2027-01-02T09:29:31+08:00",
       "license": "MIT",
       "tags": [
         "生成式 UI",
@@ -331,11 +331,11 @@
         "full_name": "thesysdev/openui",
         "html_url": "https://github.com/thesysdev/openui",
         "description": "The Open Standard for Generative UI",
-        "stars": 29261,
-        "forks": 1885,
+        "stars": 29440,
+        "forks": 1899,
         "open_issues": 343,
         "pushed_at": "2026-12-28T21:05:42Z",
-        "updated_at": "2027-01-01T08:18:26Z",
+        "updated_at": "2027-01-02T01:27:34Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
@@ -372,7 +372,7 @@
       "not_suitable_for": "纯网页自动化，或完全不能授予桌面操作权限的环境。",
       "collected_at": "2026-12-27",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:22+08:00",
+      "last_checked": "2027-01-02T09:29:32+08:00",
       "license": "Apache-2.0",
       "tags": [
         "桌面自动化",
@@ -385,11 +385,11 @@
         "full_name": "vercel-labs/agent-desktop",
         "html_url": "https://github.com/vercel-labs/agent-desktop",
         "description": "Computer use CLI for AI agents",
-        "stars": 29810,
-        "forks": 2244,
-        "open_issues": 124,
+        "stars": 29826,
+        "forks": 2247,
+        "open_issues": 126,
         "pushed_at": "2026-12-30T21:10:47Z",
-        "updated_at": "2027-01-01T08:25:53Z",
+        "updated_at": "2027-01-02T01:24:56Z",
         "archived": false,
         "default_branch": "main",
         "license": "Apache-2.0",
@@ -409,91 +409,91 @@
               "name": "agent-desktop-ffi-v1.4.1-aarch64-apple-darwin.tar.gz",
               "size": 2298046,
               "content_type": "application/x-gtar",
-              "download_count": 638,
+              "download_count": 648,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-ffi-v1.4.1-aarch64-apple-darwin.tar.gz"
             },
             {
               "name": "agent-desktop-ffi-v1.4.1-aarch64-pc-windows-msvc.zip",
               "size": 1825565,
               "content_type": "application/zip",
-              "download_count": 456,
+              "download_count": 465,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-ffi-v1.4.1-aarch64-pc-windows-msvc.zip"
             },
             {
               "name": "agent-desktop-ffi-v1.4.1-aarch64-unknown-linux-gnu.tar.gz",
               "size": 4705014,
               "content_type": "application/x-gtar",
-              "download_count": 131,
+              "download_count": 135,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-ffi-v1.4.1-aarch64-unknown-linux-gnu.tar.gz"
             },
             {
               "name": "agent-desktop-ffi-v1.4.1-x86_64-apple-darwin.tar.gz",
               "size": 2427929,
               "content_type": "application/x-gtar",
-              "download_count": 150,
+              "download_count": 152,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-ffi-v1.4.1-x86_64-apple-darwin.tar.gz"
             },
             {
               "name": "agent-desktop-ffi-v1.4.1-x86_64-pc-windows-msvc.zip",
               "size": 1887436,
               "content_type": "application/zip",
-              "download_count": 1083,
+              "download_count": 1107,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-ffi-v1.4.1-x86_64-pc-windows-msvc.zip"
             },
             {
               "name": "agent-desktop-ffi-v1.4.1-x86_64-unknown-linux-gnu.tar.gz",
               "size": 4845983,
               "content_type": "application/x-gtar",
-              "download_count": 900,
+              "download_count": 968,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-ffi-v1.4.1-x86_64-unknown-linux-gnu.tar.gz"
             },
             {
               "name": "agent-desktop-v1.4.1-aarch64-apple-darwin.tar.gz",
               "size": 2556171,
               "content_type": "application/x-gtar",
-              "download_count": 5093,
+              "download_count": 5299,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-v1.4.1-aarch64-apple-darwin.tar.gz"
             },
             {
               "name": "agent-desktop-v1.4.1-aarch64-pc-windows-msvc.tar.gz",
               "size": 1998095,
               "content_type": "application/x-gtar",
-              "download_count": 623,
+              "download_count": 653,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-v1.4.1-aarch64-pc-windows-msvc.tar.gz"
             },
             {
               "name": "agent-desktop-v1.4.1-aarch64-unknown-linux-gnu.tar.gz",
               "size": 4570503,
               "content_type": "application/x-gtar",
-              "download_count": 746,
+              "download_count": 800,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-v1.4.1-aarch64-unknown-linux-gnu.tar.gz"
             },
             {
               "name": "agent-desktop-v1.4.1-x86_64-apple-darwin.tar.gz",
               "size": 2703959,
               "content_type": "application/x-gtar",
-              "download_count": 1404,
+              "download_count": 1463,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-v1.4.1-x86_64-apple-darwin.tar.gz"
             },
             {
               "name": "agent-desktop-v1.4.1-x86_64-pc-windows-msvc.tar.gz",
               "size": 2068172,
               "content_type": "application/x-gtar",
-              "download_count": 15589,
+              "download_count": 15972,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-v1.4.1-x86_64-pc-windows-msvc.tar.gz"
             },
             {
               "name": "agent-desktop-v1.4.1-x86_64-unknown-linux-gnu.tar.gz",
               "size": 4732321,
               "content_type": "application/x-gtar",
-              "download_count": 5318,
+              "download_count": 5613,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/agent-desktop-v1.4.1-x86_64-unknown-linux-gnu.tar.gz"
             },
             {
               "name": "checksums.txt",
               "size": 1428,
               "content_type": "text/plain; charset=utf-8",
-              "download_count": 5654,
+              "download_count": 5813,
               "browser_download_url": "https://github.com/vercel-labs/agent-desktop/releases/download/v1.4.1/checksums.txt"
             }
           ]
@@ -518,7 +518,7 @@
       "not_suitable_for": "不想维护服务端，或无法接受命令执行安全风险的环境。",
       "collected_at": "2026-12-27",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:23+08:00",
+      "last_checked": "2027-01-02T09:29:32+08:00",
       "license": "MIT",
       "tags": [
         "个人助理",
@@ -531,172 +531,172 @@
         "full_name": "openclaw/openclaw",
         "html_url": "https://github.com/openclaw/openclaw",
         "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
-        "stars": 397225,
-        "forks": 83355,
-        "open_issues": 10151,
-        "pushed_at": "2027-01-01T08:26:09Z",
-        "updated_at": "2027-01-01T08:12:23Z",
+        "stars": 397263,
+        "forks": 83370,
+        "open_issues": 9792,
+        "pushed_at": "2027-01-02T01:29:23Z",
+        "updated_at": "2027-01-02T01:28:14Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
         "latest_commit": {
-          "sha": "ee71eef59b083a85b6ff064d050ad26522fa05b3",
-          "date": "2027-01-01T08:23:17Z",
-          "message": "fix: keep both tool lists in effect when tool search is on (#238322)"
+          "sha": "277d43b88813544ef77c2eb45f69b2edbc326df4",
+          "date": "2027-01-02T01:23:51Z",
+          "message": "refactor(gateway): simplify worker live-event test fixtures (#238714)"
         },
         "latest_release": {
-          "tag_name": "v2026.12.26",
-          "name": "openclaw 2026.12.26",
-          "published_at": "2027-01-01T05:54:53Z",
-          "html_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.26",
+          "tag_name": "v2026.12.27",
+          "name": "openclaw 2026.12.27",
+          "published_at": "2027-01-01T15:43:47Z",
+          "html_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.27",
           "assets": [
             {
               "name": "latest.json",
-              "size": 3711,
+              "size": 3700,
               "content_type": "application/json",
-              "download_count": 47,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/latest.json"
+              "download_count": 633,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/latest.json"
             },
             {
-              "name": "OpenClaw-2026.12.26-amd64.AppImage",
-              "size": 502335992,
+              "name": "OpenClaw-2026.12.27-amd64.AppImage",
+              "size": 502352376,
               "content_type": "application/vnd.appimage",
-              "download_count": 30,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26-amd64.AppImage"
+              "download_count": 351,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27-amd64.AppImage"
             },
             {
-              "name": "OpenClaw-2026.12.26-amd64.deb",
-              "size": 423427872,
+              "name": "OpenClaw-2026.12.27-amd64.deb",
+              "size": 423474412,
               "content_type": "application/x-debian-package",
-              "download_count": 13,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26-amd64.deb"
+              "download_count": 139,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27-amd64.deb"
             },
             {
-              "name": "OpenClaw-2026.12.26-arm64.dmg",
-              "size": 236189438,
+              "name": "OpenClaw-2026.12.27-arm64.dmg",
+              "size": 236651639,
               "content_type": "application/x-apple-diskimage",
-              "download_count": 3,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26-arm64.dmg"
+              "download_count": 109,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27-arm64.dmg"
             },
             {
-              "name": "OpenClaw-2026.12.26-arm64.dSYM.zip",
-              "size": 51136772,
+              "name": "OpenClaw-2026.12.27-arm64.dSYM.zip",
+              "size": 51136866,
               "content_type": "application/zip",
-              "download_count": 0,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26-arm64.dSYM.zip"
+              "download_count": 7,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27-arm64.dSYM.zip"
             },
             {
-              "name": "OpenClaw-2026.12.26-arm64.zip",
-              "size": 317527524,
+              "name": "OpenClaw-2026.12.27-arm64.zip",
+              "size": 317555534,
               "content_type": "application/zip",
-              "download_count": 4,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26-arm64.zip"
+              "download_count": 211,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27-arm64.zip"
             },
             {
-              "name": "openclaw-2026.12.26-dependency-evidence.zip",
-              "size": 334348,
+              "name": "openclaw-2026.12.27-dependency-evidence.zip",
+              "size": 335074,
               "content_type": "application/zip",
-              "download_count": 26,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/openclaw-2026.12.26-dependency-evidence.zip"
+              "download_count": 74,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/openclaw-2026.12.27-dependency-evidence.zip"
             },
             {
-              "name": "OpenClaw-2026.12.26-linux.json",
-              "size": 3711,
+              "name": "OpenClaw-2026.12.27-linux.json",
+              "size": 3700,
               "content_type": "application/json",
-              "download_count": 16,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26-linux.json"
+              "download_count": 35,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27-linux.json"
             },
             {
-              "name": "openclaw-2026.12.26-postpublish-evidence.json",
-              "size": 88096,
+              "name": "openclaw-2026.12.27-postpublish-evidence.json",
+              "size": 88095,
               "content_type": "application/json",
-              "download_count": 22,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/openclaw-2026.12.26-postpublish-evidence.json"
+              "download_count": 66,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/openclaw-2026.12.27-postpublish-evidence.json"
             },
             {
-              "name": "openclaw-2026.12.26-postpublish-evidence.json.sha256",
+              "name": "openclaw-2026.12.27-postpublish-evidence.json.sha256",
               "size": 112,
               "content_type": "application/octet-stream",
-              "download_count": 18,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/openclaw-2026.12.26-postpublish-evidence.json.sha256"
+              "download_count": 37,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/openclaw-2026.12.27-postpublish-evidence.json.sha256"
             },
             {
-              "name": "openclaw-2026.12.26-release-manifest.json",
-              "size": 311103,
+              "name": "openclaw-2026.12.27-release-manifest.json",
+              "size": 310508,
               "content_type": "application/json",
-              "download_count": 22,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/openclaw-2026.12.26-release-manifest.json"
+              "download_count": 80,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/openclaw-2026.12.27-release-manifest.json"
             },
             {
-              "name": "openclaw-2026.12.26-release-manifest.json.sha256",
+              "name": "openclaw-2026.12.27-release-manifest.json.sha256",
               "size": 108,
               "content_type": "application/octet-stream",
-              "download_count": 20,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/openclaw-2026.12.26-release-manifest.json.sha256"
+              "download_count": 39,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/openclaw-2026.12.27-release-manifest.json.sha256"
             },
             {
-              "name": "openclaw-2026.12.26-stable-main-closeout.json",
-              "size": 2374,
+              "name": "openclaw-2026.12.27-stable-main-closeout.json",
+              "size": 3813,
               "content_type": "application/json",
-              "download_count": 7,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/openclaw-2026.12.26-stable-main-closeout.json"
+              "download_count": 12,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/openclaw-2026.12.27-stable-main-closeout.json"
             },
             {
-              "name": "openclaw-2026.12.26-stable-main-closeout.json.sha256",
+              "name": "openclaw-2026.12.27-stable-main-closeout.json.sha256",
               "size": 112,
               "content_type": "application/octet-stream",
-              "download_count": 3,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/openclaw-2026.12.26-stable-main-closeout.json.sha256"
+              "download_count": 10,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/openclaw-2026.12.27-stable-main-closeout.json.sha256"
             },
             {
-              "name": "OpenClaw-2026.12.26-x86_64.dmg",
-              "size": 258212458,
+              "name": "OpenClaw-2026.12.27-x86_64.dmg",
+              "size": 258194703,
               "content_type": "application/x-apple-diskimage",
-              "download_count": 2,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26-x86_64.dmg"
+              "download_count": 44,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27-x86_64.dmg"
             },
             {
-              "name": "OpenClaw-2026.12.26-x86_64.dSYM.zip",
-              "size": 53778419,
+              "name": "OpenClaw-2026.12.27-x86_64.dSYM.zip",
+              "size": 53778433,
               "content_type": "application/zip",
-              "download_count": 0,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26-x86_64.dSYM.zip"
+              "download_count": 8,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27-x86_64.dSYM.zip"
             },
             {
-              "name": "OpenClaw-2026.12.26-x86_64.zip",
-              "size": 333487359,
+              "name": "OpenClaw-2026.12.27-x86_64.zip",
+              "size": 333419034,
               "content_type": "application/zip",
-              "download_count": 2,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26-x86_64.zip"
+              "download_count": 23,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27-x86_64.zip"
             },
             {
-              "name": "OpenClaw-2026.12.26.dmg",
-              "size": 370965476,
+              "name": "OpenClaw-2026.12.27.dmg",
+              "size": 371203823,
               "content_type": "application/x-apple-diskimage",
-              "download_count": 2,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26.dmg"
+              "download_count": 267,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27.dmg"
             },
             {
-              "name": "OpenClaw-2026.12.26.dSYM.zip",
-              "size": 103243996,
+              "name": "OpenClaw-2026.12.27.dSYM.zip",
+              "size": 103244067,
               "content_type": "application/zip",
-              "download_count": 0,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26.dSYM.zip"
+              "download_count": 8,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27.dSYM.zip"
             },
             {
-              "name": "OpenClaw-2026.12.26.zip",
-              "size": 487773231,
+              "name": "OpenClaw-2026.12.27.zip",
+              "size": 487801347,
               "content_type": "application/zip",
-              "download_count": 4,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/OpenClaw-2026.12.26.zip"
+              "download_count": 240,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/OpenClaw-2026.12.27.zip"
             },
             {
               "name": "SHA256SUMS.linux-app.txt",
               "size": 201,
               "content_type": "text/plain; charset=utf-8",
-              "download_count": 12,
-              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.26/SHA256SUMS.linux-app.txt"
+              "download_count": 53,
+              "browser_download_url": "https://github.com/openclaw/openclaw/releases/download/v2026.12.27/SHA256SUMS.linux-app.txt"
             }
           ]
         }
@@ -721,7 +721,7 @@
       "not_suitable_for": "只需单次简单对话，或不想管理多 Agent 权限与任务状态。",
       "collected_at": "2026-12-28",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:24+08:00",
+      "last_checked": "2027-01-02T09:29:33+08:00",
       "license": "MIT",
       "tags": [
         "多 Agent",
@@ -734,19 +734,19 @@
         "full_name": "stablyai/orca",
         "html_url": "https://github.com/stablyai/orca",
         "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
-        "stars": 228792,
-        "forks": 14985,
-        "open_issues": 15258,
-        "pushed_at": "2027-01-01T08:26:16Z",
-        "updated_at": "2027-01-01T08:26:01Z",
+        "stars": 229936,
+        "forks": 15059,
+        "open_issues": 15509,
+        "pushed_at": "2027-01-02T01:29:11Z",
+        "updated_at": "2027-01-02T01:29:10Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
         "language": "TypeScript",
         "latest_commit": {
-          "sha": "3d1a5cdd37b7a91087f0b4ad9995fdbd113aa221",
-          "date": "2027-01-01T08:26:02Z",
-          "message": "perf(renderer): avoid full-viewport GPU overlap layers over WebGL terminals (#100853)"
+          "sha": "211a48af91ac4824a80018de1e12e244e3215281",
+          "date": "2027-01-02T01:28:26Z",
+          "message": "fix(terminal): keep CJK prose marks out of file links (#102531)"
         },
         "latest_release": {
           "tag_name": "v1.4.329",
@@ -758,378 +758,378 @@
               "name": "install-orca-server.sh",
               "size": 24069,
               "content_type": "application/x-shellscript",
-              "download_count": 1129,
+              "download_count": 2215,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/install-orca-server.sh"
             },
             {
               "name": "latest-arm64.yml",
               "size": 391,
               "content_type": "application/octet-stream",
-              "download_count": 160,
+              "download_count": 276,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/latest-arm64.yml"
             },
             {
               "name": "latest-linux-arm64.yml",
               "size": 726,
               "content_type": "text/yaml",
-              "download_count": 6074,
+              "download_count": 10710,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/latest-linux-arm64.yml"
             },
             {
               "name": "latest-linux.yml",
               "size": 713,
               "content_type": "text/yaml",
-              "download_count": 64776,
+              "download_count": 112158,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/latest-linux.yml"
             },
             {
               "name": "latest-mac.yml",
               "size": 867,
               "content_type": "application/yaml",
-              "download_count": 371087,
+              "download_count": 598908,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/latest-mac.yml"
             },
             {
               "name": "latest.yml",
               "size": 379,
               "content_type": "application/octet-stream",
-              "download_count": 29121,
+              "download_count": 51367,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/latest.yml"
             },
             {
               "name": "mobile-new-look.png",
               "size": 606476,
               "content_type": "image/png",
-              "download_count": 12138,
+              "download_count": 17975,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/mobile-new-look.png"
             },
             {
               "name": "Orca-1.4.329-arm64-mac.zip",
               "size": 343787895,
               "content_type": "application/zip",
-              "download_count": 115648,
+              "download_count": 191268,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/Orca-1.4.329-arm64-mac.zip"
             },
             {
               "name": "Orca-1.4.329-arm64-mac.zip.blockmap",
               "size": 360641,
               "content_type": "application/octet-stream",
-              "download_count": 33866,
+              "download_count": 44538,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/Orca-1.4.329-arm64-mac.zip.blockmap"
             },
             {
               "name": "Orca-1.4.329-mac.zip",
               "size": 353076010,
               "content_type": "application/zip",
-              "download_count": 78863,
+              "download_count": 141284,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/Orca-1.4.329-mac.zip"
             },
             {
               "name": "Orca-1.4.329-mac.zip.blockmap",
               "size": 369288,
               "content_type": "application/octet-stream",
-              "download_count": 2178,
+              "download_count": 2611,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/Orca-1.4.329-mac.zip.blockmap"
             },
             {
               "name": "orca-daemon-runtime-darwin-arm64.zst",
               "size": 25418580,
               "content_type": "application/zstd",
-              "download_count": 2160,
+              "download_count": 2513,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-daemon-runtime-darwin-arm64.zst"
             },
             {
               "name": "orca-daemon-runtime-darwin-arm64.zst.sha256",
               "size": 202,
               "content_type": "application/octet-stream",
-              "download_count": 2097,
+              "download_count": 2441,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-daemon-runtime-darwin-arm64.zst.sha256"
             },
             {
               "name": "orca-daemon-runtime-darwin-x64.zst",
               "size": 27977814,
               "content_type": "application/zstd",
-              "download_count": 92,
+              "download_count": 112,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-daemon-runtime-darwin-x64.zst"
             },
             {
               "name": "orca-daemon-runtime-darwin-x64.zst.sha256",
               "size": 198,
               "content_type": "application/octet-stream",
-              "download_count": 92,
+              "download_count": 115,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-daemon-runtime-darwin-x64.zst.sha256"
             },
             {
               "name": "orca-ide-1.4.329.aarch64.rpm",
               "size": 217486697,
               "content_type": "application/x-redhat-package-manager",
-              "download_count": 996,
+              "download_count": 1862,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-ide-1.4.329.aarch64.rpm"
             },
             {
               "name": "orca-ide-1.4.329.x86_64.rpm",
               "size": 229085725,
               "content_type": "application/x-redhat-package-manager",
-              "download_count": 13165,
+              "download_count": 23735,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-ide-1.4.329.x86_64.rpm"
             },
             {
               "name": "orca-ide_1.4.329_amd64.deb",
               "size": 266133400,
               "content_type": "application/octet-stream",
-              "download_count": 20270,
+              "download_count": 35907,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-ide_1.4.329_amd64.deb"
             },
             {
               "name": "orca-ide_1.4.329_arm64.deb",
               "size": 252463844,
               "content_type": "application/octet-stream",
-              "download_count": 1809,
+              "download_count": 3514,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-ide_1.4.329_arm64.deb"
             },
             {
               "name": "orca-linux-arm64.AppImage",
               "size": 346793210,
               "content_type": "application/octet-stream",
-              "download_count": 3427,
+              "download_count": 5995,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-linux-arm64.AppImage"
             },
             {
               "name": "orca-linux.AppImage",
               "size": 354065050,
               "content_type": "application/octet-stream",
-              "download_count": 30331,
+              "download_count": 52580,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-linux.AppImage"
             },
             {
               "name": "orca-macos-arm64.dmg",
               "size": 339540193,
               "content_type": "application/x-apple-diskimage",
-              "download_count": 85717,
+              "download_count": 154573,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-macos-arm64.dmg"
             },
             {
               "name": "orca-macos-arm64.dmg.blockmap",
               "size": 355605,
               "content_type": "application/octet-stream",
-              "download_count": 25,
+              "download_count": 38,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-macos-arm64.dmg.blockmap"
             },
             {
               "name": "orca-macos-x64.dmg",
               "size": 349338600,
               "content_type": "application/x-apple-diskimage",
-              "download_count": 76940,
+              "download_count": 139411,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-macos-x64.dmg"
             },
             {
               "name": "orca-macos-x64.dmg.blockmap",
               "size": 365668,
               "content_type": "application/octet-stream",
-              "download_count": 13,
+              "download_count": 20,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-macos-x64.dmg.blockmap"
             },
             {
               "name": "orca-mobile-page-sourcemaps-v1.4.329.zip",
               "size": 8321278,
               "content_type": "application/zip",
-              "download_count": 38,
+              "download_count": 48,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-mobile-page-sourcemaps-v1.4.329.zip"
             },
             {
               "name": "orca-runtime-darwin-arm64",
               "size": 117585250,
               "content_type": "application/octet-stream",
-              "download_count": 107,
+              "download_count": 155,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-darwin-arm64"
             },
             {
               "name": "orca-runtime-darwin-arm64.libsqlite3.dylib",
               "size": 1764928,
               "content_type": "application/octet-stream",
-              "download_count": 57,
+              "download_count": 91,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-darwin-arm64.libsqlite3.dylib"
             },
             {
               "name": "orca-runtime-darwin-arm64.libsqlite3.dylib.sha256",
               "size": 109,
               "content_type": "application/octet-stream",
-              "download_count": 54,
+              "download_count": 84,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-darwin-arm64.libsqlite3.dylib.sha256"
             },
             {
               "name": "orca-runtime-darwin-arm64.sha256",
               "size": 92,
               "content_type": "application/octet-stream",
-              "download_count": 86,
+              "download_count": 125,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-darwin-arm64.sha256"
             },
             {
               "name": "orca-runtime-darwin-x64",
               "size": 117211314,
               "content_type": "application/octet-stream",
-              "download_count": 22,
+              "download_count": 33,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-darwin-x64"
             },
             {
               "name": "orca-runtime-darwin-x64.libsqlite3.dylib",
               "size": 1812744,
               "content_type": "application/octet-stream",
-              "download_count": 15,
+              "download_count": 24,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-darwin-x64.libsqlite3.dylib"
             },
             {
               "name": "orca-runtime-darwin-x64.libsqlite3.dylib.sha256",
               "size": 107,
               "content_type": "application/octet-stream",
-              "download_count": 19,
+              "download_count": 32,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-darwin-x64.libsqlite3.dylib.sha256"
             },
             {
               "name": "orca-runtime-darwin-x64.sha256",
               "size": 90,
               "content_type": "application/octet-stream",
-              "download_count": 19,
+              "download_count": 29,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-darwin-x64.sha256"
             },
             {
               "name": "orca-runtime-linux-arm64",
               "size": 130273008,
               "content_type": "application/octet-stream",
-              "download_count": 19,
+              "download_count": 37,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-linux-arm64"
             },
             {
               "name": "orca-runtime-linux-arm64.sha256",
               "size": 91,
               "content_type": "application/octet-stream",
-              "download_count": 20,
+              "download_count": 30,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-linux-arm64.sha256"
             },
             {
               "name": "orca-runtime-linux-x64",
               "size": 130051280,
               "content_type": "application/octet-stream",
-              "download_count": 76,
+              "download_count": 131,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-linux-x64"
             },
             {
               "name": "orca-runtime-linux-x64.sha256",
               "size": 89,
               "content_type": "application/octet-stream",
-              "download_count": 47,
+              "download_count": 78,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-linux-x64.sha256"
             },
             {
               "name": "orca-runtime-win32-x64.exe",
               "size": 133201920,
               "content_type": "application/x-msdownload",
-              "download_count": 299,
+              "download_count": 491,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-win32-x64.exe"
             },
             {
               "name": "orca-runtime-win32-x64.exe.sha256",
               "size": 93,
               "content_type": "application/octet-stream",
-              "download_count": 81,
+              "download_count": 109,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-runtime-win32-x64.exe.sha256"
             },
             {
               "name": "orca-server-bun-linux-arm64.tar.zst",
               "size": 118202932,
               "content_type": "application/zstd",
-              "download_count": 17,
+              "download_count": 28,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-server-bun-linux-arm64.tar.zst"
             },
             {
               "name": "orca-server-bun-linux-arm64.tar.zst.sha256",
               "size": 200,
               "content_type": "application/octet-stream",
-              "download_count": 18,
+              "download_count": 30,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-server-bun-linux-arm64.tar.zst.sha256"
             },
             {
               "name": "orca-server-bun-linux-x64.tar.zst",
               "size": 120654284,
               "content_type": "application/zstd",
-              "download_count": 31,
+              "download_count": 67,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-server-bun-linux-x64.tar.zst"
             },
             {
               "name": "orca-server-bun-linux-x64.tar.zst.sha256",
               "size": 196,
               "content_type": "application/octet-stream",
-              "download_count": 24,
+              "download_count": 41,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-server-bun-linux-x64.tar.zst.sha256"
             },
             {
               "name": "orca-server-linux-arm64.tar.gz",
               "size": 74929598,
               "content_type": "application/x-gtar",
-              "download_count": 452,
+              "download_count": 800,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-server-linux-arm64.tar.gz"
             },
             {
               "name": "orca-server-linux-x64.tar.gz",
               "size": 75264505,
               "content_type": "application/x-gtar",
-              "download_count": 3635,
+              "download_count": 6072,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-server-linux-x64.tar.gz"
             },
             {
               "name": "orca-server-sha256sums.txt",
               "size": 192,
               "content_type": "text/plain; charset=utf-8",
-              "download_count": 9162,
+              "download_count": 20229,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-server-sha256sums.txt"
             },
             {
               "name": "orca-sourcemaps-v1.4.329.zip",
               "size": 44744481,
               "content_type": "application/zip",
-              "download_count": 43,
+              "download_count": 60,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-sourcemaps-v1.4.329.zip"
             },
             {
               "name": "orca-windows-setup-arm64.exe",
               "size": 265265680,
               "content_type": "application/x-msdownload",
-              "download_count": 739,
+              "download_count": 1322,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-windows-setup-arm64.exe"
             },
             {
               "name": "orca-windows-setup-arm64.exe.blockmap",
               "size": 274950,
               "content_type": "application/octet-stream",
-              "download_count": 41,
+              "download_count": 65,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-windows-setup-arm64.exe.blockmap"
             },
             {
               "name": "orca-windows-setup.exe",
               "size": 272714640,
               "content_type": "application/x-msdownload",
-              "download_count": 99305,
+              "download_count": 167125,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-windows-setup.exe"
             },
             {
               "name": "orca-windows-setup.exe.blockmap",
               "size": 282645,
               "content_type": "application/octet-stream",
-              "download_count": 27340,
+              "download_count": 37201,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/orca-windows-setup.exe.blockmap"
             },
             {
               "name": "stable-arm64.yml",
               "size": 391,
               "content_type": "application/octet-stream",
-              "download_count": 1168,
+              "download_count": 1948,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/stable-arm64.yml"
             },
             {
               "name": "stable.yml",
               "size": 379,
               "content_type": "application/octet-stream",
-              "download_count": 200957,
+              "download_count": 313830,
               "browser_download_url": "https://github.com/stablyai/orca/releases/download/v1.4.329/stable.yml"
             }
           ]
@@ -1154,7 +1154,7 @@
       "not_suitable_for": "生产环境或无沙箱高权限使用（Alpha 且无沙箱，需谨慎授权）。",
       "collected_at": "2026-12-28",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:24+08:00",
+      "last_checked": "2027-01-02T09:29:34+08:00",
       "license": "MIT",
       "tags": [
         "Agent Harness",
@@ -1167,19 +1167,19 @@
         "full_name": "microsoft/FreeHand",
         "html_url": "https://github.com/microsoft/FreeHand",
         "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for context, cost and time, and leaves the rest to the model.",
-        "stars": 15560,
-        "forks": 1354,
-        "open_issues": 708,
-        "pushed_at": "2027-01-01T04:25:56Z",
-        "updated_at": "2027-01-01T08:13:23Z",
+        "stars": 15631,
+        "forks": 1364,
+        "open_issues": 668,
+        "pushed_at": "2027-01-01T22:59:45Z",
+        "updated_at": "2027-01-02T01:06:15Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
         "latest_commit": {
-          "sha": "d99e89f386375084ed0730e6e27992e6f3c260c5",
-          "date": "2026-12-31T19:34:30Z",
-          "message": "Keep answers from services that send empty events or odd usage (#1488)"
+          "sha": "97c5ed633e3dc6b6ef35a31b2294ea588c8261dd",
+          "date": "2027-01-01T22:59:43Z",
+          "message": "Explain failed summaries and retry compaction in the same turn (#1537)"
         }
       }
     },
@@ -1201,7 +1201,7 @@
       "not_suitable_for": "需要复杂剪辑交互或实拍素材处理的传统剪辑流程。",
       "collected_at": "2026-12-27",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:25+08:00",
+      "last_checked": "2027-01-02T09:29:35+08:00",
       "license": "Apache-2.0",
       "tags": [
         "视频生成",
@@ -1214,74 +1214,74 @@
         "full_name": "heygen-com/hyperframes",
         "html_url": "https://github.com/heygen-com/hyperframes",
         "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
-        "stars": 117779,
-        "forks": 11543,
-        "open_issues": 263,
-        "pushed_at": "2027-01-01T08:23:39Z",
-        "updated_at": "2027-01-01T08:22:08Z",
+        "stars": 118257,
+        "forks": 11637,
+        "open_issues": 234,
+        "pushed_at": "2027-01-02T01:20:40Z",
+        "updated_at": "2027-01-02T01:29:14Z",
         "archived": false,
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "TypeScript",
         "latest_commit": {
-          "sha": "fc432fcf74e412c4b86f7f32dd6f01c092f63a88",
-          "date": "2027-01-01T08:10:39Z",
-          "message": "fix(sdk): locate system Chrome for browser tests (#11333)"
+          "sha": "35305edea89c3d4f4f6aa80f0b345dbf8bd4649d",
+          "date": "2027-01-02T01:06:51Z",
+          "message": "fix(producer): the render limit warning names the setting and what was typed (#11421)"
         },
         "latest_release": {
-          "tag_name": "v0.10.85",
-          "name": "v0.10.85",
-          "published_at": "2026-12-31T20:31:49Z",
-          "html_url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.85",
+          "tag_name": "v0.10.86",
+          "name": "v0.10.86",
+          "published_at": "2027-01-01T19:37:17Z",
+          "html_url": "https://github.com/heygen-com/hyperframes/releases/tag/v0.10.86",
           "assets": [
             {
               "name": "hyperframes-agent-plugin.json",
               "size": 421,
               "content_type": "application/json",
-              "download_count": 42,
-              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.85/hyperframes-agent-plugin.json"
+              "download_count": 22,
+              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.86/hyperframes-agent-plugin.json"
             },
             {
               "name": "hyperframes-agent-plugin.sha256",
               "size": 95,
               "content_type": "application/octet-stream",
-              "download_count": 34,
-              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.85/hyperframes-agent-plugin.sha256"
+              "download_count": 9,
+              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.86/hyperframes-agent-plugin.sha256"
             },
             {
               "name": "hyperframes-agent-plugin.zip",
-              "size": 2372536,
+              "size": 2376727,
               "content_type": "application/zip",
-              "download_count": 99,
-              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.85/hyperframes-agent-plugin.zip"
+              "download_count": 57,
+              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.86/hyperframes-agent-plugin.zip"
             },
             {
               "name": "hyperframes-lambda-handler.sha256",
               "size": 97,
               "content_type": "application/octet-stream",
               "download_count": 8,
-              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.85/hyperframes-lambda-handler.sha256"
+              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.86/hyperframes-lambda-handler.sha256"
             },
             {
               "name": "hyperframes-lambda-handler.zip",
-              "size": 132691795,
+              "size": 132694773,
               "content_type": "application/octet-stream",
-              "download_count": 23,
-              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.85/hyperframes-lambda-handler.zip"
+              "download_count": 18,
+              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.86/hyperframes-lambda-handler.zip"
             },
             {
               "name": "hyperframes-lambda-video-arm64.oci.tar",
-              "size": 396533760,
+              "size": 396536832,
               "content_type": "application/octet-stream",
-              "download_count": 10,
-              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.85/hyperframes-lambda-video-arm64.oci.tar"
+              "download_count": 7,
+              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.86/hyperframes-lambda-video-arm64.oci.tar"
             },
             {
               "name": "hyperframes-lambda-video-arm64.sha256",
               "size": 105,
               "content_type": "application/octet-stream",
-              "download_count": 9,
-              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.85/hyperframes-lambda-video-arm64.sha256"
+              "download_count": 8,
+              "browser_download_url": "https://github.com/heygen-com/hyperframes/releases/download/v0.10.86/hyperframes-lambda-video-arm64.sha256"
             }
           ]
         }
@@ -1306,7 +1306,7 @@
       "not_suitable_for": "不需要切片，或要求全云端批量处理的大规模商业流水线。",
       "collected_at": "2026-12-28",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:26+08:00",
+      "last_checked": "2027-01-02T09:29:36+08:00",
       "license": "MIT",
       "tags": [
         "视频切片",
@@ -1319,19 +1319,19 @@
         "full_name": "zhouxiaoka/autoclip",
         "html_url": "https://github.com/zhouxiaoka/autoclip",
         "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
-        "stars": 25817,
-        "forks": 3187,
-        "open_issues": 28,
-        "pushed_at": "2026-12-31T08:34:10Z",
-        "updated_at": "2027-01-01T08:13:39Z",
+        "stars": 25857,
+        "forks": 3190,
+        "open_issues": 23,
+        "pushed_at": "2027-01-01T16:50:18Z",
+        "updated_at": "2027-01-01T23:57:04Z",
         "archived": false,
         "default_branch": "main",
         "license": "MIT",
         "language": "Python",
         "latest_commit": {
-          "sha": "3cb261fb96c9547e4e0778becb1bddadae48e54b",
-          "date": "2026-12-30T18:22:40Z",
-          "message": "fix(automotion): eliminate phantom pre-keyframe copy segment and add strict DTS demux check in smart_splice (#1518)"
+          "sha": "40479fc4dd40119caf1a1b5d2798322bb398cd3c",
+          "date": "2027-01-01T16:50:16Z",
+          "message": "fix(v1.8.6): Round 15b Mode 2 P0 CFR/av_diff/schema_invalid, P1 native V3 templates & P2 gesture avoidance (#1534)"
         },
         "latest_release": {
           "tag_name": "v1.8.5",
@@ -1343,70 +1343,70 @@
               "name": "autoclip-1.8.5-cli-mcp.zip",
               "size": 51266605,
               "content_type": "application/zip",
-              "download_count": 86,
+              "download_count": 109,
               "browser_download_url": "https://github.com/zhouxiaoka/autoclip/releases/download/v1.8.5/autoclip-1.8.5-cli-mcp.zip"
             },
             {
               "name": "AutoClip.Desktop_1.8.5_aarch64.app.tar.gz",
               "size": 280858035,
               "content_type": "application/gzip",
-              "download_count": 37,
+              "download_count": 103,
               "browser_download_url": "https://github.com/zhouxiaoka/autoclip/releases/download/v1.8.5/AutoClip.Desktop_1.8.5_aarch64.app.tar.gz"
             },
             {
               "name": "AutoClip.Desktop_1.8.5_aarch64.app.tar.gz.sig",
               "size": 436,
               "content_type": "application/pgp-signature",
-              "download_count": 8,
+              "download_count": 9,
               "browser_download_url": "https://github.com/zhouxiaoka/autoclip/releases/download/v1.8.5/AutoClip.Desktop_1.8.5_aarch64.app.tar.gz.sig"
             },
             {
               "name": "AutoClip.Desktop_1.8.5_aarch64.dmg",
               "size": 221683381,
               "content_type": "application/x-apple-diskimage",
-              "download_count": 256,
+              "download_count": 453,
               "browser_download_url": "https://github.com/zhouxiaoka/autoclip/releases/download/v1.8.5/AutoClip.Desktop_1.8.5_aarch64.dmg"
             },
             {
               "name": "AutoClip.Desktop_1.8.5_x64-setup.exe",
               "size": 228407239,
               "content_type": "application/x-msdos-program",
-              "download_count": 895,
+              "download_count": 1658,
               "browser_download_url": "https://github.com/zhouxiaoka/autoclip/releases/download/v1.8.5/AutoClip.Desktop_1.8.5_x64-setup.exe"
             },
             {
               "name": "AutoClip.Desktop_1.8.5_x64-setup.exe.sig",
               "size": 428,
               "content_type": "application/pgp-signature",
-              "download_count": 20,
+              "download_count": 30,
               "browser_download_url": "https://github.com/zhouxiaoka/autoclip/releases/download/v1.8.5/AutoClip.Desktop_1.8.5_x64-setup.exe.sig"
             },
             {
               "name": "autoclip_mcp-1.8.5-py3-none-any.whl",
               "size": 51295002,
               "content_type": "application/octet-stream",
-              "download_count": 26,
+              "download_count": 39,
               "browser_download_url": "https://github.com/zhouxiaoka/autoclip/releases/download/v1.8.5/autoclip_mcp-1.8.5-py3-none-any.whl"
             },
             {
               "name": "build-provenance.json",
               "size": 1127,
               "content_type": "application/json",
-              "download_count": 76,
+              "download_count": 126,
               "browser_download_url": "https://github.com/zhouxiaoka/autoclip/releases/download/v1.8.5/build-provenance.json"
             },
             {
               "name": "latest.json",
               "size": 2519,
               "content_type": "application/json",
-              "download_count": 709,
+              "download_count": 1310,
               "browser_download_url": "https://github.com/zhouxiaoka/autoclip/releases/download/v1.8.5/latest.json"
             },
             {
               "name": "python-release-sha256.txt",
               "size": 195,
               "content_type": "text/plain",
-              "download_count": 21,
+              "download_count": 32,
               "browser_download_url": "https://github.com/zhouxiaoka/autoclip/releases/download/v1.8.5/python-release-sha256.txt"
             }
           ]
@@ -1431,7 +1431,7 @@
       "not_suitable_for": "需要复杂后端交易系统，或纯平面设计交付。",
       "collected_at": "2026-12-28",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:27+08:00",
+      "last_checked": "2027-01-02T09:29:37+08:00",
       "license": "MIT",
       "tags": [
         "Three.js",
@@ -1445,11 +1445,11 @@
         "full_name": "EverettFish/holo-card-studio",
         "html_url": "https://github.com/EverettFish/holo-card-studio",
         "description": "Turn the user's description or uploaded reference into a finished, editable Blender card and an interactive Three.js page. Preserve the requested subject, style, typography and destination. This skill contains code and text only; generated artwork belongs in the user's output project.",
-        "stars": 2253,
+        "stars": 2254,
         "forks": 280,
         "open_issues": 5,
         "pushed_at": "2026-09-22T06:51:32Z",
-        "updated_at": "2026-12-31T12:47:14Z",
+        "updated_at": "2027-01-01T15:43:20Z",
         "archived": false,
         "default_branch": "main",
         "license": "NOASSERTION",
@@ -1479,7 +1479,7 @@
       "not_suitable_for": "没有 LiDAR 设备，或需要高精度工业建模的场景。",
       "collected_at": "2026-12-28",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:27+08:00",
+      "last_checked": "2027-01-02T09:29:38+08:00",
       "license": "MIT",
       "tags": [
         "LiDAR",
@@ -1492,11 +1492,11 @@
         "full_name": "wesbos/3d-model-anything",
         "html_url": "https://github.com/wesbos/3d-model-anything",
         "description": "Capture iPhone LiDAR and photos, reconstruct editable Three.js rooms, and explore them in a browser.",
-        "stars": 3838,
-        "forks": 547,
+        "stars": 3851,
+        "forks": 548,
         "open_issues": 29,
         "pushed_at": "2026-12-14T16:48:18Z",
-        "updated_at": "2026-12-31T23:14:48Z",
+        "updated_at": "2027-01-02T01:27:16Z",
         "archived": false,
         "default_branch": "main",
         "license": "NOASSERTION",
@@ -1526,7 +1526,7 @@
       "not_suitable_for": "商业及任何 SaaS / 托管 / API 集成（需作者书面授权）。",
       "collected_at": "2026-12-30",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:28+08:00",
+      "last_checked": "2027-01-02T09:29:38+08:00",
       "license": "非商用（个人本地免费）",
       "license_note": "商用及任何 SaaS / 托管 / API 集成需作者书面授权。",
       "tags": [
@@ -1541,11 +1541,11 @@
         "full_name": "Wangtielong/loong-model",
         "html_url": "https://github.com/Wangtielong/loong-model",
         "description": "loong-model · 住宅交互白模库｜438 个 GLB，柜体组合与 1,084 项开合操作。离线看板、Three.js 与 Agent Skill。个人非商用免费，商用及 SaaS 需书面授权。",
-        "stars": 74,
-        "forks": 21,
+        "stars": 78,
+        "forks": 22,
         "open_issues": 1,
         "pushed_at": "2026-12-29T01:27:55Z",
-        "updated_at": "2027-01-01T05:20:34Z",
+        "updated_at": "2027-01-01T22:46:00Z",
         "archived": false,
         "default_branch": "main",
         "license": "NOASSERTION",
@@ -1565,28 +1565,28 @@
               "name": "loong-model-viewer.zip",
               "size": 10225242,
               "content_type": "application/zip",
-              "download_count": 482,
+              "download_count": 518,
               "browser_download_url": "https://github.com/Wangtielong/loong-model/releases/download/v1.1.1/loong-model-viewer.zip"
             },
             {
               "name": "loong-model.png",
               "size": 1790080,
               "content_type": "image/png",
-              "download_count": 81,
+              "download_count": 89,
               "browser_download_url": "https://github.com/Wangtielong/loong-model/releases/download/v1.1.1/loong-model.png"
             },
             {
               "name": "loong-model.zip",
               "size": 19837923,
               "content_type": "application/zip",
-              "download_count": 1868,
+              "download_count": 2011,
               "browser_download_url": "https://github.com/Wangtielong/loong-model/releases/download/v1.1.1/loong-model.zip"
             },
             {
               "name": "SHA256SUMS.txt",
               "size": 253,
               "content_type": "text/plain; charset=utf-8",
-              "download_count": 334,
+              "download_count": 351,
               "browser_download_url": "https://github.com/Wangtielong/loong-model/releases/download/v1.1.1/SHA256SUMS.txt"
             }
           ]
@@ -1611,7 +1611,7 @@
       "not_suitable_for": "没有图纸素材，或需要商业使用/企业内部集成（许可禁止）。",
       "collected_at": "2026-12-30",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:29+08:00",
+      "last_checked": "2027-01-02T09:29:39+08:00",
       "license": "PolyForm Noncommercial 1.0.0",
       "license_note": "禁止商业使用及企业内部集成，商用需联系作者授权。",
       "tags": [
@@ -1626,11 +1626,11 @@
         "full_name": "Wangtielong/cad-to-3d",
         "html_url": "https://github.com/Wangtielong/cad-to-3d",
         "description": "CAD 平面图直出可交互 3D 建筑白模的 AI Agent Skill（支持平层 / 跃层 / 别墅 · 浏览器直开 · 原图 1:1 核对 · 自动截图验收）",
-        "stars": 206,
-        "forks": 36,
+        "stars": 207,
+        "forks": 37,
         "open_issues": 0,
         "pushed_at": "2026-12-11T04:32:31Z",
-        "updated_at": "2026-12-31T18:33:13Z",
+        "updated_at": "2027-01-01T22:41:23Z",
         "archived": false,
         "default_branch": "main",
         "license": "NOASSERTION",
@@ -1661,7 +1661,7 @@
       "not_suitable_for": "对安全合规要求极高、不能开放远程连接端口的场景（需自行评估）。",
       "collected_at": "2026-12-28",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T16:26:29+08:00",
+      "last_checked": "2027-01-02T09:29:40+08:00",
       "license": "GPL-3.0",
       "tags": [
         "远程桌面",
@@ -1674,19 +1674,19 @@
         "full_name": "kunkundi/crossdesk",
         "html_url": "https://github.com/kunkundi/crossdesk",
         "description": "A lightweight, cross-platform remote desktop software with support for Web Client access",
-        "stars": 15184,
-        "forks": 1654,
-        "open_issues": 287,
-        "pushed_at": "2026-12-30T19:44:00Z",
-        "updated_at": "2027-01-01T08:26:14Z",
+        "stars": 15202,
+        "forks": 1658,
+        "open_issues": 282,
+        "pushed_at": "2027-01-01T20:49:42Z",
+        "updated_at": "2027-01-01T22:18:28Z",
         "archived": false,
         "default_branch": "dev",
         "license": "GPL-3.0",
         "language": "C++",
         "latest_commit": {
-          "sha": "5b49f8cc29e729c07c89e295232dc4b4d7e1283a",
-          "date": "2026-12-30T19:43:53Z",
-          "message": "[docs] fix sponsor logo sizing in localized READMEs"
+          "sha": "4074ee179fdc1300262cd441aefb495db87d8363",
+          "date": "2027-01-01T20:39:15Z",
+          "message": "[fix] update MiniRTC to fix desktop frame budget header lookup, refs #1060"
         },
         "latest_release": {
           "tag_name": "v1.7.14-1-20261228",
@@ -1698,91 +1698,91 @@
               "name": "crossdesk-android-arm64-v1.7.14-1-20261228.apk",
               "size": 30675220,
               "content_type": "application/vnd.android.package-archive",
-              "download_count": 1748,
+              "download_count": 1953,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-android-arm64-v1.7.14-1-20261228.apk"
             },
             {
               "name": "crossdesk-ios-arm64-unsigned-v1.7.14-1-20261228.ipa",
               "size": 10882485,
               "content_type": "application/octet-stream",
-              "download_count": 173,
+              "download_count": 207,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-ios-arm64-unsigned-v1.7.14-1-20261228.ipa"
             },
             {
               "name": "crossdesk-ios-arm64-unsigned-v1.7.14-1-20261228.zip",
               "size": 16529288,
               "content_type": "application/zip",
-              "download_count": 112,
+              "download_count": 120,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-ios-arm64-unsigned-v1.7.14-1-20261228.zip"
             },
             {
               "name": "crossdesk-linux-amd64-v1.7.14-1-20261228.deb",
               "size": 25425612,
               "content_type": "application/x-debian-package",
-              "download_count": 377,
+              "download_count": 443,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-linux-amd64-v1.7.14-1-20261228.deb"
             },
             {
               "name": "crossdesk-linux-arm64-v1.7.14-1-20261228.deb",
               "size": 23095752,
               "content_type": "application/x-debian-package",
-              "download_count": 174,
+              "download_count": 187,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-linux-arm64-v1.7.14-1-20261228.deb"
             },
             {
               "name": "crossdesk-macos-arm64-v1.7.14-1-20261228.pkg",
               "size": 27558699,
               "content_type": "application/octet-stream",
-              "download_count": 688,
+              "download_count": 761,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-macos-arm64-v1.7.14-1-20261228.pkg"
             },
             {
               "name": "crossdesk-macos-x64-v1.7.14-1-20261228.pkg",
               "size": 30563744,
               "content_type": "application/octet-stream",
-              "download_count": 256,
+              "download_count": 274,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-macos-x64-v1.7.14-1-20261228.pkg"
             },
             {
               "name": "crossdesk-virtual-desktop-xfce-linux-amd64-v1.7.14-1-20261228.deb",
               "size": 25425668,
               "content_type": "application/x-debian-package",
-              "download_count": 127,
+              "download_count": 136,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-virtual-desktop-xfce-linux-amd64-v1.7.14-1-20261228.deb"
             },
             {
               "name": "crossdesk-virtual-desktop-xfce-linux-arm64-v1.7.14-1-20261228.deb",
               "size": 23095812,
               "content_type": "application/x-debian-package",
-              "download_count": 80,
+              "download_count": 86,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-virtual-desktop-xfce-linux-arm64-v1.7.14-1-20261228.deb"
             },
             {
               "name": "crossdesk-win-x64-portable-v1.7.14-1-20261228.zip",
               "size": 32840784,
               "content_type": "application/zip",
-              "download_count": 1468,
+              "download_count": 1687,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-win-x64-portable-v1.7.14-1-20261228.zip"
             },
             {
               "name": "crossdesk-win-x64-v1.7.14-1-20261228.exe",
               "size": 23548963,
               "content_type": "application/x-msdos-program",
-              "download_count": 2459,
+              "download_count": 2746,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-win-x64-v1.7.14-1-20261228.exe"
             },
             {
               "name": "crossdesk-win-x86-portable-v1.7.14-1-20261228.zip",
               "size": 27626503,
               "content_type": "application/zip",
-              "download_count": 132,
+              "download_count": 147,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-win-x86-portable-v1.7.14-1-20261228.zip"
             },
             {
               "name": "crossdesk-win-x86-v1.7.14-1-20261228.exe",
               "size": 20565449,
               "content_type": "application/x-msdos-program",
-              "download_count": 180,
+              "download_count": 199,
               "browser_download_url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.14-1-20261228/crossdesk-win-x86-v1.7.14-1-20261228.exe"
             }
           ]
@@ -1810,7 +1810,7 @@
       "not_suitable_for": "不能替代软件官网的安全核验，也不提供 iOS App Store 应用；安装前仍需核对原项目、发布者、签名与许可。",
       "collected_at": "2027-01-01",
       "updated_at": "2027-01-01",
-      "last_checked": "2027-01-01T19:38:08+08:00",
+      "last_checked": "2027-01-02T09:29:41+08:00",
       "license": "Apache-2.0",
       "tags": [
         "应用商店",
@@ -1823,21 +1823,119 @@
       "github": {
         "full_name": "komi-store/komi-store",
         "html_url": "https://github.com/komi-store/komi-store",
-        "description": "Free, open-source app store for releases on GitHub, Codeberg, Forgejo and Gitea.",
-        "stars": 28943,
-        "forks": 1055,
-        "open_issues": 86,
-        "pushed_at": "2027-01-01T10:28:05Z",
-        "updated_at": "2027-01-01T11:30:57Z",
+        "description": "🩵 A free, open-source app store for developers' releases on GitHub, Codeberg & Forgejo — browse, discover, and install apps with one click. Formerly GitHub Store.",
+        "stars": 29118,
+        "forks": 1065,
+        "open_issues": 68,
+        "pushed_at": "2027-01-01T17:25:07Z",
+        "updated_at": "2027-01-02T01:20:49Z",
         "archived": false,
         "default_branch": "main",
         "license": "Apache-2.0",
         "language": "Kotlin",
         "latest_release": {
           "tag_name": "v1.9.4",
-          "name": "Komi Store 1.9.4",
+          "name": "🩹 Komi Store 1.9.4",
           "published_at": "2026-10-24T06:23:03Z",
-          "html_url": "https://github.com/komi-store/komi-store/releases/tag/v1.9.4"
+          "html_url": "https://github.com/komi-store/komi-store/releases/tag/v1.9.4",
+          "assets": [
+            {
+              "name": "komi-store-1.9.4-1-x86_64.pkg.tar.zst",
+              "size": 190682567,
+              "content_type": "application/x-compressed",
+              "download_count": 36154,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/komi-store-1.9.4-1-x86_64.pkg.tar.zst"
+            },
+            {
+              "name": "Komi-Store-1.9.4-arm64.dmg",
+              "size": 208668959,
+              "content_type": "application/x-apple-diskimage",
+              "download_count": 22194,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4-arm64.dmg"
+            },
+            {
+              "name": "Komi-Store-1.9.4-arm64.pkg",
+              "size": 200011292,
+              "content_type": "application/octet-stream",
+              "download_count": 6218,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4-arm64.pkg"
+            },
+            {
+              "name": "Komi-Store-1.9.4-windows-portable.zip",
+              "size": 195780071,
+              "content_type": "application/zip",
+              "download_count": 87275,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4-windows-portable.zip"
+            },
+            {
+              "name": "Komi-Store-1.9.4-x64.dmg",
+              "size": 210382846,
+              "content_type": "application/x-apple-diskimage",
+              "download_count": 8400,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4-x64.dmg"
+            },
+            {
+              "name": "Komi-Store-1.9.4-x64.pkg",
+              "size": 201554523,
+              "content_type": "application/octet-stream",
+              "download_count": 3549,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4-x64.pkg"
+            },
+            {
+              "name": "Komi-Store-1.9.4.apk",
+              "size": 44754752,
+              "content_type": "application/vnd.android.package-archive",
+              "download_count": 282773,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4.apk"
+            },
+            {
+              "name": "Komi-Store-1.9.4.exe",
+              "size": 196463616,
+              "content_type": "application/x-msdownload",
+              "download_count": 110020,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4.exe"
+            },
+            {
+              "name": "Komi-Store-1.9.4.msi",
+              "size": 195867024,
+              "content_type": "application/octet-stream",
+              "download_count": 65137,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4.msi"
+            },
+            {
+              "name": "Komi-Store-x86_64.AppImage",
+              "size": 192317944,
+              "content_type": "application/octet-stream",
+              "download_count": 8282,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-x86_64.AppImage"
+            },
+            {
+              "name": "Komi-Store-x86_64.AppImage.zsync",
+              "size": 328895,
+              "content_type": "application/octet-stream",
+              "download_count": 11184,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-x86_64.AppImage.zsync"
+            },
+            {
+              "name": "komi-store_1.9.4-1.9.4_amd64-debian12.deb",
+              "size": 174517174,
+              "content_type": "application/x-debian-package",
+              "download_count": 2459,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/komi-store_1.9.4-1.9.4_amd64-debian12.deb"
+            },
+            {
+              "name": "komi-store_1.9.4-1.9.4_amd64.deb",
+              "size": 174122550,
+              "content_type": "application/x-debian-package",
+              "download_count": 5955,
+              "browser_download_url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/komi-store_1.9.4-1.9.4_amd64.deb"
+            }
+          ]
+        },
+        "latest_commit": {
+          "sha": "9cbeba71c4bb175b2bbbfd081a14170b28e73496",
+          "date": "2027-01-01T17:20:07Z",
+          "message": "fix(details): open app pages from the lists without signing in (#1516)"
         }
       }
     },
@@ -1868,7 +1966,8 @@
         "交互设计",
         "设计教程"
       ],
-      "status": "active"
+      "status": "active",
+      "last_checked": "2027-01-02T09:29:41+08:00"
     },
     {
       "id": "mattpocock-skills",
@@ -1888,7 +1987,7 @@
       },
       "collected_at": "2027-01-02",
       "updated_at": "2027-01-02",
-      "last_checked": "2027-01-02T09:20:26+08:00",
+      "last_checked": "2027-01-02T09:29:41+08:00",
       "verified_at": "2027-01-02",
       "license": "MIT",
       "tags": [
@@ -1902,12 +2001,12 @@
       "github": {
         "full_name": "mattpocock/skills",
         "html_url": "https://github.com/mattpocock/skills",
-        "description": "Skills for real engineering work.",
-        "stars": 364847,
-        "forks": 30853,
+        "description": "Skills for Real Engineers. Straight from my .agents directory.",
+        "stars": 364878,
+        "forks": 30855,
         "open_issues": 241,
         "pushed_at": "2026-12-28T16:13:44Z",
-        "updated_at": "2027-01-02T01:10:23Z",
+        "updated_at": "2027-01-02T01:29:09Z",
         "default_branch": "main",
         "language": "Shell",
         "license": "MIT",
@@ -1916,6 +2015,13 @@
           "sha": "558baad362af1352fb24c7998d758ba15ed8d581",
           "date": "2026-12-28T16:13:12Z",
           "message": "docs: add internal aihero.dev links to 4 skill docs (round 2) (#1657)"
+        },
+        "latest_release": {
+          "tag_name": "v1.3.2",
+          "name": "v1.3.2",
+          "published_at": "2026-10-29T10:27:41Z",
+          "html_url": "https://github.com/mattpocock/skills/releases/tag/v1.3.2",
+          "assets": []
         }
       }
     },
@@ -1937,7 +2043,7 @@
       },
       "collected_at": "2027-01-02",
       "updated_at": "2027-01-02",
-      "last_checked": "2027-01-02T09:20:26+08:00",
+      "last_checked": "2027-01-02T09:29:42+08:00",
       "verified_at": "2027-01-02",
       "license": "MIT",
       "tags": [
@@ -1952,11 +2058,11 @@
         "full_name": "obra/superpowers",
         "html_url": "https://github.com/obra/superpowers",
         "description": "An agentic skills framework & software development methodology that works.",
-        "stars": 347000,
+        "stars": 347001,
         "forks": 30755,
         "open_issues": 257,
         "pushed_at": "2027-01-01T00:50:39Z",
-        "updated_at": "2027-01-02T01:08:51Z",
+        "updated_at": "2027-01-02T01:26:57Z",
         "default_branch": "main",
         "language": "Shell",
         "license": "MIT",
@@ -1965,6 +2071,13 @@
           "sha": "522986dabe61efd8bee711a6ffe30df679cf6195",
           "date": "2026-12-12T00:00:15Z",
           "message": "Release v7.1.0: fewer brainstorming questions, quicker small fixes, safer worktree cleanup (#2792)"
+        },
+        "latest_release": {
+          "tag_name": "v7.1.0",
+          "name": "v7.1.0",
+          "published_at": "2026-12-12T00:03:32Z",
+          "html_url": "https://github.com/obra/superpowers/releases/tag/v7.1.0",
+          "assets": []
         }
       }
     },
@@ -1987,7 +2100,7 @@
       },
       "collected_at": "2027-01-02",
       "updated_at": "2027-01-02",
-      "last_checked": "2027-01-02T09:20:26+08:00",
+      "last_checked": "2027-01-02T09:29:43+08:00",
       "verified_at": "2027-01-02",
       "license": "MIT",
       "license_note": "仓库 README 与 LICENSE 标注 MIT；仓库体量大且包含多平台适配、hooks 和 Pro 服务入口，安装前仍需审查具体脚本。",
@@ -2003,12 +2116,12 @@
       "github": {
         "full_name": "affaan-m/ECC",
         "html_url": "https://github.com/affaan-m/ECC",
-        "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development.",
-        "stars": 333171,
+        "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+        "stars": 333174,
         "forks": 48463,
-        "open_issues": 349,
+        "open_issues": 348,
         "pushed_at": "2027-01-01T14:37:42Z",
-        "updated_at": "2027-01-02T01:14:07Z",
+        "updated_at": "2027-01-02T01:24:42Z",
         "default_branch": "main",
         "language": "JavaScript",
         "license": "MIT",
@@ -2017,6 +2130,13 @@
           "sha": "d2ea884e813acaef74362f09a53f4a5d6626ecdd",
           "date": "2027-01-01T14:37:42Z",
           "message": "ci: allow coverage jobs to finish (#4683)"
+        },
+        "latest_release": {
+          "tag_name": "v2.2.3",
+          "name": "v2.2.3",
+          "published_at": "2026-10-01T23:00:36Z",
+          "html_url": "https://github.com/affaan-m/ECC/releases/tag/v2.2.3",
+          "assets": []
         }
       }
     },
@@ -2038,7 +2158,7 @@
       },
       "collected_at": "2027-01-02",
       "updated_at": "2027-01-02",
-      "last_checked": "2027-01-02T09:20:26+08:00",
+      "last_checked": "2027-01-02T09:29:44+08:00",
       "verified_at": "2027-01-02",
       "license": "Apache-2.0（文档类技能）；其他目录按各自许可确认",
       "license_note": "仓库根目录未检测到统一标准 LICENSE 文件；README 说明多个 skills 以及 docx/pdf/pptx/xlsx 文档技能采用 Apache 2.0，使用前按具体目录确认。",
@@ -2054,9 +2174,9 @@
       "github": {
         "full_name": "anthropics/skills",
         "html_url": "https://github.com/anthropics/skills",
-        "description": "Public repository for Agent Skills.",
+        "description": "Public repository for Agent Skills",
         "stars": 214300,
-        "forks": 25006,
+        "forks": 25007,
         "open_issues": 1698,
         "pushed_at": "2026-12-22T19:50:01Z",
         "updated_at": "2027-01-02T01:10:16Z",
@@ -2089,7 +2209,7 @@
       },
       "collected_at": "2027-01-02",
       "updated_at": "2027-01-02",
-      "last_checked": "2027-01-02T09:20:26+08:00",
+      "last_checked": "2027-01-02T09:29:44+08:00",
       "verified_at": "2027-01-02",
       "license": "MIT",
       "tags": [
@@ -2103,12 +2223,12 @@
       "github": {
         "full_name": "DietrichGebert/ponytail",
         "html_url": "https://github.com/DietrichGebert/ponytail",
-        "description": "Lazy senior dev mode for AI agents. The smallest change that fully solves the task.",
-        "stars": 223876,
-        "forks": 13395,
+        "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+        "stars": 223883,
+        "forks": 13396,
         "open_issues": 508,
         "pushed_at": "2026-12-14T17:44:57Z",
-        "updated_at": "2027-01-02T01:09:12Z",
+        "updated_at": "2027-01-02T01:29:02Z",
         "default_branch": "main",
         "language": "JavaScript",
         "license": "MIT",
@@ -2117,6 +2237,13 @@
           "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
           "date": "2026-12-14T17:44:57Z",
           "message": "Show recorded subagent usage when older chat totals disagree (#1663)"
+        },
+        "latest_release": {
+          "tag_name": "v5.4.0",
+          "name": "v5.4.0",
+          "published_at": "2026-12-12T04:23:21Z",
+          "html_url": "https://github.com/DietrichGebert/ponytail/releases/tag/v5.4.0",
+          "assets": []
         }
       }
     },
@@ -2138,7 +2265,7 @@
       },
       "collected_at": "2027-01-02",
       "updated_at": "2027-01-02",
-      "last_checked": "2027-01-02T09:20:26+08:00",
+      "last_checked": "2027-01-02T09:29:45+08:00",
       "verified_at": "2027-01-02",
       "license": null,
       "tags": [

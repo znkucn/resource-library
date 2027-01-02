@@ -40,7 +40,7 @@
 - **版本 / 下载入口**：https://github.com/vercel-labs/agent-desktop/releases
 - **最新 Release**：`v1.4.1`（2026-12-09），资产：agent-desktop-ffi-v1.4.1-aarch64-apple-darwin.tar.gz、agent-desktop-ffi-v1.4.1-aarch64-pc-windows-msvc.zip、agent-desktop-ffi-v1.4.1-aarch64-unknown-linux-gnu.tar.gz、agent-desktop-ffi-v1.4.1-x86_64-apple-darwin.tar.gz、agent-desktop-ffi-v1.4.1-x86_64-pc-windows-msvc.zip、agent-desktop-ffi-v1.4.1-x86_64-unknown-linux-gnu.tar.gz 等 13 个文件
 - **许可**：Apache-2.0
-- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 2027-01-01
+- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 2027-01-02
 - **标签**：桌面自动化、MCP、无障碍树
 
 ### OpenClaw
@@ -53,9 +53,9 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/openclaw/openclaw
 - **版本 / 下载入口**：https://github.com/openclaw/openclaw/releases
-- **最新 Release**：`v2026.12.26`（2027-01-01），资产：latest.json、OpenClaw-2026.12.26-amd64.AppImage、OpenClaw-2026.12.26-amd64.deb、OpenClaw-2026.12.26-arm64.dmg、OpenClaw-2026.12.26-arm64.dSYM.zip、OpenClaw-2026.12.26-arm64.zip 等 21 个文件
+- **最新 Release**：`v2026.12.27`（2027-01-01），资产：latest.json、OpenClaw-2026.12.27-amd64.AppImage、OpenClaw-2026.12.27-amd64.deb、OpenClaw-2026.12.27-arm64.dmg、OpenClaw-2026.12.27-arm64.dSYM.zip、OpenClaw-2026.12.27-arm64.zip 等 21 个文件
 - **许可**：MIT
-- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
+- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2027-01-02 · 最后检查 2027-01-02
 - **标签**：个人助理、Gateway、多渠道路由
 
 ### Orca
@@ -71,7 +71,7 @@
 - **版本 / 下载入口**：https://github.com/stablyai/orca/releases
 - **最新 Release**：`v1.4.329`（2026-12-31），资产：install-orca-server.sh、latest-arm64.yml、latest-linux-arm64.yml、latest-linux.yml、latest-mac.yml、latest.yml 等 54 个文件
 - **许可**：MIT
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-02 · 最后检查 2027-01-02
 - **标签**：多 Agent、编排、Agent IDE
 
 ### FreeHand
@@ -85,7 +85,7 @@
 - **来源 / 更新源**：https://github.com/microsoft/FreeHand
 - **版本 / 下载入口**：https://github.com/microsoft/FreeHand/releases
 - **许可**：MIT
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-02
 - **标签**：Agent Harness、LLM、命令行
 
 ### Matt Pocock Skills
@@ -98,6 +98,7 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/mattpocock/skills
 - **版本 / 下载入口**：https://github.com/mattpocock/skills/releases
+- **最新 Release**：`v1.3.2`（2026-10-29）
 - **许可**：MIT
 - **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2026-12-28 · 最后检查 2027-01-02
 - **标签**：Agent Skills、工程纪律、代码审查、TDD、领域建模
@@ -112,6 +113,7 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/obra/superpowers
 - **版本 / 下载入口**：https://github.com/obra/superpowers/releases
+- **最新 Release**：`v7.1.0`（2026-12-12）
 - **许可**：MIT
 - **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2027-01-01 · 最后检查 2027-01-02
 - **标签**：Agent Skills、TDD、开发流程、代码评审、验证
@@ -127,6 +129,7 @@
 - **官网 / 首页**：https://ecc.tools
 - **来源 / 更新源**：https://github.com/affaan-m/ECC
 - **版本 / 下载入口**：https://github.com/affaan-m/ECC/releases
+- **最新 Release**：`v2.2.3`（2026-10-01）
 - **许可**：MIT
 - **许可说明**：仓库 README 与 LICENSE 标注 MIT；仓库体量大且包含多平台适配、hooks 和 Pro 服务入口，安装前仍需审查具体脚本。
 - **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2027-01-01 · 最后检查 2027-01-02
@@ -157,6 +160,7 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/DietrichGebert/ponytail
 - **版本 / 下载入口**：https://github.com/DietrichGebert/ponytail/releases
+- **最新 Release**：`v5.4.0`（2026-12-12）
 - **许可**：MIT
 - **时间**：收录 2027-01-02 · 条目更新 2027-01-02 · 上游更新 2026-12-14 · 最后检查 2027-01-02
 - **标签**：Agent Skills、代码简化、Code Review、技术债、PR
@@ -173,9 +177,9 @@
 - **来源类型**：GitHub 项目
 - **来源 / 更新源**：https://github.com/heygen-com/hyperframes
 - **版本 / 下载入口**：https://github.com/heygen-com/hyperframes/releases
-- **最新 Release**：`v0.10.85`（2026-12-31），资产：hyperframes-agent-plugin.json、hyperframes-agent-plugin.sha256、hyperframes-agent-plugin.zip、hyperframes-lambda-handler.sha256、hyperframes-lambda-handler.zip、hyperframes-lambda-video-arm64.oci.tar 等 7 个文件
+- **最新 Release**：`v0.10.86`（2027-01-01），资产：hyperframes-agent-plugin.json、hyperframes-agent-plugin.sha256、hyperframes-agent-plugin.zip、hyperframes-lambda-handler.sha256、hyperframes-lambda-handler.zip、hyperframes-lambda-video-arm64.oci.tar 等 7 个文件
 - **许可**：Apache-2.0
-- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
+- **时间**：收录 2026-12-27 · 条目更新 2027-01-01 · 上游更新 2027-01-02 · 最后检查 2027-01-02
 - **标签**：视频生成、HTML、渲染
 
 ### AutoClip
@@ -191,7 +195,7 @@
 - **版本 / 下载入口**：https://github.com/zhouxiaoka/autoclip/releases
 - **最新 Release**：`v1.8.5`（2026-12-31），资产：autoclip-1.8.5-cli-mcp.zip、AutoClip.Desktop_1.8.5_aarch64.app.tar.gz、AutoClip.Desktop_1.8.5_aarch64.app.tar.gz.sig、AutoClip.Desktop_1.8.5_aarch64.dmg、AutoClip.Desktop_1.8.5_x64-setup.exe、AutoClip.Desktop_1.8.5_x64-setup.exe.sig 等 10 个文件
 - **许可**：MIT
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-31 · 最后检查 2027-01-01
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-02
 - **标签**：视频切片、字幕、本地优先
 
 ## 远程工具（1）
@@ -209,7 +213,7 @@
 - **版本 / 下载入口**：https://github.com/kunkundi/crossdesk/releases
 - **最新 Release**：`v1.7.14-1-20261228`（2026-12-28），资产：crossdesk-android-arm64-v1.7.14-1-20261228.apk、crossdesk-ios-arm64-unsigned-v1.7.14-1-20261228.ipa、crossdesk-ios-arm64-unsigned-v1.7.14-1-20261228.zip、crossdesk-linux-amd64-v1.7.14-1-20261228.deb、crossdesk-linux-arm64-v1.7.14-1-20261228.deb、crossdesk-macos-arm64-v1.7.14-1-20261228.pkg 等 13 个文件
 - **许可**：GPL-3.0
-- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2026-12-30 · 最后检查 2027-01-01
+- **时间**：收录 2026-12-28 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-02
 - **标签**：远程桌面、跨平台、MCP
 
 ## 应用管理（1）
@@ -226,7 +230,7 @@
 - **来源 / 更新源**：https://github.com/komi-store/komi-store
 - **版本 / 下载入口**：https://github.com/komi-store/komi-store/releases
 - **原始来源地址**：https://v.douyin.com/B6MKdMACYu4/
-- **最新 Release**：`v1.9.4`（2026-10-24）
+- **最新 Release**：`v1.9.4`（2026-10-24），资产：komi-store-1.9.4-1-x86_64.pkg.tar.zst、Komi-Store-1.9.4-arm64.dmg、Komi-Store-1.9.4-arm64.pkg、Komi-Store-1.9.4-windows-portable.zip、Komi-Store-1.9.4-x64.dmg、Komi-Store-1.9.4-x64.pkg 等 13 个文件
 - **许可**：Apache-2.0
-- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-01
+- **时间**：收录 2027-01-01 · 条目更新 2027-01-01 · 上游更新 2027-01-01 · 最后检查 2027-01-02
 - **标签**：应用商店、GitHub Releases、包管理、跨平台

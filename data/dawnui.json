@@ -1,18 +1,18 @@
 {
-  "fetched_at": "2027-01-01T16:26:18+08:00",
+  "fetched_at": "2027-01-02T09:29:26+08:00",
   "source_url": "https://raw.githubusercontent.com/znkucn/dawnui/main/registry/index.json",
   "component_count": 495,
   "collection_count": 14,
   "example_count": 11,
   "upstream_commit": {
-    "sha": "8fd35e2f2f5aabe669dff3bb50e35258b23e8105",
-    "date": "2026-12-31T15:32:48Z",
-    "message": "Release three round collections and adopt MIT for DawnUI Free"
+    "sha": "00cdd116394c24ee4d456541868625b0998659cd",
+    "date": "2027-01-01T10:16:22Z",
+    "message": "docs: align DawnUI Free commercial use guidance with MIT license"
   },
   "mirror_commit": {
-    "sha": "5aad423b6aa5c225626ed51add4d7805697c6b05",
-    "date": "2027-01-01T08:04:54Z",
-    "message": "chore: move upstream sync to 03:30 Asia/Shanghai"
+    "sha": "7fbb1e3061ece8e20c15371cef3b8bd48f58b9e3",
+    "date": "2027-01-02T00:50:53Z",
+    "message": "Merge branch 'csuyincs-creator:main' into main"
   },
   "registry": {
     "version": 1,
