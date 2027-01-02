@@ -14,28 +14,18 @@
 
 本库按「软件工具、设计资源、教程笔记、公共知识」四个栏目整理，当前共收录 57 条资源。点击一级分类查看完整列表，或点击二级分组直接跳转到对应位置；完整用途、来源、许可与时间见各分类页及 `resources.json`。
 
-- 最近同步时间：**2027-01-02 14:11（北京时间）**
+- 最近同步时间：**2027-01-02 14:30（北京时间）**
 - 资源数：**57** · 一级栏目：**4**
 - 机器可读总表：[resources.json](resources.json) · 字段说明：[data/schema.json](data/schema.json)
 
 ### 分类导航
 
 - **[软件工具（40）](catalog/software.md)**
-  - [AI 与 Agent（12）](catalog/software.md#ai-与-agent12)
-  - [影音媒体（3）](catalog/software.md#影音媒体3)
-  - [远程工具（2）](catalog/software.md#远程工具2)
-  - [应用管理（1）](catalog/software.md#应用管理1)
-  - [安全与逆向（1）](catalog/software.md#安全与逆向1)
-  - [局域网与同步（3）](catalog/software.md#局域网与同步3)
-  - [NAS 与媒体（2）](catalog/software.md#nas-与媒体2)
-  - [Windows 效率（2）](catalog/software.md#windows-效率2)
-  - [语音与智能家居（2）](catalog/software.md#语音与智能家居2)
-  - [AI 与开发（4）](catalog/software.md#ai-与开发4)
-  - [绘图与知识管理（3）](catalog/software.md#绘图与知识管理3)
-  - [内容与学习（2）](catalog/software.md#内容与学习2)
-  - [文件传输（1）](catalog/software.md#文件传输1)
-  - [下载工具（1）](catalog/software.md#下载工具1)
-  - [系统工具（1）](catalog/software.md#系统工具1)
+  - [AI 与开发（16）](catalog/software.md#ai-与开发16)
+  - [远程与传输（7）](catalog/software.md#远程与传输7)
+  - [系统与效率（7）](catalog/software.md#系统与效率7)
+  - [影音与媒体（5）](catalog/software.md#影音与媒体5)
+  - [知识与创作（5）](catalog/software.md#知识与创作5)
 - **[设计资源（10）](catalog/design.md)**
   - [动效资源（2）](catalog/design.md#动效资源2)
   - [设计工具（1）](catalog/design.md#设计工具1)

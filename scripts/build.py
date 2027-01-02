@@ -23,6 +23,16 @@ SYNC_LABELS = {
     "none": "静态收藏",
 }
 
+SUB_CATEGORY_ORDER = {
+    "software": [
+        "AI 与开发",
+        "远程与传输",
+        "系统与效率",
+        "影音与媒体",
+        "知识与创作",
+    ],
+}
+
 
 def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -139,12 +149,24 @@ def anchor(text: str | None) -> str:
     return re.sub(r"\s+", "-", raw).strip("-") or "item"
 
 
-def subcategories(items: list[dict]):
+def subcategories(items: list[dict], section_id: str | None = None):
     groups = {}
     for res in items:
         key = res.get("subcategory") or "未分类"
         groups.setdefault(key, []).append(res)
-    return groups.items()
+
+    order = SUB_CATEGORY_ORDER.get(section_id or "")
+    if not order:
+        return groups.items()
+
+    ordered = []
+    used = set()
+    for key in order:
+        if key in groups:
+            ordered.append((key, groups[key]))
+            used.add(key)
+    ordered.extend((key, group) for key, group in groups.items() if key not in used)
+    return ordered
 
 
 def primary_source_link(res: dict) -> str:
@@ -234,7 +256,7 @@ def build_readme(data: dict) -> str:
         lines.append(
             f"- **[{section['name']}（{len(items)}）]({section_url})**"
         )
-        groups = list(subcategories(items))
+        groups = list(subcategories(items, section["id"]))
         if groups:
             for sub, group in groups:
                 sub_anchor = anchor(f"{sub}（{len(group)}）")
@@ -273,7 +295,7 @@ def build_section_page(section: dict, items: list[dict]) -> str:
     lines.extend(resource_table(items))
     lines.extend(["", "## 详细说明", ""])
 
-    for sub, group in subcategories(items):
+    for sub, group in subcategories(items, section.get("id")):
         lines.extend([f"## {sub}（{len(group)}）", ""])
         for res in group:
             gh = res.get("github") or {}

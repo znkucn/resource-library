@@ -64,7 +64,7 @@
         },
         "subcategory": {
           "type": "string",
-          "description": "二级分类，如「系统优化」「AI 与 Agent」「动效资源」「配色方案」「抖音视频总结笔记」。"
+          "description": "二级分类，如「AI 与开发」「远程与传输」「系统与效率」「动效资源」「抖音视频总结笔记」。"
         },
         "description": {
           "type": "string",
