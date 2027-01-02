@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轮播图动效实验室</title>
+<style>
+  :root {
+    --paper: #f4efe7;
+    --card: rgba(255, 255, 255, .78);
+    --ink: #202124;
+    --muted: #68625a;
+    --line: rgba(32, 33, 36, .1);
+    --accent: #1f7a4d;
+    --accent-dark: #145a38;
+    --shadow: 0 18px 48px rgba(70, 50, 28, .12);
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 10% -6%, rgba(31, 122, 77, .14), transparent 30rem),
+      radial-gradient(circle at 94% 2%, rgba(232, 106, 51, .16), transparent 26rem),
+      var(--paper);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; }
+  .page { width: min(1080px, calc(100% - 28px)); margin: 0 auto; padding: 40px 0 64px; }
+  .kicker { margin: 0 0 10px; color: var(--accent-dark); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+  h1 { margin: 0; font-size: clamp(32px, 5.2vw, 56px); line-height: 1.02; letter-spacing: -.04em; }
+  .lead { max-width: 720px; margin: 14px 0 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+  .reset-button {
+    border: 0; border-radius: 999px; padding: 10px 18px; color: #fff;
+    background: var(--ink); cursor: pointer; transition: background .2s var(--ease), transform .2s var(--ease);
+  }
+  .reset-button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .hint { color: var(--muted); font-size: 13px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 26px; }
+  .card {
+    padding: 18px 16px 16px; border-radius: 20px; border: 1px solid var(--line);
+    background: var(--card); box-shadow: var(--shadow); backdrop-filter: blur(6px);
+  }
+  .card-head { display: flex; align-items: baseline; gap: 10px; }
+  .num { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--c, var(--accent)); }
+  .card h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+  .desc { margin: 8px 0 12px; color: var(--muted); font-size: 13px; line-height: 1.65; min-height: 42px; }
+  .tip { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+  .stage {
+    position: relative; height: 220px; border-radius: 16px; overflow: hidden;
+    background: #f1ebe1; user-select: none; touch-action: none; cursor: grab;
+  }
+  .stage:active { cursor: grabbing; }
+
+  /* 01 环形画廊 */
+  .ring-stage { display: grid; place-items: center; perspective: 680px; transition: background .7s var(--ease); background: #f6c9a4; }
+  .ring { position: relative; width: 116px; height: 156px; transform-style: preserve-3d; transition: transform .65s var(--ease); }
+  .ring.dragging { transition: none; }
+  .ring-card {
+    position: absolute; inset: 0; margin: 0; border-radius: 10px; overflow: hidden;
+    display: flex; align-items: flex-end; padding: 10px; color: #fff; font-weight: 700; font-size: 12px;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .35); box-shadow: 0 10px 24px rgba(0, 0, 0, .22);
+    transform: rotateY(calc(var(--i) * 60deg)) translateZ(168px);
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+
+  /* 02 百叶翻面 */
+  .louver-stage { display: grid; place-items: center; background: #f3eee6; }
+  .louver-photo { position: relative; width: 280px; height: 180px; border-radius: 12px; overflow: hidden; perspective: 800px; }
+  .strip { position: absolute; left: 0; width: 100%; height: 30px; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.45, .05, .35, 1); }
+  .strip.no-trans { transition: none; }
+  .face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background-size: 280px 180px; background-position: 0 calc(var(--i) * -30px);
+  }
+  .face.back { transform: rotateX(180deg); }
+  .scene-0 {
+    background-image:
+      radial-gradient(circle at 74% 28%, #ffe3a3 0 9%, transparent 10%),
+      linear-gradient(180deg, #f7b267 0%, #fbd38d 36%, #e4582f 62%, #4a1f18 100%);
+  }
+  .scene-1 {
+    background-image:
+      radial-gradient(circle at 24% 24%, #fff2c9 0 8%, transparent 9%),
+      linear-gradient(180deg, #1e7f8a 0%, #3db1b3 32%, #0d5c5a 68%, #062c2a 100%);
+  }
+  .scene-2 {
+    background-image:
+      radial-gradient(circle at 76% 22%, #ffe9b0 0 7%, transparent 8%),
+      linear-gradient(180deg, #8fb8de 0%, #c9dcf0 46%, #79a4c9 72%, #35566f 100%);
+  }
+  .scene-3 {
+    background-image:
+      linear-gradient(115deg, transparent 0 62%, rgba(255, 255, 255, .28) 62% 63%, transparent 63%),
+      radial-gradient(circle at 30% 70%, #ffd38a 0 16%, transparent 17%),
+      linear-gradient(180deg, #3a2a56 0%, #7a4c7d 46%, #d98a66 100%);
+  }
+
+  /* 03 软糖挤压 */
+  .jelly-stage { display: grid; place-items: center; background: #efe9fb; }
+  .jelly-row { display: flex; align-items: stretch; gap: 8px; width: 280px; height: 168px; }
+  .jelly {
+    position: relative; flex: 1 1 0; min-width: 0; border: 1px solid rgba(32, 33, 36, .08); border-radius: 14px;
+    background: var(--tint); cursor: pointer; padding: 0; overflow: hidden;
+    transition: flex-grow .42s var(--ease); display: grid; place-items: center;
+  }
+  .jelly.is-on { flex-grow: 2.6; }
+  .monster { position: relative; width: 50px; height: 50px; border-radius: 50%; background: var(--skin); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .08); }
+  .eye { position: absolute; top: 15px; left: 9px; width: 13px; height: 13px; border-radius: 50%; background: #fff; }
+  .eye + .eye { left: auto; right: 9px; }
+  .eye::after {
+    content: ""; position: absolute; left: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: #1c1c1c;
+    transform: translateX(calc(var(--look, 0) * 3px)); transition: transform .2s var(--ease);
+  }
+
+  /* 04 拍立得抽牌 */
+  .polaroid-stage { display: grid; place-items: center; background: #e3ecf8; }
+  .polaroid { position: absolute; width: 132px; height: 158px; padding: 8px 8px 26px; border-radius: 4px; background: #fff; box-shadow: 0 10px 22px rgba(20, 40, 70, .22); transition: transform .5s var(--ease), opacity .4s var(--ease); will-change: transform; }
+  .polaroid .photo { width: 100%; height: 100%; border-radius: 2px; background-size: cover; }
+  .polaroid .cap { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-size: 11px; color: #5a6475; font-style: italic; letter-spacing: .02em; }
+
+  /* 05 圆形开窗 */
+  .aperture-stage { background: #e7e0d3; }
+  .aperture-cover {
+    position: absolute; inset: 0; z-index: 2; clip-path: circle(var(--r, 0px) at 70.9% 50%);
+    background: linear-gradient(160deg, #c8d8e8 0%, #93b3c9 42%, #4b6f86 100%); transition: clip-path .18s linear;
+  }
+  .aperture-cover::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 30% 74%, rgba(255, 255, 255, .35) 0 12%, transparent 13%); }
+  .vinyl {
+    position: absolute; right: 4px; top: 50%; width: 184px; height: 184px; margin-top: -92px; border-radius: 50%; z-index: 1;
+    background: repeating-radial-gradient(circle, #17181c 0 2px, #26272c 2px 4px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .28);
+  }
+  .vinyl::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
+    background: radial-gradient(circle, #1f6f5b 0 12%, #9ec78d 13% 100%);
+  }
+
+  /* 06 三列拼图 */
+  .triptych-stage { display: grid; place-items: center; background: #efe4d6; }
+  .triptych-window { position: relative; width: 282px; height: 180px; border-radius: 12px; overflow: hidden; display: flex; box-shadow: 0 10px 24px rgba(0, 0, 0, .18); }
+  .tcol { position: relative; flex: 1 1 0; overflow: hidden; }
+  .tcol-strip { position: absolute; left: 0; top: 0; width: 100%; height: 300%; transition: transform 1.05s cubic-bezier(.45, .05, .35, 1); }
+  .tcol-strip.no-trans { transition: none; }
+  .tile { width: 100%; height: 33.3333%; background-size: 282px 180px; }
+  .tcol-strip .tile:nth-child(1) { background-position: calc(var(--col) * -94px) 0; }
+  .tcol-strip .tile:nth-child(2) { background-position: calc(var(--col) * -94px) 0; }
+  .tcol-strip .tile:nth-child(3) { background-position: calc(var(--col) * -94px) 0; }
+
+  @media (max-width: 640px) {
+    .page { padding-top: 26px; }
+    .stage { height: 200px; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <p class="kicker">动廊图鉴 · INTERACTION / CAROUSEL</p>
+    <h1>轮播图动效实验室</h1>
+    <p class="lead">除了左右滑，轮播还能怎么玩？把「动廊图鉴」那条视频里的六种轮播交互，重绘成可拖动、可点击的原创演示：环形画廊、百叶翻面、软糖挤压、拍立得抽牌、圆形开窗、三列拼图。</p>
+    <div class="hero-actions">
+      <button class="reset-button" id="reset-demos" type="button">重置六种演示</button>
+      <span class="hint">拖动或点击每个演示区域</span>
+    </div>
+  </header>
+
+  <section class="grid" aria-label="六种轮播图动效演示">
+
+    <article class="card" style="--c:#e86a33">
+      <header class="card-head"><span class="num">01 / 06</span><h2>环形画廊</h2></header>
+      <p class="desc">把照片等距围成一圈，拖动时整圈转动。松手让最近一张居中，背景跟着它换色。</p>
+      <div class="stage ring-stage" id="ring-stage">
+        <div class="ring" id="ring"></div>
+      </div>
+      <p class="tip">左右拖动圆环，松手吸附到最近一张</p>
+    </article>
+
+    <article class="card" style="--c:#d94f3d">
+      <header class="card-head"><span class="num">02 / 06</span><h2>百叶翻面</h2></header>
+      <p class="desc">把图片横切成六条，按顺序翻到下一面。每条只显示对应的区域，停下后拼成整图。</p>
+      <div class="stage louver-stage" id="louver-stage">
+        <div class="louver-photo" id="louver-photo"></div>
+      </div>
+      <p class="tip">点一下，六条叶片依次翻面</p>
+    </article>
+
+    <article class="card" style="--c:#7c5cff">
+      <header class="card-head"><span class="num">03 / 06</span><h2>软糖挤压</h2></header>
+      <p class="desc">拖动时撑开选中的卡片，挤窄左右两张。角色保持比例，眼睛跟着滑动方向转。</p>
+      <div class="stage jelly-stage" id="jelly-stage">
+        <div class="jelly-row" id="jelly-row"></div>
+      </div>
+      <p class="tip">拖动或点击卡片，换一只小怪兽</p>
+    </article>
+
+    <article class="card" style="--c:#3f7bd9">
+      <header class="card-head"><span class="num">04 / 06</span><h2>拍立得抽牌</h2></header>
+      <p class="desc">把顶牌斜着抽离，等它完全让出位置，再从下方插回牌底，第二张同时扶正。</p>
+      <div class="stage polaroid-stage" id="polaroid-stage"></div>
+      <p class="tip">点一下，抽走最上面那张</p>
+    </article>
+
+    <article class="card" style="--c:#c2185b">
+      <header class="card-head"><span class="num">05 / 06</span><h2>圆形开窗</h2></header>
+      <p class="desc">以黑胶唱片的圆心为起点，露出新封面。随拖动扩大圆形遮罩，直到覆盖四角。</p>
+      <div class="stage aperture-stage" id="aperture-stage">
+        <div class="aperture-cover" id="aperture-cover"></div>
+        <div class="vinyl"></div>
+      </div>
+      <p class="tip">向右拖动圆形遮罩，松开它会收回去</p>
+    </article>
+
+    <article class="card" style="--c:#b45309">
+      <header class="card-head"><span class="num">06 / 06</span><h2>三列拼图</h2></header>
+      <p class="desc">把同一张照片分成三列，中间和两侧反向滚动。依次停下，让三列的地平线重新对齐。</p>
+      <div class="stage triptych-stage" id="triptych-stage">
+        <div class="triptych-window" id="triptych-window"></div>
+      </div>
+      <p class="tip">点一下，三列反向滚动后拼回一张图</p>
+    </article>
+
+  </section>
+</main>
+<script>
+(function () {
+  "use strict";
+  var eases = { ease: "cubic-bezier(.22,1,.36,1)" };
+
+  /* ---------------- 01 环形画廊 ---------------- */
+  var ringStage = document.getElementById("ring-stage");
+  var ring = document.getElementById("ring");
+  var ringData = [
+    { name: "湖心一叶", bg: "#f6c9a4", g: "linear-gradient(170deg,#9fb4c4,#d9e3ea 52%,#6f8797)" },
+    { name: "雷峰夕照", bg: "#f7b98f", g: "linear-gradient(170deg,#f8a45c,#f7d08a 46%,#7a3a2e)" },
+    { name: "柳岸拱桥", bg: "#cfe4d2", g: "linear-gradient(170deg,#8fb8a0,#dbe9d6 48%,#3f6b55)" },
+    { name: "石巷晨雾", bg: "#e3dcd2", g: "linear-gradient(170deg,#c9c2b6,#efe9e0 50%,#8b8175)" },
+    { name: "松间小径", bg: "#d8e6cf", g: "linear-gradient(170deg,#6f8f63,#b9d3a8 55%,#3c5740)" },
+    { name: "雪岭列车", bg: "#d9e6f2", g: "linear-gradient(170deg,#8fa9c7,#e3eef7 52%,#49678a)" }
+  ];
+  ringData.forEach(function (item, i) {
+    var fig = document.createElement("figure");
+    fig.className = "ring-card";
+    fig.style.setProperty("--i", i);
+    fig.style.background = item.g;
+    fig.textContent = item.name;
+    ring.appendChild(fig);
+  });
+  var ringAngle = 0, ringAnim = null, ringDragging = false;
+
+  function ringApply(angle) {
+    ringAngle = angle;
+    ring.style.transform = "rotateY(" + angle + "deg)";
+    var idx = ((Math.round(-angle / 60) % 6) + 6) % 6;
+    ringStage.style.background = ringData[idx].bg;
+  }
+  function ringSnap() {
+    var target = Math.round(ringAngle / 60) * 60;
+    ringApply(target);
+  }
+  function ringSpin(delta) {
+    if (ringDragging) return;
+    ringApply(ringAngle + delta);
+  }
+  ring.addEventListener("pointerdown", function (e) {
+    ringDragging = true;
+    ring.classList.add("dragging");
+    var sx = e.clientX, sa = ringAngle;
+    ring.setPointerCapture && ring.setPointerCapture(e.pointerId);
+    function move(ev) { ringApply(sa + (ev.clientX - sx) * 0.55); }
+    function up() {
+      ring.removeEventListener("pointermove", move);
+      ring.removeEventListener("pointerup", up);
+      ring.removeEventListener("pointercancel", up);
+      ringDragging = false;
+      ring.classList.remove("dragging");
+      ringSnap();
+    }
+    ring.addEventListener("pointermove", move);
+    ring.addEventListener("pointerup", up);
+    ring.addEventListener("pointercancel", up);
+  });
+  function ringAuto(delta) {
+    if (ringDragging) return;
+    ringApply(ringAngle + delta);
+  }
+
+  /* ---------------- 02 百叶翻面 ---------------- */
+  var louverPhoto = document.getElementById("louver-photo");
+  var sceneCount = 4, louverScene = 0, louverBusy = false;
+  var strips = [];
+  for (var si = 0; si < 6; si++) {
+    var strip = document.createElement("div");
+    strip.className = "strip";
+    strip.style.top = (si * 30) + "px";
+    strip.style.setProperty("--i", si);
+    var front = document.createElement("div");
+    front.className = "face front scene-0";
+    var back = document.createElement("div");
+    back.className = "face back scene-1";
+    strip.appendChild(front);
+    strip.appendChild(back);
+    louverPhoto.appendChild(strip);
+    strips.push({ el: strip, front: front, back: back });
+  }
+  function louverFlip() {
+    if (louverBusy) return;
+    louverBusy = true;
+    var nextScene = (louverScene + 1) % sceneCount;
+    strips.forEach(function (s, i) {
+      setTimeout(function () { s.el.classList.add("flipped"); }, i * 70);
+      s.el.style.transform = "rotateX(180deg)";
+    });
+    setTimeout(function () {
+      strips.forEach(function (s) {
+        s.el.classList.add("no-trans");
+        s.el.style.transform = "";
+        s.front.className = "face front scene-" + nextScene;
+        s.back.className = "face back scene-" + ((nextScene + 1) % sceneCount);
+        // 强制回流后恢复过渡
+        void s.el.offsetWidth;
+        s.el.classList.remove("no-trans");
+      });
+      louverScene = nextScene;
+      louverBusy = false;
+    }, 6 * 70 + 520);
+  }
+  louverPhoto.addEventListener("click", louverFlip);
+
+  /* ---------------- 03 软糖挤压 ---------------- */
+  var jellyRow = document.getElementById("jelly-row");
+  var jellyTints = ["#fde68a", "#c7f0e2", "#fbcfe8", "#dbeafe", "#ede0ff"];
+  var jellySkins = ["#f59e0b", "#34d399", "#f472b6", "#60a5fa", "#a78bfa"];
+  var jellyCards = [], jellyOn = 2;
+  for (var ji = 0; ji < 5; ji++) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "jelly";
+    b.style.setProperty("--tint", jellyTints[ji]);
+    b.style.setProperty("--skin", jellySkins[ji]);
+    b.innerHTML = '<span class="monster"><span class="eye"></span><span class="eye"></span></span>';
+    b.addEventListener("click", (function (index) { return function () { jellySelect(index); }; })(ji));
+    jellyRow.appendChild(b);
+    jellyCards.push(b);
+  }
+  function jellySelect(index) {
+    jellyOn = ((index % 5) + 5) % 5;
+    jellyCards.forEach(function (c, i) { c.classList.toggle("is-on", i === jellyOn); });
+    jellyLook(0);
+  }
+  function jellyLook(dir) {
+    jellyCards.forEach(function (c) {
+      c.style.setProperty("--look", Math.max(-1, Math.min(1, dir)));
+    });
+  }
+  jellySelect(jellyOn);
+  (function () {
+    var sx = 0, dragging = false, startOn = 0;
+    jellyRow.addEventListener("pointerdown", function (e) {
+      dragging = true; sx = e.clientX; startOn = jellyOn;
+      jellyRow.setPointerCapture && jellyRow.setPointerCapture(e.pointerId);
+    });
+    jellyRow.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - sx;
+      jellyLook(dx / 40);
+      var steps = Math.round(dx / 48);
+      if (steps !== 0) {
+        jellySelect(startOn - steps);
+        sx = e.clientX; startOn = jellyOn;
+      }
+    });
+    function end() { dragging = false; jellyLook(0); }
+    jellyRow.addEventListener("pointerup", end);
+    jellyRow.addEventListener("pointercancel", end);
+  })();
+
+  /* ---------------- 04 拍立得抽牌 ---------------- */
+  var polStage = document.getElementById("polaroid-stage");
+  var polData = [
+    { cap: "Alpine days", g: "linear-gradient(165deg,#8fb2d6,#dbe8f3 46%,#d94f3d 47%,#b23a2c 100%)" },
+    { cap: "Into the dunes", g: "linear-gradient(165deg,#f7b267,#e4582f 54%,#7a2d1a 100%)" },
+    { cap: "Coast line", g: "linear-gradient(165deg,#35a89e,#8fd6c7 48%,#0d5c5a 100%)" },
+    { cap: "West Lake", g: "linear-gradient(165deg,#9fb4c4,#d9e3ea 54%,#4f6b7d 100%)" }
+  ];
+  var polCards = polData.map(function (p, i) {
+    var el = document.createElement("div");
+    el.className = "polaroid";
+    el.innerHTML = '<div class="photo" style="background:' + p.g + '"></div><span class="cap">' + p.cap + "</span>";
+    el.addEventListener("click", polNext);
+    polStage.appendChild(el);
+    return el;
+  });
+  var polOrder = [0, 1, 2, 3];
+  var polBusy = false;
+  function polLayout() {
+    polOrder.forEach(function (cardIdx, pos) {
+      var el = polCards[cardIdx];
+      el.style.zIndex = String(40 - pos * 10);
+      el.style.opacity = "1";
+      if (pos === 0) el.style.transform = "rotate(-5deg) translate(0px, 0px)";
+      else if (pos === 1) el.style.transform = "rotate(5deg) translate(8px, 6px)";
+      else if (pos === 2) el.style.transform = "rotate(-2deg) translate(-6px, 2px)";
+      else el.style.transform = "rotate(3deg) translate(4px, 8px)";
+    });
+  }
+  polLayout();
+  function polNext() {
+    if (polBusy || polOrder.length < 2) return;
+    polBusy = true;
+    var topIdx = polOrder[0];
+    var nextIdx = polOrder[1];
+    var top = polCards[topIdx], next = polCards[nextIdx];
+    // 1. 顶牌斜着抽离
+    top.style.transform = "translate(26px,-34px) rotate(13deg)";
+    // 2. 完全让出位置，第二张同时扶正
+    setTimeout(function () {
+      top.style.transform = "translate(150px,-12px) rotate(26deg)";
+      top.style.opacity = "0";
+      next.style.transform = "rotate(0deg) translate(0px, 0px)";
+    }, 420);
+    // 3. 从下方插回牌底，重新排牌
+    setTimeout(function () {
+      top.style.transition = "none";
+      top.style.opacity = "0";
+      top.style.zIndex = "1";
+      top.style.transform = "rotate(-5deg) translate(0px, 74px)";
+      void top.offsetWidth;
+      top.style.transition = "";
+      polOrder.push(polOrder.shift());
+      polLayout();
+      polBusy = false;
+    }, 900);
+  }
+
+  /* ---------------- 05 圆形开窗 ---------------- */
+  var apStage = document.getElementById("aperture-stage");
+  var apCover = document.getElementById("aperture-cover");
+  var apCovers = [
+    "linear-gradient(160deg,#c8d8e8 0%,#93b3c9 42%,#4b6f86 100%)",
+    "linear-gradient(160deg,#f7b267 0%,#e4582f 52%,#6a2418 100%)",
+    "linear-gradient(160deg,#c9e4d2 0%,#7fb497 46%,#2f5d4a 100%)",
+    "linear-gradient(160deg,#f2d6c9 0%,#d98f74 48%,#7a3f30 100%)"
+  ];
+  var apIndex = 0, apR = 0;
+  var AP_MAX = 420;
+  function apSet(r) {
+    apR = r;
+    apCover.style.clipPath = "circle(" + r + "px at 70.9% 50%)";
+  }
+  apSet(apR);
+  function apNextCover() {
+    apIndex = (apIndex + 1) % apCovers.length;
+    apCover.style.background = apCovers[apIndex];
+  }
+  (function () {
+    var sx = 0, startR = 0, dragging = false;
+    apStage.addEventListener("pointerdown", function (e) {
+      dragging = true; sx = e.clientX; startR = apR;
+      apStage.setPointerCapture && apStage.setPointerCapture(e.pointerId);
+    });
+    apStage.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var r = Math.max(10, Math.min(AP_MAX, startR + (e.clientX - sx) * 1.1));
+      apSet(r);
+    });
+    function end() {
+      if (!dragging) return;
+      dragging = false;
+      if (apR > 220) {
+        apSet(AP_MAX);
+        setTimeout(function () {
+          apSet(0);
+          apNextCover();
+        }, 520);
+      } else {
+        apSet(0);
+      }
+    }
+    apStage.addEventListener("pointerup", end);
+    apStage.addEventListener("pointercancel", end);
+  })();
+
+  /* ---------------- 06 三列拼图 ---------------- */
+  var triWindow = document.getElementById("triptych-window");
+  var triScenes = [
+    "linear-gradient(175deg,#8fb8de 0%,#cde0f2 44%,#e9b979 45%,#c9772f 72%,#8a4a1c 100%)",
+    "linear-gradient(175deg,#35a89e 0%,#9fd8cc 42%,#e3b985 43%,#b9743a 74%,#6d3c1a 100%)",
+    "linear-gradient(175deg,#3a2a56 0%,#7a4c7d 46%,#d98a66 47%,#a45a3d 74%,#5c2c20 100%)"
+  ];
+  var triCols = [];
+  for (var ci = 0; ci < 3; ci++) {
+    var col = document.createElement("div");
+    col.className = "tcol";
+    col.style.setProperty("--col", ci);
+    var stripEl = document.createElement("div");
+    stripEl.className = "tcol-strip";
+    for (var ti = 0; ti < 3; ti++) {
+      var tile = document.createElement("div");
+      tile.className = "tile";
+      tile.style.backgroundImage = triScenes[0];
+      stripEl.appendChild(tile);
+    }
+    col.appendChild(stripEl);
+    triWindow.appendChild(col);
+    triCols.push({ el: stripEl });
+  }
+  var triSceneIdx = 0, triBusy = false;
+  function triSetScene(idx) {
+    triCols.forEach(function (c) {
+      var tiles = c.el.querySelectorAll(".tile");
+      for (var k = 0; k < tiles.length; k++) tiles[k].style.backgroundImage = triScenes[idx];
+    });
+  }
+  function triPlay() {
+    if (triBusy) return;
+    triBusy = true;
+    // 中间向上、两侧向下，各滚一屏
+    triCols[0].el.style.transform = "translateY(33.3333%)";
+    triCols[1].el.style.transform = "translateY(-33.3333%)";
+    triCols[2].el.style.transform = "translateY(33.3333%)";
+    setTimeout(function () {
+      triCols.forEach(function (c) {
+        c.el.classList.add("no-trans");
+        c.el.style.transform = "translateY(0)";
+        void c.el.offsetWidth;
+        c.el.classList.remove("no-trans");
+      });
+      triSceneIdx = (triSceneIdx + 1) % triScenes.length;
+      triSetScene(triSceneIdx);
+      triBusy = false;
+    }, 1150);
+  }
+  triWindow.addEventListener("click", triPlay);
+
+  /* ---------------- 重置 ---------------- */
+  document.getElementById("reset-demos").addEventListener("click", function () {
+    ringApply(0);
+    louverScene = 0; louverBusy = false;
+    strips.forEach(function (s) {
+      s.el.classList.add("no-trans");
+      s.el.style.transform = "";
+      s.front.className = "face front scene-0";
+      s.back.className = "face back scene-1";
+      void s.el.offsetWidth;
+      s.el.classList.remove("no-trans");
+    });
+    jellySelect(2);
+    polOrder = [0, 1, 2, 3]; polBusy = false;
+    polCards.forEach(function (el) { el.style.transition = ""; el.style.opacity = "1"; });
+    polLayout();
+    apIndex = 0; apCover.style.background = apCovers[0]; apSet(0);
+    triSceneIdx = 0; triSetScene(0); triBusy = false;
+    triCols.forEach(function (c) { c.el.classList.add("no-trans"); c.el.style.transform = "translateY(0)"; void c.el.offsetWidth; c.el.classList.remove("no-trans"); });
+  });
+
+  /* ---------------- 自动演示（可选 ?auto=1） ---------------- */
+  var auto = /[?&]auto=1/.test(location.search);
+  window.__carouselDemo = {
+    ring: ringAuto, louver: louverFlip, jelly: jellySelect, polaroid: polNext, tri: triPlay,
+    aperture: function (r) { apSet(r); }, apertureNext: apNextCover,
+    ringSnap: ringSnap
+  };
+  if (auto) {
+    setInterval(function () { ringAuto(60); }, 2600);
+    setInterval(louverFlip, 2800);
+    setInterval(function () { jellySelect(jellyOn + 1); }, 2200);
+    setInterval(polNext, 2600);
+    setInterval(function () { apSet(AP_MAX); setTimeout(function () { apSet(14); apNextCover(); }, 700); }, 2800);
+    setInterval(triPlay, 2600);
+  }
+})();
+</script>
+</body>
+</html>
